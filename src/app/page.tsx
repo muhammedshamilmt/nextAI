@@ -28,7 +28,7 @@ import {
 import { Button } from '@/components/ui/button'
 
 const TopBanner = () => (
-  <div className="w-full bg-[#10b981] py-2 text-center relative overflow-hidden">
+  <div className="w-full bg-[#bef264] py-2 text-center relative overflow-hidden">
     <motion.p 
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
@@ -130,7 +130,7 @@ const CodeEditor = () => {
             <div className="flex gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/20" />
               <div className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/20" />
-              <div className="w-2.5 h-2.5 rounded-full bg-[#10b981]/20" />
+              <div className="w-2.5 h-2.5 rounded-full bg-[#bef264]/20" />
             </div>
             <div className="flex gap-2">
               <Layout className="w-4 h-4 text-white/40" />
@@ -154,8 +154,8 @@ const CodeEditor = () => {
         <div className="flex h-[500px]">
           {/* Sidebar */}
           <div className="w-12 border-r border-[#262626] bg-[#0a0a0a] flex flex-col items-center py-4 gap-6">
-            <div className="w-6 h-6 bg-[#10b981]/10 rounded flex items-center justify-center">
-              <Terminal className="w-4 h-4 text-[#10b981]" />
+            <div className="w-6 h-6 bg-[#bef264]/10 rounded flex items-center justify-center">
+              <Terminal className="w-4 h-4 text-[#bef264]" />
             </div>
             <FileCode className="w-4 h-4 text-white/40" />
             <Layers className="w-4 h-4 text-white/40" />
@@ -170,7 +170,7 @@ const CodeEditor = () => {
               {['parse_expenses.py', 'index.html', 'styles.css'].map((file, i) => (
                 <div 
                   key={file}
-                  className={`px-4 py-2.5 text-[12px] flex items-center gap-2 border-r border-[#262626] ${i === 0 ? 'bg-[#0a0a0a] text-[#10b981] border-t-2 border-t-[#10b981]' : 'text-white/40'}`}
+                  className={`px-4 py-2.5 text-[12px] flex items-center gap-2 border-r border-[#262626] ${i === 0 ? 'bg-[#0a0a0a] text-[#bef264] border-t-2 border-t-[#bef264]' : 'text-white/40'}`}
                 >
                   <FileCode className="w-3.5 h-3.5" />
                   {file}
@@ -184,14 +184,14 @@ const CodeEditor = () => {
                   {Array.from({length: 15}).map((_, i) => <div key={i}>{i + 1}</div>)}
                 </div>
                 <div className="flex-1">
-                  <div className="text-[#10b981]">&lt;!DOCTYPE html&gt;</div>
-                  <div className="text-[#10b981]">&lt;html lang=&quot;en&quot;&gt;</div>
-                  <div className="text-[#10b981]">&lt;head&gt;</div>
+                  <div className="text-[#bef264]">&lt;!DOCTYPE html&gt;</div>
+                  <div className="text-[#bef264]">&lt;html lang=&quot;en&quot;&gt;</div>
+                  <div className="text-[#bef264]">&lt;head&gt;</div>
                   <div className="pl-4">
                     <div className="text-white/40">&lt;meta charset=&quot;UTF-8&quot;&gt;</div>
                     <div className="text-white/40">&lt;meta name=&quot;viewport&quot; content=&quot;...&quot;&gt;</div>
                     <div className="text-white/40">&lt;title&gt;Image Upload&lt;/title&gt;</div>
-                    <div className="text-[#10b981]">&lt;style&gt;</div>
+                    <div className="text-[#bef264]">&lt;style&gt;</div>
                     <div className="pl-4">
                       <div className="text-[#3b82f6]">#preview &#123;</div>
                       <div className="pl-4 text-white/60">
@@ -201,10 +201,10 @@ const CodeEditor = () => {
                       </div>
                       <div className="text-[#3b82f6]">&#125;</div>
                     </div>
-                    <div className="text-[#10b981]">&lt;/style&gt;</div>
+                    <div className="text-[#bef264]">&lt;/style&gt;</div>
                   </div>
-                  <div className="text-[#10b981]">&lt;/head&gt;</div>
-                  <div className="text-[#10b981]">&lt;body&gt;</div>
+                  <div className="text-[#bef264]">&lt;/head&gt;</div>
+                  <div className="text-[#bef264]">&lt;body&gt;</div>
                   <div className="pl-4">
                     <div className="text-white/60">&lt;h1&gt;Upload an Image&lt;/h1&gt;</div>
                   </div>
@@ -213,7 +213,7 @@ const CodeEditor = () => {
             </div>
             <div className="mt-auto border-t border-[#262626] p-4 bg-[#121212]/50 flex items-center justify-between">
               <div className="text-[12px] text-white/40 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#10b981]" />
+                <span className="w-2 h-2 rounded-full bg-[#bef264]" />
                 Kiro AI is active and ready to help
               </div>
               <div className="flex gap-2">
@@ -234,15 +234,15 @@ const CodeEditor = () => {
       >
         <div className="bg-[#121212]/90 backdrop-blur-xl border border-[#262626] rounded-xl p-4 flex items-center justify-between shadow-2xl">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#10b981]/20 flex items-center justify-center">
-              <Terminal className="w-5 h-5 text-[#10b981]" />
+            <div className="w-10 h-10 rounded-lg bg-[#bef264]/20 flex items-center justify-center">
+              <Terminal className="w-5 h-5 text-[#bef264]" />
             </div>
             <div>
               <p className="text-[13px] text-white font-medium">Cost-effective solution to generate text in seconds</p>
               <p className="text-[11px] text-white/40">and increasing your conversion rate.</p>
             </div>
           </div>
-          <Button className="bg-[#10b981] hover:bg-[#10b981]/90 text-[#0a0a0a] font-bold px-6 py-5 rounded-lg flex items-center gap-2">
+          <Button className="bg-[#bef264] hover:bg-[#bef264]/90 text-[#0a0a0a] font-bold px-6 py-5 rounded-lg flex items-center gap-2">
             Get started now
             <ArrowRight className="w-4 h-4" />
           </Button>
@@ -281,7 +281,7 @@ const BentoCard = ({ children, className, title, description }: { children?: Rea
     <div 
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`relative group bg-[#121212] border border-[#262626] rounded-3xl overflow-hidden p-8 flex flex-col transition-all duration-300 hover:border-[#10b981]/30 ${className}`}
+      className={`relative group bg-[#121212] border border-[#262626] rounded-3xl overflow-hidden p-8 flex flex-col transition-all duration-300 hover:border-[#bef264]/30 ${className}`}
       style={{
         '--mouse-x': `${mousePosition.x}px`,
         '--mouse-y': `${mousePosition.y}px`,
@@ -306,13 +306,13 @@ const FeatureBentoGrid = () => {
     <div className="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-7xl mx-auto">
       {/* Large Top Left Card */}
       <BentoCard 
-        className="md:col-span-7 min-h-[480px] bg-gradient-to-b from-[#121212] to-[#10b981]/5"
+        className="md:col-span-7 min-h-[480px] bg-gradient-to-b from-[#121212] to-[#bef264]/5"
         title="Create scripts and links"
         description="Effortlessly generate and apply scripts to your website or share links with customers."
       >
         <div className="relative h-full flex flex-col items-center justify-center pt-8">
-          <div className="absolute top-0 left-0 w-12 h-12 rounded-full bg-[#10b981]/10 flex items-center justify-center">
-            <Sparkles className="w-6 h-6 text-[#10b981]" />
+          <div className="absolute top-0 left-0 w-12 h-12 rounded-full bg-[#bef264]/10 flex items-center justify-center">
+            <Sparkles className="w-6 h-6 text-[#bef264]" />
           </div>
           <div className="w-full bg-[#0a0a0a] border border-[#262626] rounded-xl overflow-hidden shadow-2xl transform transition-transform duration-500 group-hover:scale-[1.02]">
              <div className="bg-[#121212] border-b border-[#262626] px-3 py-2 flex items-center gap-1.5">
@@ -327,21 +327,21 @@ const FeatureBentoGrid = () => {
                     {Array.from({length: 8}).map((_, i) => <div key={i}>{i + 1}</div>)}
                   </div>
                   <div className="flex-1 space-y-1">
-                    <div><span className="text-[#10b981]">.badge</span> &#123;</div>
+                    <div><span className="text-[#bef264]">.badge</span> &#123;</div>
                     <div className="pl-4 text-white/60">--bs-badge-border-radius: <span className="text-[#3b82f6]">0.15rem</span>;</div>
                     <div className="pl-4 text-white/60">--bs-badge-font-weight: <span className="text-[#3b82f6]">500</span>;</div>
                     <div className="pl-4 text-white/60">--bs-badge-padding-x: <span className="text-[#3b82f6]">0.5rem</span>;</div>
                     <div className="pl-4 text-white/60">--bs-badge-padding-y: <span className="text-[#3b82f6]">0.25rem</span>;</div>
                     <div>&#125;</div>
-                    <div className="mt-4"><span className="text-[#10b981]">display</span>: <span className="text-[#3b82f6]">inline-flex</span>;</div>
-                    <div><span className="text-[#10b981]">align-items</span>: <span className="text-[#3b82f6]">center</span>;</div>
+                    <div className="mt-4"><span className="text-[#bef264]">display</span>: <span className="text-[#3b82f6]">inline-flex</span>;</div>
+                    <div><span className="text-[#bef264]">align-items</span>: <span className="text-[#3b82f6]">center</span>;</div>
                   </div>
                 </div>
              </div>
           </div>
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[80%] bg-[#10b981]/20 backdrop-blur-md border border-[#10b981]/30 rounded-full py-2 px-6 flex items-center justify-between">
-            <span className="text-[11px] text-[#10b981] font-medium tracking-tight">Generating script...</span>
-            <div className="w-4 h-4 rounded-full border-2 border-[#10b981] border-t-transparent animate-spin" />
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[80%] bg-[#bef264]/20 backdrop-blur-md border border-[#bef264]/30 rounded-full py-2 px-6 flex items-center justify-between">
+            <span className="text-[11px] text-[#bef264] font-medium tracking-tight">Generating script...</span>
+            <div className="w-4 h-4 rounded-full border-2 border-[#bef264] border-t-transparent animate-spin" />
           </div>
         </div>
       </BentoCard>
@@ -353,8 +353,8 @@ const FeatureBentoGrid = () => {
         description="Effortlessly generate and apply scripts to your website or share links with customers."
       >
         <div className="h-[240px] flex items-center justify-center relative">
-          <div className="w-24 h-24 rounded-3xl bg-[#0a0a0a] border border-[#262626] flex items-center justify-center relative z-10 shadow-xl group-hover:border-[#10b981]/40 transition-colors">
-             <div className="w-12 h-12 bg-[#10b981] rounded-lg flex items-center justify-center rotate-45">
+          <div className="w-24 h-24 rounded-3xl bg-[#0a0a0a] border border-[#262626] flex items-center justify-center relative z-10 shadow-xl group-hover:border-[#bef264]/40 transition-colors">
+             <div className="w-12 h-12 bg-[#bef264] rounded-lg flex items-center justify-center rotate-45">
                 <div className="rotate-[-45deg] text-[#0a0a0a]">
                    <Activity className="w-6 h-6" />
                 </div>
@@ -362,8 +362,8 @@ const FeatureBentoGrid = () => {
           </div>
           {/* Animated Glow Squares */}
           <div className="absolute inset-0 flex items-center justify-center opacity-40">
-            <div className="w-48 h-48 border border-[#10b981]/20 rounded-3xl rotate-12 animate-pulse" />
-            <div className="w-40 h-40 border border-[#10b981]/10 rounded-3xl -rotate-12" />
+            <div className="w-48 h-48 border border-[#bef264]/20 rounded-3xl rotate-12 animate-pulse" />
+            <div className="w-40 h-40 border border-[#bef264]/10 rounded-3xl -rotate-12" />
           </div>
         </div>
       </BentoCard>
@@ -392,7 +392,7 @@ const FeatureBentoGrid = () => {
                { name: 'Java', icon: GitBranch },
              ].map((tool, i) => (
                <div key={i} className="flex items-center gap-2 bg-[#0a0a0a] border border-[#262626] rounded-lg px-3 py-2 text-[11px] text-white/60 hover:text-white transition-colors cursor-pointer">
-                 <tool.icon className="w-3.5 h-3.5 text-[#10b981]" />
+                 <tool.icon className="w-3.5 h-3.5 text-[#bef264]" />
                  {tool.name}
                </div>
              ))}
@@ -414,8 +414,8 @@ const FeatureBentoGrid = () => {
             { name: 'Delphi/Object Pascal', active: false, offset: 'ml-20' },
           ].map((item, i) => (
             <div key={i} className={`flex items-center gap-3 ${item.offset}`}>
-              <div className={`w-3 h-3 rounded-full border-2 ${item.active ? 'bg-[#10b981] border-[#10b981]' : 'border-white/10'}`} />
-              <div className={`px-4 py-2 rounded-full border text-[12px] font-medium ${item.active ? 'bg-[#10b981]/10 border-[#10b981]/30 text-white' : 'bg-transparent border-white/5 text-white/20'}`}>
+              <div className={`w-3 h-3 rounded-full border-2 ${item.active ? 'bg-[#bef264] border-[#bef264]' : 'border-white/10'}`} />
+              <div className={`px-4 py-2 rounded-full border text-[12px] font-medium ${item.active ? 'bg-[#bef264]/10 border-[#bef264]/30 text-white' : 'bg-transparent border-white/5 text-white/20'}`}>
                 {item.name}
               </div>
             </div>
@@ -432,8 +432,8 @@ const FeatureBentoGrid = () => {
         description="Effortlessly generate and apply scripts to your website or share customers."
       >
         <div className="h-[200px] relative flex items-center justify-center">
-          <div className="w-full h-full bg-gradient-to-t from-[#10b981]/10 to-transparent absolute bottom-0" />
-          <svg className="w-full h-32 text-[#10b981]" viewBox="0 0 400 100">
+          <div className="w-full h-full bg-gradient-to-t from-[#bef264]/10 to-transparent absolute bottom-0" />
+          <svg className="w-full h-32 text-[#bef264]" viewBox="0 0 400 100">
             <motion.path
               d="M 0 80 Q 50 20 100 70 T 200 30 T 300 60 T 400 10"
               fill="none"
@@ -451,7 +451,7 @@ const FeatureBentoGrid = () => {
             </div>
             <div>
               <p className="text-[12px] font-bold text-white">Github <span className="text-[10px] font-normal text-white/40 ml-1">v.alpha 4</span></p>
-              <p className="text-[10px] text-[#10b981]">+ 120 errors found</p>
+              <p className="text-[10px] text-[#bef264]">+ 120 errors found</p>
             </div>
           </div>
         </div>
@@ -462,54 +462,71 @@ const FeatureBentoGrid = () => {
 
 const CaseStudy = () => {
   return (
-    <div className="mt-20 max-w-7xl mx-auto">
-      <div className="bg-[#0c0c0c] border border-white/5 rounded-[48px] p-12 md:p-20 relative overflow-hidden group transition-all duration-500 hover:border-[#10b981]/20">
-        {/* Enhanced radial gradient background */}
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_0%_0%,rgba(16,185,129,0.12)_0%,transparent_50%)]" />
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 relative z-10">
-          <div className="flex flex-col justify-between">
-            <div>
-              <h2 className="text-2xl md:text-[32px] font-bold text-white leading-[1.2] mb-8 tracking-tight max-w-[450px]">
-                Duo-lingo empowers its engineers to be force multipliers for expertise with Autometa AI Code spaces.
-              </h2>
-              <Button className="bg-[#10b981] hover:bg-[#10b981]/90 text-[#0a0a0a] font-bold px-6 py-3 rounded-lg text-[14px] transition-all transform hover:scale-105 h-auto">
-                Read Documentation
-              </Button>
-            </div>
-            
-            <div className="flex gap-4 mt-20">
-              <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-6 flex-1 max-w-[180px]">
-                <p className="text-4xl font-bold text-white mb-2 tracking-tight">~25%</p>
-                <p className="text-[10px] text-white/40 leading-snug font-medium uppercase tracking-[0.1em]">increase in developer speed with Autometa Copilot</p>
+    <div className="mt-16 rounded-[40px] overflow-hidden border border-white/10 bg-gradient-to-br from-[#0c0c0c] via-[#0c0c0c] to-[#bef264]/5 p-12 relative">
+      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_0%_0%,rgba(190,242,100,0.08)_0%,transparent_50%)] pointer-events-none" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+        {/* Left Side */}
+        <div className="lg:col-span-7">
+          <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-8">
+            Duo-lingo empowers its engineers to be force multipliers for expertise with Autometa AI Code spaces.
+          </h2>
+          <button className="bg-[#bef264] hover:bg-[#d9ff96] text-black font-bold text-xs px-6 py-3 rounded-xl transition-all mb-12">
+            Read Documentation
+          </button>
+          
+          <div className="flex gap-4">
+            <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl p-6">
+              <div className="text-3xl font-bold text-white mb-1">~25%</div>
+              <div className="text-[10px] text-white/50 leading-relaxed">
+                increase in developer speed with Autometa Copilot
               </div>
-              <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-6 flex-1 max-w-[180px]">
-                <p className="text-4xl font-bold text-white mb-2 tracking-tight">1m</p>
-                <p className="text-[10px] text-white/40 leading-snug font-medium uppercase tracking-[0.1em]">set-up time for largest repo with Codespaces</p>
+            </div>
+            <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl p-6">
+              <div className="text-3xl font-bold text-white mb-1">1m</div>
+              <div className="text-[10px] text-white/50 leading-relaxed">
+                set-up time for largest repo with Codespaces
               </div>
             </div>
           </div>
+        </div>
 
-          <div className="relative">
-            {/* Timeline Connecting Line */}
-            <div className="absolute left-[15.5px] top-4 bottom-4 w-[1px] bg-white/[0.05] z-0" />
-            
-            <div className="flex flex-col gap-16 relative z-10">
-              {[
-                { id: '01', title: 'Problem', content: 'Inconsistent standards and workflows limited developer mobility and efficiency, limiting Duolingo\'s ability to expand its content and deliver on its core mission.' },
-                { id: '02', title: 'Solution', content: 'Autometa Copilot, Codespaces, and custom API integrations enforce code consistency, accelerate developer speed, and remove the barriers.', active: true },
-                { id: '03', title: 'For Developers', content: 'Our team has the expertise to help you achieve your visual content goals.' },
-              ].map((step, i) => (
-                <div key={i} className="flex gap-8 group/item">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 transition-all duration-300 relative z-10 ${step.active ? 'bg-[#10b981] text-[#0a0a0a] shadow-[0_0_30px_rgba(16,185,129,0.3)]' : 'bg-[#171717] text-white/40 border border-white/10'}`}>
-                    {step.id}
-                  </div>
-                  <div className="flex-1 -mt-1">
-                    <h4 className={`text-[19px] font-bold mb-3 transition-colors ${step.active ? 'text-white' : 'text-white/40 group-hover/item:text-white/60'}`}>{step.title}</h4>
-                    <p className={`text-[13px] leading-relaxed transition-colors max-w-[380px] ${step.active ? 'text-white/60' : 'text-white/20 group-hover/item:text-white/40'}`}>{step.content}</p>
-                  </div>
-                </div>
-              ))}
+        {/* Right Side: Process/Problem-Solution */}
+        <div className="lg:col-span-5 flex flex-col justify-center gap-10">
+          <div className="flex gap-6">
+            <div className="flex flex-col items-center gap-2">
+               <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-[10px] text-white/40">01</div>
+               <div className="flex-1 w-[1px] bg-white/10" />
+            </div>
+            <div className="pb-8">
+              <h4 className="text-white font-bold text-sm mb-2">Problem</h4>
+              <p className="text-white/40 text-[11px] leading-relaxed">
+                Inconsistent standards and workflows limited developer mobility and efficiency, limiting Duolingo's ability to expand its content and deliver on its core mission.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-6">
+            <div className="flex flex-col items-center gap-2">
+               <div className="w-8 h-8 rounded-full bg-[#bef264] flex items-center justify-center text-[10px] text-black font-bold">02</div>
+               <div className="flex-1 w-[1px] bg-white/10" />
+            </div>
+            <div className="pb-8">
+              <h4 className="text-white font-bold text-sm mb-2">Solution</h4>
+              <p className="text-white/40 text-[11px] leading-relaxed">
+                Autometa Copilot, Codespaces, and custom API integrations enforce code consistency, accelerate developer speed, and remove the barriers.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-6">
+            <div className="flex flex-col items-center gap-2">
+               <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-[10px] text-white/40">03</div>
+            </div>
+            <div>
+              <h4 className="text-white font-bold text-sm mb-2">For Developers</h4>
+              <p className="text-white/40 text-[11px] leading-relaxed">
+                Our team has the expertise to help you achieve your visual content goals.
+              </p>
             </div>
           </div>
         </div>
@@ -522,7 +539,7 @@ export default function Page() {
   const containerRef = useRef<HTMLDivElement>(null)
   
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-[#10b981]/30 overflow-x-hidden">
+    <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-[#bef264]/30 overflow-x-hidden">
       <TopBanner />
       <Navbar />
       
@@ -533,10 +550,10 @@ export default function Page() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-[#10b981]/10 border border-[#10b981]/20 px-4 py-1.5 rounded-full mb-8"
+            className="inline-flex items-center gap-2 bg-[#bef264]/10 border border-[#bef264]/20 px-4 py-1.5 rounded-full mb-8"
           >
-            <Sparkles className="w-4 h-4 text-[#10b981]" />
-            <span className="text-[13px] font-medium text-[#10b981]">Automate AI Code Generator</span>
+            <Sparkles className="w-4 h-4 text-[#bef264]" />
+            <span className="text-[13px] font-medium text-[#bef264]">Automate AI Code Generator</span>
           </motion.div>
 
           <motion.h1 
@@ -546,7 +563,7 @@ export default function Page() {
             className="text-5xl md:text-[68px] font-light tracking-tight max-w-[900px] mx-auto mb-10 leading-[1.1] text-white"
           >
             The world&apos;s most widely adopted <br />
-            <span className="text-[#10b981]">
+            <span className="text-[#bef264]">
               AI developer tool.
             </span>
           </motion.h1>
@@ -567,7 +584,7 @@ export default function Page() {
               className="text-4xl md:text-6xl font-bold tracking-tight mb-6"
             >
               Unlock the full power of <br />
-              <span className="text-[#10b981]">AI-driven coding</span>
+              <span className="text-[#bef264]">AI-driven coding</span>
             </motion.h2>
           </div>
 
@@ -576,8 +593,8 @@ export default function Page() {
         </div>
 
         {/* Background Decorative Elements */}
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-[#10b981]/5 rounded-full blur-[120px] -z-10" />
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#10b981]/5 rounded-full blur-[150px] -z-10" />
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-[#bef264]/5 rounded-full blur-[120px] -z-10" />
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#bef264]/5 rounded-full blur-[150px] -z-10" />
       </section>
 
       {/* CTA Section */}
@@ -585,7 +602,7 @@ export default function Page() {
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-4xl md:text-6xl font-bold mb-10">Ready to build the future?</h2>
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-            <Button className="bg-[#10b981] hover:bg-[#10b981]/90 text-[#0a0a0a] font-bold px-10 py-7 rounded-xl text-lg flex items-center gap-2 group">
+            <Button className="bg-[#bef264] hover:bg-[#bef264]/90 text-[#0a0a0a] font-bold px-10 py-7 rounded-xl text-lg flex items-center gap-2 group">
               Get Started for Free
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
