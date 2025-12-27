@@ -339,7 +339,213 @@ const FooterSpotlightText = () => {
   )
 }
 
-const DetailedFeature = ({ title, description, icon: Icon, image, reversed }: { title: string, description: string, icon: any, image: string, reversed?: boolean }) => {
+const AICodeVisual = () => {
+  return (
+    <div className="relative w-full h-full bg-[#0a0a0a] p-8 font-mono text-[13px] overflow-hidden">
+      <div className="flex items-center gap-2 mb-6 border-b border-white/5 pb-4">
+        <div className="flex gap-1.5">
+          <div className="w-3 h-3 rounded-full bg-red-500/20" />
+          <div className="w-3 h-3 rounded-full bg-yellow-500/20" />
+          <div className="w-3 h-3 rounded-full bg-green-500/20" />
+        </div>
+        <span className="text-white/20 text-xs ml-2">auth_service.ts</span>
+      </div>
+      
+      <div className="space-y-3">
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          className="flex gap-4"
+        >
+          <span className="text-white/10 w-4">12</span>
+          <span className="text-[#10b981]">async function</span>
+          <span className="text-blue-400">validateUser</span>
+          <span className="text-white/40">(id: string) &#123;</span>
+        </motion.div>
+        
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.1 }}
+          className="flex gap-4"
+        >
+          <span className="text-white/10 w-4">13</span>
+          <span className="pl-4 text-white/40">const user = await db.users.findUnique(&#123;</span>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.5, type: "spring" }}
+          className="ml-8 p-4 bg-[#10b981]/10 border border-[#10b981]/20 rounded-xl relative group"
+        >
+          <div className="absolute -top-3 -left-3 bg-[#10b981] text-[#0a0a0a] text-[10px] font-bold px-2 py-1 rounded-md shadow-lg flex items-center gap-1">
+            <Sparkles className="w-3 h-3" /> AI Suggestion
+          </div>
+          <div className="text-[#10b981] mb-1">// Optimized query with cache</div>
+          <div className="text-white/80">
+            where: &#123; id &#125;,<br />
+            cache: true,<br />
+            include: &#123; profile: true &#125;
+          </div>
+          <motion.div 
+            animate={{ opacity: [0, 1, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="absolute bottom-2 right-4 text-[10px] text-[#10b981]"
+          >
+            Tab to accept
+          </motion.div>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.8 }}
+          className="flex gap-4"
+        >
+          <span className="text-white/10 w-4">17</span>
+          <span className="pl-4 text-white/40">&#125;);</span>
+        </motion.div>
+      </div>
+
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none" />
+    </div>
+  )
+}
+
+const IntegrationVisual = () => {
+  const icons = [Globe, Terminal, Box, Cpu, Zap, GitBranch, Layers, Layout]
+  
+  return (
+    <div className="relative w-full h-full bg-[#0a0a0a] flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 opacity-20">
+        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, #262626 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+      </div>
+
+      <div className="relative z-10 w-32 h-32 bg-[#10b981] rounded-[32px] flex items-center justify-center shadow-[0_0_50px_rgba(16,185,129,0.3)] group cursor-pointer transition-transform duration-500 hover:scale-110">
+        <Zap className="w-12 h-12 text-[#0a0a0a] fill-[#0a0a0a]" />
+        
+        {icons.map((Icon, i) => {
+          const angle = (i * 360) / icons.length
+          const radius = 140
+          return (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className="absolute w-12 h-12 bg-[#121212] border border-white/10 rounded-2xl flex items-center justify-center text-white/40 hover:text-[#10b981] hover:border-[#10b981]/30 transition-all shadow-xl"
+              style={{
+                left: '50%',
+                top: '50%',
+                transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(-${radius}px) rotate(-${angle}deg)`
+              }}
+            >
+              <Icon className="w-5 h-5" />
+            </motion.div>
+          )
+        })}
+
+        <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
+          {icons.map((_, i) => {
+            const angle = (i * 360) / icons.length
+            const radius = 140
+            const x = Math.cos((angle - 90) * (Math.PI / 180)) * radius
+            const y = Math.sin((angle - 90) * (Math.PI / 180)) * radius
+            return (
+              <motion.line
+                key={i}
+                x1="64" y1="64"
+                x2={64 + x} y2={64 + y}
+                stroke="#10b981"
+                strokeWidth="1"
+                strokeDasharray="4 4"
+                initial={{ opacity: 0, pathLength: 0 }}
+                whileInView={{ opacity: 0.2, pathLength: 1 }}
+                transition={{ delay: 0.5 + (i * 0.1), duration: 1 }}
+              />
+            )
+          })}
+        </svg>
+      </div>
+    </div>
+  )
+}
+
+const MonitoringVisual = () => {
+  return (
+    <div className="relative w-full h-full bg-[#0a0a0a] p-8 flex flex-col gap-6 overflow-hidden">
+      <div className="grid grid-cols-2 gap-4">
+        {[
+          { label: 'Latency', value: '42ms', status: 'Optimal', color: '#10b981' },
+          { label: 'Requests', value: '1.2k/s', status: 'Stable', color: '#3b82f6' },
+        ].map((stat, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.1 }}
+            className="bg-[#121212] border border-white/5 rounded-2xl p-4"
+          >
+            <div className="text-white/20 text-xs mb-1 uppercase tracking-wider">{stat.label}</div>
+            <div className="text-2xl font-bold text-white mb-2">{stat.value}</div>
+            <div className="flex items-center gap-1.5 text-[10px] font-bold" style={{ color: stat.color }}>
+              <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: stat.color }} />
+              {stat.status}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+      <div className="flex-1 bg-[#121212] border border-white/5 rounded-2xl p-6 relative group overflow-hidden">
+        <div className="flex items-center justify-between mb-8">
+          <div className="text-white/40 text-xs font-medium">Traffic Real-time</div>
+          <div className="flex gap-2">
+            <div className="w-2 h-2 rounded-full bg-[#10b981]" />
+            <div className="w-2 h-2 rounded-full bg-white/10" />
+          </div>
+        </div>
+        
+        <div className="relative h-32 w-full">
+          <svg className="w-full h-full overflow-visible" preserveAspectRatio="none">
+            <motion.path
+              d="M 0 60 Q 50 20 100 80 T 200 40 T 300 90 T 400 30"
+              fill="none"
+              stroke="#10b981"
+              strokeWidth="3"
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              transition={{ duration: 2, ease: "easeInOut" }}
+            />
+            <motion.path
+              d="M 0 60 Q 50 20 100 80 T 200 40 T 300 90 T 400 30 V 132 H 0 Z"
+              fill="url(#gradient)"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ delay: 1, duration: 1 }}
+            />
+            <defs>
+              <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#10b981" stopOpacity="0.2" />
+                <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
+          
+          <motion.div 
+            animate={{ x: [0, 400] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+            className="absolute top-0 bottom-0 w-[2px] bg-[#10b981]/20 z-10"
+          />
+        </div>
+
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#10b981]/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+      </div>
+    </div>
+  )
+}
+
+const DetailedFeature = ({ title, description, icon: Icon, visual: Visual, reversed }: { title: string, description: string, icon: any, visual: React.ReactNode, reversed?: boolean }) => {
   return (
     <div className={`flex flex-col ${reversed ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-16 py-32`}>
       <div className="flex-1 space-y-8">
@@ -369,14 +575,12 @@ const DetailedFeature = ({ title, description, icon: Icon, image, reversed }: { 
         </Button>
       </div>
       <div className="flex-1 w-full">
-        <div className="relative aspect-square md:aspect-video lg:aspect-square bg-[#121212] border border-[#262626] rounded-[40px] overflow-hidden group">
+        <div className="relative aspect-square md:aspect-video lg:aspect-square bg-[#121212] border border-[#262626] rounded-[40px] overflow-hidden group shadow-2xl">
           <div className="absolute inset-0 bg-[#10b981]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-          <img 
-            src={image} 
-            alt={title}
-            className="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-all duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent opacity-60" />
+          <div className="w-full h-full transition-all duration-700 group-hover:scale-[1.02]">
+            {Visual}
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60" />
         </div>
       </div>
     </div>
@@ -429,14 +633,14 @@ export default function FeaturesPage() {
             title="Advanced AI Code Assistance"
             description="Our proprietary AI models understand your codebase context, providing accurate suggestions and automated refactoring that saves hours of manual work."
             icon={Code2}
-            image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1000"
+            visual={<AICodeVisual />}
           />
           
           <DetailedFeature 
             title="Seamless Integration Ecosystem"
             description="Connect with your favorite tools. From VS Code to GitHub, Autonity fits perfectly into your existing development workflow without any friction."
             icon={Layers}
-            image="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=1000"
+            visual={<IntegrationVisual />}
             reversed
           />
 
@@ -444,7 +648,7 @@ export default function FeaturesPage() {
             title="Real-time Performance Monitoring"
             description="Keep an eye on your application's health with built-in analytics and real-time error tracking. Spot bottlenecks before they affect your users."
             icon={Activity}
-            image="https://images.unsplash.com/photo-1551288049-bbbda540d3b9?auto=format&fit=crop&q=80&w=1000"
+            visual={<MonitoringVisual />}
           />
         </div>
       </section>
