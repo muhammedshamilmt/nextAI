@@ -36,10 +36,18 @@ import { Button } from '@/components/ui/button'
 import { Testimonial } from '@/components/Testimonial'
 import { FAQ } from '@/components/FAQ'
 import { FinalCTA } from '@/components/FinalCTA'
-import { LogoMarquee } from '@/components/LogoMarquee'
-import { FloatingPrompt } from '@/components/FloatingPrompt'
-import Link from 'next/link'
 
+const TopBanner = () => (
+  <div className="w-full bg-[#bef264] py-2 text-center relative overflow-hidden">
+    <motion.p 
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="text-[12px] font-bold text-[#0a0a0a] flex items-center justify-center gap-2 tracking-tight"
+    >
+      Autometa 2.0 is here. The most popular Code Generator just got even better!
+    </motion.p>
+  </div>
+)
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
@@ -51,41 +59,41 @@ const Navbar = () => {
   }, [])
 
   return (
-    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-5xl px-4 pointer-events-none">
-      <div className={`pointer-events-auto flex items-center justify-between bg-[#0a0a0a]/80 backdrop-blur-xl border border-white/10 rounded-full px-6 py-2 transition-all duration-300 ${scrolled ? 'shadow-[0_0_30px_rgba(0,0,0,0.5)]' : ''}`}>
-        <div className="flex items-center gap-10">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 flex items-center justify-center relative">
-              <div className="absolute inset-0 bg-[#10b981]/20 blur-md rounded-full" />
-              <Zap className="w-5 h-5 text-[#10b981] fill-[#10b981] relative z-10" />
+    <nav className={`fixed top-8 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#0a0a0a]/80 backdrop-blur-md border-b border-[#262626] py-3' : 'bg-transparent py-5'}`}>
+      <div className="container mx-auto px-6 flex items-center justify-between max-w-7xl">
+        <div className="flex items-center gap-12">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 flex items-center justify-center">
+              <div className="w-6 h-6 border-2 border-white rounded-full flex items-center justify-center">
+                <div className="w-3 h-3 bg-white rounded-full" />
+              </div>
             </div>
-            <span className="text-xl font-bold tracking-tight text-white">Autonity</span>
-          </Link>
+            <span className="text-2xl font-bold tracking-tighter text-white">NextAi</span>
+          </div>
 
-          <div className="hidden lg:flex items-center gap-6">
-            {[
-              { name: 'Features', href: '/features' },
-              { name: 'Integrations', href: '#' },
-              { name: 'About', href: '#' },
-              { name: 'Docs', href: '#' },
-              { name: 'Pricing', href: '#' }
-            ].map((item) => (
-              <Link 
-                key={item.name} 
-                href={item.href} 
-                className="text-[13px] font-medium text-white/60 hover:text-white transition-colors"
+          <div className="hidden lg:flex items-center gap-8">
+            {['Home', 'Pricing', 'Integration', 'Contact Us'].map((item) => (
+              <a 
+                key={item} 
+                href="#" 
+                className="text-[14px] font-medium text-white/90 hover:text-white transition-colors flex items-center gap-1"
               >
-                {item.name}
-              </Link>
+                {item}
+                {['Home', 'Integration'].includes(item) && <ChevronDown className="w-4 h-4 opacity-50" />}
+              </a>
             ))}
           </div>
         </div>
 
-        <div className="flex items-center gap-6">
-          <a href="#" className="text-[13px] font-medium text-white/60 hover:text-white">Log in</a>
-          <button className="bg-[#1a1a1a] border border-white/10 text-white text-[13px] font-bold px-6 py-2.5 rounded-full hover:bg-[#222] transition-all relative group overflow-hidden">
-            <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="relative z-10">Get Started</span>
+        <div className="flex items-center gap-8">
+          <div className="flex items-center gap-2 text-[14px] font-medium text-white/90 cursor-pointer hover:text-white">
+            <Globe className="w-4 h-4 opacity-50" />
+            <span>EN</span>
+            <ChevronDown className="w-4 h-4 opacity-50" />
+          </div>
+          <a href="#" className="text-[14px] font-medium text-white/90 hover:text-white">Login</a>
+          <button className="border border-white/20 text-white text-[14px] font-medium px-5 py-2 rounded-md hover:bg-white/5 transition-all">
+            Sign up now
           </button>
         </div>
       </div>
@@ -118,7 +126,7 @@ const CodeEditor = () => {
             <div className="flex gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/20" />
               <div className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/20" />
-              <div className="w-2.5 h-2.5 rounded-full bg-[#10b981]/20" />
+              <div className="w-2.5 h-2.5 rounded-full bg-[#bef264]/20" />
             </div>
             <div className="flex gap-2">
               <Layout className="w-4 h-4 text-white/40" />
@@ -142,8 +150,8 @@ const CodeEditor = () => {
         <div className="flex h-[500px]">
           {/* Sidebar */}
           <div className="w-12 border-r border-[#262626] bg-[#0a0a0a] flex flex-col items-center py-4 gap-6">
-            <div className="w-6 h-6 bg-[#10b981]/10 rounded flex items-center justify-center">
-              <Terminal className="w-4 h-4 text-[#10b981]" />
+            <div className="w-6 h-6 bg-[#bef264]/10 rounded flex items-center justify-center">
+              <Terminal className="w-4 h-4 text-[#bef264]" />
             </div>
             <FileCode className="w-4 h-4 text-white/40" />
             <Layers className="w-4 h-4 text-white/40" />
@@ -158,7 +166,7 @@ const CodeEditor = () => {
               {['parse_expenses.py', 'index.html', 'styles.css'].map((file, i) => (
                 <div 
                   key={file}
-                  className={`px-4 py-2.5 text-[12px] flex items-center gap-2 border-r border-[#262626] ${i === 0 ? 'bg-[#0a0a0a] text-[#10b981] border-t-2 border-t-[#10b981]' : 'text-white/40'}`}
+                  className={`px-4 py-2.5 text-[12px] flex items-center gap-2 border-r border-[#262626] ${i === 0 ? 'bg-[#0a0a0a] text-[#bef264] border-t-2 border-t-[#bef264]' : 'text-white/40'}`}
                 >
                   <FileCode className="w-3.5 h-3.5" />
                   {file}
@@ -166,20 +174,20 @@ const CodeEditor = () => {
                 </div>
               ))}
             </div>
-            <div className="p-6 font-mono text-[13px] leading-relaxed overflow-hidden text-left">
+            <div className="p-6 font-mono text-[13px] leading-relaxed overflow-hidden">
               <div className="flex gap-4">
                 <div className="text-white/20 select-none text-right w-8">
                   {Array.from({length: 15}).map((_, i) => <div key={i}>{i + 1}</div>)}
                 </div>
                 <div className="flex-1">
-                  <div className="text-[#10b981]">&lt;!DOCTYPE html&gt;</div>
-                  <div className="text-[#10b981]">&lt;html lang=&quot;en&quot;&gt;</div>
-                  <div className="text-[#10b981]">&lt;head&gt;</div>
+                  <div className="text-[#bef264]">&lt;!DOCTYPE html&gt;</div>
+                  <div className="text-[#bef264]">&lt;html lang=&quot;en&quot;&gt;</div>
+                  <div className="text-[#bef264]">&lt;head&gt;</div>
                   <div className="pl-4">
                     <div className="text-white/40">&lt;meta charset=&quot;UTF-8&quot;&gt;</div>
                     <div className="text-white/40">&lt;meta name=&quot;viewport&quot; content=&quot;...&quot;&gt;</div>
                     <div className="text-white/40">&lt;title&gt;Image Upload&lt;/title&gt;</div>
-                    <div className="text-[#10b981]">&lt;style&gt;</div>
+                    <div className="text-[#bef264]">&lt;style&gt;</div>
                     <div className="pl-4">
                       <div className="text-[#3b82f6]">#preview &#123;</div>
                       <div className="pl-4 text-white/60">
@@ -189,10 +197,10 @@ const CodeEditor = () => {
                       </div>
                       <div className="text-[#3b82f6]">&#125;</div>
                     </div>
-                    <div className="text-[#10b981]">&lt;/style&gt;</div>
+                    <div className="text-[#bef264]">&lt;/style&gt;</div>
                   </div>
-                  <div className="text-[#10b981]">&lt;/head&gt;</div>
-                  <div className="text-[#10b981]">&lt;body&gt;</div>
+                  <div className="text-[#bef264]">&lt;/head&gt;</div>
+                  <div className="text-[#bef264]">&lt;body&gt;</div>
                   <div className="pl-4">
                     <div className="text-white/60">&lt;h1&gt;Upload an Image&lt;/h1&gt;</div>
                   </div>
@@ -201,7 +209,7 @@ const CodeEditor = () => {
             </div>
             <div className="mt-auto border-t border-[#262626] p-4 bg-[#121212]/50 flex items-center justify-between">
               <div className="text-[12px] text-white/40 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#10b981]" />
+                <span className="w-2 h-2 rounded-full bg-[#bef264]" />
                 Kiro AI is active and ready to help
               </div>
               <div className="flex gap-2">
@@ -213,10 +221,44 @@ const CodeEditor = () => {
         </div>
       </motion.div>
 
+      {/* Floating Prompt Card */}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5, duration: 0.6 }}
+        className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[90%] md:w-[600px] z-20"
+      >
+        <div className="bg-[#121212]/90 backdrop-blur-xl border border-[#262626] rounded-xl p-4 flex items-center justify-between shadow-2xl">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-[#bef264]/20 flex items-center justify-center">
+              <Terminal className="w-5 h-5 text-[#bef264]" />
+            </div>
+            <div>
+              <p className="text-[13px] text-white font-medium">Cost-effective solution to generate text in seconds</p>
+              <p className="text-[11px] text-white/40">and increasing your conversion rate.</p>
+            </div>
+          </div>
+          <Button className="bg-[#bef264] hover:bg-[#bef264]/90 text-[#0a0a0a] font-bold px-6 py-5 rounded-lg flex items-center gap-2">
+            Get started now
+            <ArrowRight className="w-4 h-4" />
+          </Button>
+        </div>
+      </motion.div>
     </div>
   )
 }
 
+const LogoSection = () => {
+  return (
+    <div className="mt-32 w-full max-w-6xl mx-auto px-6">
+      <div className="flex flex-wrap items-center justify-center gap-12 md:gap-20 opacity-40 grayscale brightness-200">
+        {['Adobe', 'Mercedes-Benz', 'NETFLIX', 'Discord', 'Canva', 'Wish', 'Forbes'].map((logo) => (
+          <span key={logo} className="text-xl font-bold text-white tracking-tight">{logo}</span>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 const BentoCard = ({ children, className, title, description }: { children?: React.ReactNode, className?: string, title?: string, description?: string }) => {
   const cardRef = useRef<HTMLDivElement>(null)
@@ -235,7 +277,7 @@ const BentoCard = ({ children, className, title, description }: { children?: Rea
     <div 
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`relative group bg-[#121212] border border-[#262626] rounded-3xl overflow-hidden p-8 flex flex-col transition-all duration-300 hover:border-[#10b981]/30 ${className}`}
+      className={`relative group bg-[#121212] border border-[#262626] rounded-3xl overflow-hidden p-8 flex flex-col transition-all duration-300 hover:border-[#bef264]/30 ${className}`}
       style={{
         '--mouse-x': `${mousePosition.x}px`,
         '--mouse-y': `${mousePosition.y}px`,
@@ -260,13 +302,13 @@ const FeatureBentoGrid = () => {
     <div className="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-7xl mx-auto">
       {/* Large Top Left Card */}
       <BentoCard 
-        className="md:col-span-7 min-h-[480px] bg-gradient-to-b from-[#121212] to-[#10b981]/5"
+        className="md:col-span-7 min-h-[480px] bg-gradient-to-b from-[#121212] to-[#bef264]/5"
         title="Create scripts and links"
         description="Effortlessly generate and apply scripts to your website or share links with customers."
       >
         <div className="relative h-full flex flex-col items-center justify-center pt-8">
-          <div className="absolute top-0 left-0 w-12 h-12 rounded-full bg-[#10b981]/10 flex items-center justify-center">
-            <Sparkles className="w-6 h-6 text-[#10b981]" />
+          <div className="absolute top-0 left-0 w-12 h-12 rounded-full bg-[#bef264]/10 flex items-center justify-center">
+            <Sparkles className="w-6 h-6 text-[#bef264]" />
           </div>
           <div className="w-full bg-[#0a0a0a] border border-[#262626] rounded-xl overflow-hidden shadow-2xl transform transition-transform duration-500 group-hover:scale-[1.02]">
              <div className="bg-[#121212] border-b border-[#262626] px-3 py-2 flex items-center gap-1.5">
@@ -275,27 +317,27 @@ const FeatureBentoGrid = () => {
                 <div className="w-2 h-2 rounded-full bg-green-500/20" />
                 <span className="ml-4 text-[10px] text-white/20 font-mono tracking-widest">badge.scss</span>
              </div>
-             <div className="p-6 font-mono text-[12px] leading-relaxed text-left">
+             <div className="p-6 font-mono text-[12px] leading-relaxed">
                 <div className="flex gap-4">
                   <div className="text-white/20 select-none text-right w-4">
                     {Array.from({length: 8}).map((_, i) => <div key={i}>{i + 1}</div>)}
                   </div>
                   <div className="flex-1 space-y-1">
-                    <div><span className="text-[#10b981]">.badge</span> &#123;</div>
+                    <div><span className="text-[#bef264]">.badge</span> &#123;</div>
                     <div className="pl-4 text-white/60">--bs-badge-border-radius: <span className="text-[#3b82f6]">0.15rem</span>;</div>
                     <div className="pl-4 text-white/60">--bs-badge-font-weight: <span className="text-[#3b82f6]">500</span>;</div>
                     <div className="pl-4 text-white/60">--bs-badge-padding-x: <span className="text-[#3b82f6]">0.5rem</span>;</div>
                     <div className="pl-4 text-white/60">--bs-badge-padding-y: <span className="text-[#3b82f6]">0.25rem</span>;</div>
                     <div>&#125;</div>
-                    <div className="mt-4"><span className="text-[#10b981]">display</span>: <span className="text-[#3b82f6]">inline-flex</span>;</div>
-                    <div><span className="text-[#10b981]">align-items</span>: <span className="text-[#3b82f6]">center</span>;</div>
+                    <div className="mt-4"><span className="text-[#bef264]">display</span>: <span className="text-[#3b82f6]">inline-flex</span>;</div>
+                    <div><span className="text-[#bef264]">align-items</span>: <span className="text-[#3b82f6]">center</span>;</div>
                   </div>
                 </div>
              </div>
           </div>
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[80%] bg-[#10b981]/20 backdrop-blur-md border border-[#10b981]/30 rounded-full py-2 px-6 flex items-center justify-between">
-            <span className="text-[11px] text-[#10b981] font-medium tracking-tight">Generating script...</span>
-            <div className="w-4 h-4 rounded-full border-2 border-[#10b981] border-t-transparent animate-spin" />
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[80%] bg-[#bef264]/20 backdrop-blur-md border border-[#bef264]/30 rounded-full py-2 px-6 flex items-center justify-between">
+            <span className="text-[11px] text-[#bef264] font-medium tracking-tight">Generating script...</span>
+            <div className="w-4 h-4 rounded-full border-2 border-[#bef264] border-t-transparent animate-spin" />
           </div>
         </div>
       </BentoCard>
@@ -307,8 +349,8 @@ const FeatureBentoGrid = () => {
         description="Effortlessly generate and apply scripts to your website or share links with customers."
       >
         <div className="h-[240px] flex items-center justify-center relative">
-          <div className="w-24 h-24 rounded-3xl bg-[#0a0a0a] border border-[#262626] flex items-center justify-center relative z-10 shadow-xl group-hover:border-[#10b981]/40 transition-colors">
-             <div className="w-12 h-12 bg-[#10b981] rounded-lg flex items-center justify-center rotate-45">
+          <div className="w-24 h-24 rounded-3xl bg-[#0a0a0a] border border-[#262626] flex items-center justify-center relative z-10 shadow-xl group-hover:border-[#bef264]/40 transition-colors">
+             <div className="w-12 h-12 bg-[#bef264] rounded-lg flex items-center justify-center rotate-45">
                 <div className="rotate-[-45deg] text-[#0a0a0a]">
                    <Activity className="w-6 h-6" />
                 </div>
@@ -316,8 +358,8 @@ const FeatureBentoGrid = () => {
           </div>
           {/* Animated Glow Squares */}
           <div className="absolute inset-0 flex items-center justify-center opacity-40">
-            <div className="w-48 h-48 border border-[#10b981]/20 rounded-3xl rotate-12 animate-pulse" />
-            <div className="w-40 h-40 border border-[#10b981]/10 rounded-3xl -rotate-12" />
+            <div className="w-48 h-48 border border-[#bef264]/20 rounded-3xl rotate-12 animate-pulse" />
+            <div className="w-40 h-40 border border-[#bef264]/10 rounded-3xl -rotate-12" />
           </div>
         </div>
       </BentoCard>
@@ -336,17 +378,17 @@ const FeatureBentoGrid = () => {
                { name: 'Phyton', icon: Terminal },
                { name: 'VS Code', icon: Box },
                { name: 'Java', icon: Cpu },
-               { name: 'Atom', icon: Zap },
-               { name: 'Bitbucket', icon: GitBranch },
+              //  { name: 'Atom', icon: Zap },
+              //  { name: 'Bitbucket', icon: GitBranch },
                { name: 'PHP PHP', icon: Layers },
                { name: 'WordPress', icon: Layout },
-               { name: 'React', icon: Share2 },
-               { name: 'Node.js', icon: Zap },
-               { name: 'C++', icon: Code2 },
-               { name: 'Java', icon: GitBranch },
+              //  { name: 'React', icon: Share2 },
+              //  { name: 'Node.js', icon: Zap },
+              //  { name: 'C++', icon: Code2 },
+              //  { name: 'Java', icon: GitBranch },
              ].map((tool, i) => (
                <div key={i} className="flex items-center gap-2 bg-[#0a0a0a] border border-[#262626] rounded-lg px-3 py-2 text-[11px] text-white/60 hover:text-white transition-colors cursor-pointer">
-                 <tool.icon className="w-3.5 h-3.5 text-[#10b981]" />
+                 <tool.icon className="w-3.5 h-3.5 text-[#bef264]" />
                  {tool.name}
                </div>
              ))}
@@ -368,8 +410,8 @@ const FeatureBentoGrid = () => {
             { name: 'Delphi/Object Pascal', active: false, offset: 'ml-20' },
           ].map((item, i) => (
             <div key={i} className={`flex items-center gap-3 ${item.offset}`}>
-              <div className={`w-3 h-3 rounded-full border-2 ${item.active ? 'bg-[#10b981] border-[#10b981]' : 'border-white/10'}`} />
-              <div className={`px-4 py-2 rounded-full border text-[12px] font-medium ${item.active ? 'bg-[#10b981]/10 border-[#10b981]/30 text-white' : 'bg-transparent border-white/5 text-white/20'}`}>
+              <div className={`w-3 h-3 rounded-full border-2 ${item.active ? 'bg-[#bef264] border-[#bef264]' : 'border-white/10'}`} />
+              <div className={`px-4 py-2 rounded-full border text-[12px] font-medium ${item.active ? 'bg-[#bef264]/10 border-[#bef264]/30 text-white' : 'bg-transparent border-white/5 text-white/20'}`}>
                 {item.name}
               </div>
             </div>
@@ -386,8 +428,8 @@ const FeatureBentoGrid = () => {
         description="Effortlessly generate and apply scripts to your website or share customers."
       >
         <div className="h-[200px] relative flex items-center justify-center">
-          <div className="w-full h-full bg-gradient-to-t from-[#10b981]/10 to-transparent absolute bottom-0" />
-          <svg className="w-full h-32 text-[#10b981]" viewBox="0 0 400 100">
+          <div className="w-full h-full bg-gradient-to-t from-[#bef264]/10 to-transparent absolute bottom-0" />
+          <svg className="w-full h-32 text-[#bef264]" viewBox="0 0 400 100">
             <motion.path
               d="M 0 80 Q 50 20 100 70 T 200 30 T 300 60 T 400 10"
               fill="none"
@@ -405,7 +447,7 @@ const FeatureBentoGrid = () => {
             </div>
             <div>
               <p className="text-[12px] font-bold text-white">Github <span className="text-[10px] font-normal text-white/40 ml-1">v.alpha 4</span></p>
-              <p className="text-[10px] text-[#10b981]">+ 120 errors found</p>
+              <p className="text-[10px] text-[#bef264]">+ 120 errors found</p>
             </div>
           </div>
         </div>
@@ -416,27 +458,27 @@ const FeatureBentoGrid = () => {
 
 const CaseStudy = () => {
   return (
-    <div className="mt-16 rounded-[40px] overflow-hidden border border-white/10 bg-gradient-to-br from-[#0c0c0c] via-[#0c0c0c] to-[#10b981]/5 p-12 relative">
-      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_0%_0%,rgba(16, 185, 129,0.08)_0%,transparent_50%)] pointer-events-none" />
+    <div className="mt-16 rounded-[40px] overflow-hidden border border-white/10 bg-gradient-to-br from-[#0c0c0c] via-[#0c0c0c] to-[#bef264]/5 p-12 relative">
+      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_0%_0%,rgba(190,242,100,0.08)_0%,transparent_50%)] pointer-events-none" />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
         {/* Left Side */}
         <div className="lg:col-span-7">
           <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-8">
             Duo-lingo empowers its engineers to be force multipliers for expertise with Autometa AI Code spaces.
           </h2>
-          <button className="bg-[#10b981] hover:bg-[#34d399] text-black font-bold text-xs px-6 py-3 rounded-xl transition-all mb-12">
+          <button className="bg-[#bef264] hover:bg-[#d9ff96] text-black font-bold text-xs px-6 py-3 rounded-xl transition-all mb-12">
             Read Documentation
           </button>
           
           <div className="flex gap-4">
-            <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#10b981]/30 hover:bg-[#10b981]/5 transition-all duration-300 group/stat cursor-default">
-              <div className="text-3xl font-bold text-white mb-1 group-hover/stat:text-[#10b981] transition-colors">~25%</div>
+            <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#bef264]/30 hover:bg-[#bef264]/5 transition-all duration-300 group/stat cursor-default">
+              <div className="text-3xl font-bold text-white mb-1 group-hover/stat:text-[#bef264] transition-colors">~25%</div>
               <div className="text-[10px] text-white/50 leading-relaxed group-hover/stat:text-white/70 transition-colors">
                 increase in developer speed with Autometa Copilot
               </div>
             </div>
-            <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#10b981]/30 hover:bg-[#10b981]/5 transition-all duration-300 group/stat cursor-default">
-              <div className="text-3xl font-bold text-white mb-1 group-hover/stat:text-[#10b981] transition-colors">1m</div>
+            <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#bef264]/30 hover:bg-[#bef264]/5 transition-all duration-300 group/stat cursor-default">
+              <div className="text-3xl font-bold text-white mb-1 group-hover/stat:text-[#bef264] transition-colors">1m</div>
               <div className="text-[10px] text-white/50 leading-relaxed group-hover/stat:text-white/70 transition-colors">
                 set-up time for largest repo with Codespaces
               </div>
@@ -461,7 +503,7 @@ const CaseStudy = () => {
 
           <div className="flex gap-6">
             <div className="flex flex-col items-center gap-2">
-               <div className="w-8 h-8 rounded-full bg-[#10b981] flex items-center justify-center text-[10px] text-black font-bold">02</div>
+               <div className="w-8 h-8 rounded-full bg-[#bef264] flex items-center justify-center text-[10px] text-black font-bold">02</div>
                <div className="flex-1 w-[1px] bg-white/10" />
             </div>
             <div className="pb-8">
@@ -538,7 +580,7 @@ const FeatureShowcase = () => {
       <div className="text-center mb-16">
         <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
           Unlock the full power of <br />
-          <span className="text-[#10b981]">AI-driven coding</span>
+          <span className="text-[#bef264]">AI-driven coding</span>
         </h2>
       </div>
 
@@ -556,7 +598,7 @@ const FeatureShowcase = () => {
                <Share2 className="w-3.5 h-3.5" />
             </div>
           </div>
-          <div className="p-8 font-mono text-[13px] leading-relaxed flex text-left">
+          <div className="p-8 font-mono text-[13px] leading-relaxed flex">
             <div className="text-white/20 pr-6 text-right select-none">
               {Array.from({length: 12}).map((_, i) => <div key={i}>{i + 1}</div>)}
             </div>
@@ -581,26 +623,26 @@ const FeatureShowcase = () => {
           </div>
           {/* Ask me anything bar */}
           <div className="px-8 pb-8">
-            <div className="bg-[#171717] border border-white/10 rounded-full py-3 px-6 flex items-center justify-between group/input cursor-pointer hover:border-[#10b981]/30 transition-all duration-300">
+            <div className="bg-[#171717] border border-white/10 rounded-full py-3 px-6 flex items-center justify-between group/input cursor-pointer hover:border-[#bef264]/30 transition-all duration-300">
               <span className="text-[12px] text-white/30 group-hover/input:text-white/50 transition-colors">Ask me anything...</span>
-              <div className="w-6 h-6 bg-[#10b981] rounded-full flex items-center justify-center group-hover/input:scale-110 transition-transform duration-300">
+              <div className="w-6 h-6 bg-[#bef264] rounded-full flex items-center justify-center group-hover/input:scale-110 transition-transform duration-300">
                 <ArrowRight className="w-3.5 h-3.5 text-black" />
               </div>
             </div>
           </div>
         </div>
         {/* Background Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[#10b981]/5 blur-[120px] -z-10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[#bef264]/5 blur-[120px] -z-10" />
       </div>
 
       {/* Feature Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-16 max-w-6xl mx-auto">
         {features.map((feature, i) => (
           <div key={i} className="group cursor-pointer transition-all duration-300 hover:-translate-y-2">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 ${feature.active ? 'bg-[#10b981] text-black shadow-[0_0_20px_rgba(16, 185, 129,0.3)]' : 'bg-white/5 text-white/40 border border-white/10 group-hover:border-[#10b981]/50 group-hover:bg-[#10b981]/10 group-hover:text-[#10b981]'}`}>
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 ${feature.active ? 'bg-[#bef264] text-black shadow-[0_0_20px_rgba(190,242,100,0.3)]' : 'bg-white/5 text-white/40 border border-white/10 group-hover:border-[#bef264]/50 group-hover:bg-[#bef264]/10 group-hover:text-[#bef264]'}`}>
               <feature.icon className="w-6 h-6" />
             </div>
-            <h4 className={`text-lg font-bold mb-3 transition-colors duration-300 ${feature.active ? 'text-[#10b981]' : 'text-white group-hover:text-[#10b981]'}`}>
+            <h4 className={`text-lg font-bold mb-3 transition-colors duration-300 ${feature.active ? 'text-[#bef264]' : 'text-white group-hover:text-[#bef264]'}`}>
               {feature.title}
             </h4>
             <p className="text-[13px] text-white/40 leading-relaxed font-medium transition-colors duration-300 group-hover:text-white/70">
@@ -644,12 +686,12 @@ const PricingSection = () => {
       {/* Decorative side lines for title */}
       <div className="absolute top-[88px] left-1/2 -translate-x-1/2 w-full max-w-[1000px] flex justify-between px-6 pointer-events-none hidden md:flex">
         <div className="flex flex-col items-center">
-          <div className="w-[1px] h-20 bg-gradient-to-b from-transparent via-[#10b981]/50 to-transparent" />
-          <div className="w-3 h-3 rounded-full bg-[#10b981]/20 border border-[#10b981]/40 blur-[2px]" />
+          <div className="w-[1px] h-20 bg-gradient-to-b from-transparent via-[#bef264]/50 to-transparent" />
+          <div className="w-3 h-3 rounded-full bg-[#bef264]/20 border border-[#bef264]/40 blur-[2px]" />
         </div>
         <div className="flex flex-col items-center">
-          <div className="w-[1px] h-20 bg-gradient-to-b from-transparent via-[#10b981]/50 to-transparent" />
-          <div className="w-3 h-3 rounded-full bg-[#10b981]/20 border border-[#10b981]/40 blur-[2px]" />
+          <div className="w-[1px] h-20 bg-gradient-to-b from-transparent via-[#bef264]/50 to-transparent" />
+          <div className="w-3 h-3 rounded-full bg-[#bef264]/20 border border-[#bef264]/40 blur-[2px]" />
         </div>
       </div>
 
@@ -657,11 +699,11 @@ const PricingSection = () => {
         <div className="inline-block relative">
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-4 px-12">
             Integrating with <br />
-            <span className="text-[#10b981]">Top Tools</span>
+            <span className="text-[#bef264]">Top Tools</span>
           </h2>
           {/* Subtle horizontal lines for the frame effect */}
-          <div className="absolute top-1/2 -translate-y-1/2 left-0 w-8 h-[1px] bg-gradient-to-r from-transparent to-[#10b981]/30" />
-          <div className="absolute top-1/2 -translate-y-1/2 right-0 w-8 h-[1px] bg-gradient-to-l from-transparent to-[#10b981]/30" />
+          <div className="absolute top-1/2 -translate-y-1/2 left-0 w-8 h-[1px] bg-gradient-to-r from-transparent to-[#bef264]/30" />
+          <div className="absolute top-1/2 -translate-y-1/2 right-0 w-8 h-[1px] bg-gradient-to-l from-transparent to-[#bef264]/30" />
         </div>
       </div>
 
@@ -669,10 +711,10 @@ const PricingSection = () => {
         {plans.map((plan, i) => (
           <div 
             key={i}
-            className={`relative group bg-[#121212] border ${plan.active ? 'border-[#10b981]/30' : 'border-[#262626]'} rounded-[32px] p-8 transition-all duration-300 hover:border-[#10b981]/30 flex flex-col`}
+            className={`relative group bg-[#121212] border ${plan.active ? 'border-[#bef264]/30' : 'border-[#262626]'} rounded-[32px] p-8 transition-all duration-300 hover:border-[#bef264]/30 flex flex-col`}
           >
             {plan.active && (
-              <div className="absolute inset-0 bg-[#10b981]/5 blur-[80px] rounded-full -z-10" />
+              <div className="absolute inset-0 bg-[#bef264]/5 blur-[80px] rounded-full -z-10" />
             )}
             
             <div className="flex items-center justify-between mb-8">
@@ -681,7 +723,7 @@ const PricingSection = () => {
                 <h3 className="text-xl font-bold text-white">{plan.name}</h3>
               </div>
               {plan.badge && (
-                <span className="bg-[#10b981]/10 text-[#10b981] text-[10px] font-bold px-3 py-1 rounded-full border border-[#10b981]/20">
+                <span className="bg-[#bef264]/10 text-[#bef264] text-[10px] font-bold px-3 py-1 rounded-full border border-[#bef264]/20">
                   {plan.badge}
                 </span>
               )}
@@ -702,7 +744,7 @@ const PricingSection = () => {
             <div className="space-y-4 mb-12 flex-1">
               {plan.features.map((feature, j) => (
                 <div key={j} className="flex items-center gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-[#10b981]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#bef264]" />
                   <span className="text-[13px] text-white/80">{feature}</span>
                 </div>
               ))}
@@ -711,7 +753,7 @@ const PricingSection = () => {
             <Button 
               className={`w-full py-6 rounded-xl font-bold flex items-center justify-center gap-2 transition-all duration-300 ${
                 plan.active 
-                  ? 'bg-[#10b981] hover:bg-[#10b981]/90 text-black' 
+                  ? 'bg-[#bef264] hover:bg-[#bef264]/90 text-black' 
                   : 'bg-white/5 hover:bg-white/10 text-white border border-white/10'
               }`}
             >
@@ -752,12 +794,12 @@ const IntegrationsSection = () => {
 
   return (
     <div className="mt-40 relative py-20 overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#10b981]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#bef264]/10 rounded-full blur-[120px] pointer-events-none" />
       
       <div className="text-center mb-20 relative z-10">
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
           Integrating with <br />
-          <span className="text-[#10b981]">Top Tools</span>
+          <span className="text-[#bef264]">Top Tools</span>
         </h2>
       </div>
 
@@ -767,7 +809,7 @@ const IntegrationsSection = () => {
           {row1.map((tool, i) => (
             <div
               key={i}
-              className={`w-20 h-20 md:w-24 md:h-24 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center group cursor-pointer transition-all duration-500 shrink-0 ${tool.active ? 'border-[#10b981]/30 bg-[#10b981]/5 shadow-[0_0_30px_rgba(16, 185, 129,0.1)]' : 'hover:border-white/20 hover:bg-white/[0.05]'}`}
+              className={`w-20 h-20 md:w-24 md:h-24 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center group cursor-pointer transition-all duration-500 shrink-0 ${tool.active ? 'border-[#bef264]/30 bg-[#bef264]/5 shadow-[0_0_30px_rgba(190,242,100,0.1)]' : 'hover:border-white/20 hover:bg-white/[0.05]'}`}
             >
               <div className={`w-6 h-6 md:w-8 md:h-8 opacity-40 group-hover:opacity-100 transition-opacity duration-300 ${tool.color} flex items-center justify-center`}>
                 <div className="w-full h-full flex items-center justify-center font-bold text-[10px] md:text-[12px] tracking-tighter">
@@ -797,7 +839,7 @@ const IntegrationsSection = () => {
           {row2.map((tool, i) => (
             <div
               key={i}
-              className={`w-20 h-20 md:w-24 md:h-24 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center group cursor-pointer transition-all duration-500 shrink-0 ${tool.active ? 'border-[#10b981]/30 bg-[#10b981]/5 shadow-[0_0_30px_rgba(16, 185, 129,0.1)]' : 'hover:border-white/20 hover:bg-white/[0.05]'}`}
+              className={`w-20 h-20 md:w-24 md:h-24 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center group cursor-pointer transition-all duration-500 shrink-0 ${tool.active ? 'border-[#bef264]/30 bg-[#bef264]/5 shadow-[0_0_30px_rgba(190,242,100,0.1)]' : 'hover:border-white/20 hover:bg-white/[0.05]'}`}
             >
               <div className={`w-6 h-6 md:w-8 md:h-8 opacity-40 group-hover:opacity-100 transition-opacity duration-300 ${tool.color} flex items-center justify-center`}>
                 <div className="w-full h-full flex items-center justify-center font-bold text-[10px] md:text-[12px] tracking-tighter">
@@ -875,7 +917,7 @@ const FooterSpotlightText = () => {
           NextAi
         </motion.h1>
         <motion.h1 
-          className="text-[20vw] font-black leading-none tracking-tighter text-[#10b981] select-none text-center absolute inset-0 z-20 pointer-events-none"
+          className="text-[20vw] font-black leading-none tracking-tighter text-[#bef264] select-none text-center absolute inset-0 z-20 pointer-events-none"
           style={{
             maskImage: useMotionTemplate`
               radial-gradient(
@@ -905,7 +947,8 @@ export default function Page() {
   const containerRef = useRef<HTMLDivElement>(null)
   
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-[#10b981]/30 overflow-x-hidden">
+    <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-[#bef264]/30 overflow-x-hidden">
+      <TopBanner />
       <Navbar />
       
       {/* Hero Section */}
@@ -915,26 +958,26 @@ export default function Page() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-[#10b981]/10 border border-[#10b981]/20 px-4 py-1.5 rounded-full mb-8"
+            className="inline-flex items-center gap-2 bg-[#bef264]/10 border border-[#bef264]/20 px-4 py-1.5 rounded-full mb-8"
           >
-            <Sparkles className="w-4 h-4 text-[#10b981]" />
-            <span className="text-[13px] font-medium text-[#10b981]">Automate AI Code Generator</span>
+            <Sparkles className="w-4 h-4 text-[#bef264]" />
+            <span className="text-[13px] font-medium text-[#bef264]">Automate AI Code Generator</span>
           </motion.div>
 
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-3xl md:text-[68px] font-light tracking-tight max-w-[1200px] mx-auto mb-10 leading-[1.1] text-white"
+            className="text-5xl md:text-[68px] font-light tracking-tight max-w-[900px] mx-auto mb-10 leading-[1.1] text-white"
           >
-            <span className="inline-block md:block whitespace-nowrap">The world&apos;s most widely adopted</span>{" "}
-            <span className="text-[#10b981] inline-block md:block whitespace-nowrap">
+            The world&apos;s most widely adopted <br />
+            <span className="text-[#bef264]">
               AI developer tool.
             </span>
           </motion.h1>
 
           <CodeEditor />
-          <LogoMarquee />
+          <LogoSection />
         </div>
       </section>
 
@@ -949,19 +992,18 @@ export default function Page() {
         </div>
 
         {/* Background Decorative Elements */}
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-[#10b981]/5 rounded-full blur-[120px] -z-10" />
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#10b981]/5 rounded-full blur-[150px] -z-10" />
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-[#bef264]/5 rounded-full blur-[120px] -z-10" />
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#bef264]/5 rounded-full blur-[150px] -z-10" />
       </section>
 
       <Testimonial />
       <FAQ />
       <FinalCTA />
-      <FloatingPrompt />
       
       {/* Footer */}
       <footer className="relative bg-[#101010] pt-24 pb-12 px-6 md:px-20 rounded-t-[60px] md:rounded-t-[80px] overflow-hidden">
         {/* Decorative Glow */}
-        <div className="absolute top-0 right-20 w-64 h-64 bg-[#10b981]/5 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-0 right-20 w-64 h-64 bg-[#bef264]/5 rounded-full blur-[100px] pointer-events-none" />
         
         <div className="container mx-auto relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-24">
@@ -969,8 +1011,8 @@ export default function Page() {
             <div className="space-y-8">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 flex items-center justify-center">
-                  <div className="w-6 h-6 border-2 border-[#10b981] rounded-full flex items-center justify-center">
-                    <div className="w-3 h-3 bg-[#10b981] rounded-full" />
+                  <div className="w-6 h-6 border-2 border-[#bef264] rounded-full flex items-center justify-center">
+                    <div className="w-3 h-3 bg-[#bef264] rounded-full" />
                   </div>
                 </div>
                 <span className="text-2xl font-bold tracking-tighter text-white">NextAi</span>
@@ -991,7 +1033,7 @@ export default function Page() {
                       key={i}
                       href="#" 
                       aria-label={social.label}
-                      className="w-10 h-10 rounded-full bg-[#10b981]/10 border border-[#10b981]/20 flex items-center justify-center text-[#10b981] hover:bg-[#10b981] hover:text-[#0a0a0a] transition-all duration-300 hover:scale-110"
+                      className="w-10 h-10 rounded-full bg-[#bef264]/10 border border-[#bef264]/20 flex items-center justify-center text-[#bef264] hover:bg-[#bef264] hover:text-[#0a0a0a] transition-all duration-300 hover:scale-110"
                     >
                       <social.icon className="w-4 h-4" />
                     </a>
@@ -1006,7 +1048,7 @@ export default function Page() {
               <ul className="space-y-4">
                 {['About us', 'Competencies', 'Certification Process', 'Accreditation'].map((link) => (
                   <li key={link}>
-                    <a href="#" className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
+                    <a href="#" className="text-white/50 hover:text-[#bef264] transition-colors text-sm font-medium">
                       {link}
                     </a>
                   </li>
@@ -1020,7 +1062,7 @@ export default function Page() {
               <ul className="space-y-4">
                 {['Impartiality Policy', 'Certification Policy', 'Use Of The AI Mark', 'Sitemap'].map((link) => (
                   <li key={link}>
-                    <a href="#" className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
+                    <a href="#" className="text-white/50 hover:text-[#bef264] transition-colors text-sm font-medium">
                       {link}
                     </a>
                   </li>
@@ -1033,7 +1075,7 @@ export default function Page() {
               <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Reach us</h3>
               <div className="space-y-6">
                 <div className="flex gap-4 items-start">
-                  <MapPin className="w-5 h-5 text-[#10b981] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#bef264] shrink-0 mt-0.5" />
                   <p className="text-white/50 text-sm leading-relaxed">
                     213-4, Tech Hub Bldg,<br />
                     Innovation Street 2,<br />
@@ -1041,15 +1083,15 @@ export default function Page() {
                   </p>
                 </div>
                 <div className="flex gap-4 items-center">
-                  <Mail className="w-5 h-5 text-[#10b981] shrink-0" />
-                  <a href="mailto:hello@nextai.com" className="text-white/50 hover:text-[#10b981] transition-colors text-sm">
+                  <Mail className="w-5 h-5 text-[#bef264] shrink-0" />
+                  <a href="mailto:hello@nextai.com" className="text-white/50 hover:text-[#bef264] transition-colors text-sm">
                     hello@nextai.com
                   </a>
                 </div>
                 <div className="space-y-3">
                   <div className="flex gap-4 items-center">
-                    <Phone className="w-5 h-5 text-[#10b981] shrink-0" />
-                    <a href="tel:+15551234567" className="text-white/50 hover:text-[#10b981] transition-colors text-sm">
+                    <Phone className="w-5 h-5 text-[#bef264] shrink-0" />
+                    <a href="tel:+15551234567" className="text-white/50 hover:text-[#bef264] transition-colors text-sm">
                       +1 (555) 123 4567
                     </a>
                   </div>
@@ -1070,7 +1112,7 @@ export default function Page() {
             </p>
             <div className="flex gap-8">
               {['Terms Of Use', 'Privacy Policy', 'Licensing'].map((item) => (
-                <a key={item} href="#" className="text-white/40 hover:text-[#10b981] transition-colors text-[12px] font-medium tracking-wide">
+                <a key={item} href="#" className="text-white/40 hover:text-[#bef264] transition-colors text-[12px] font-medium tracking-wide">
                   {item}
                 </a>
               ))}
