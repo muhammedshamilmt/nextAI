@@ -32,14 +32,14 @@ export function CTASection({ title, subtitle, action, className }: CTAProps) {
         <Button 
           variant={action.variant || "default"} 
           size="lg" 
-          className="animate-appear delay-100 bg-[#bef264] hover:bg-[#bef264]/90 text-black font-bold px-10 py-7 rounded-xl text-lg"
+          className="animate-appear delay-100 bg-[#bef264] hover:bg-[#bef264]/90 text-black font-bold px-8 py-6 rounded-xl text-lg shadow-[0_0_20px_rgba(190,242,100,0.3)]"
           asChild
         >
           <a href={action.href}>{action.text}</a>
         </Button>
       </div>
-      <div className="absolute left-0 top-0 h-full w-full translate-y-[1rem] opacity-80 transition-all duration-500 ease-in-out group-hover:translate-y-[-2rem] group-hover:opacity-100">
-        <Glow variant="bottom" className="animate-appear-zoom delay-300" />
+      <div className="absolute left-0 top-0 h-full w-full translate-y-[-2rem] opacity-60 transition-all duration-700 ease-in-out group-hover:translate-y-[-4rem] group-hover:opacity-100">
+        <Glow variant="top" className="animate-appear-zoom delay-300" />
       </div>
     </section>
   )
