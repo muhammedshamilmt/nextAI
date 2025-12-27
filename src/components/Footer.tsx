@@ -1,9 +1,45 @@
 "use client"
 
-import React, { useRef } from 'react'
+import React, { useRef, useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion'
-import { Twitter, Linkedin } from 'lucide-react'
+import { Twitter, Linkedin, Sun, Moon, Monitor } from 'lucide-react'
+import { useTheme } from 'next-themes'
 import Link from 'next/link'
+
+const ThemeToggle = () => {
+  const { theme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => setMounted(true), [])
+
+  if (!mounted) return null
+
+  return (
+    <div className="flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10">
+      <button
+        onClick={() => setTheme('light')}
+        className={`p-1.5 rounded-full transition-all ${theme === 'light' ? 'bg-[#10b981] text-black shadow-lg shadow-[#10b981]/20' : 'text-white/40 hover:text-white'}`}
+        title="Light Mode"
+      >
+        <Sun className="w-3.5 h-3.5" />
+      </button>
+      <button
+        onClick={() => setTheme('dark')}
+        className={`p-1.5 rounded-full transition-all ${theme === 'dark' ? 'bg-[#10b981] text-black shadow-lg shadow-[#10b981]/20' : 'text-white/40 hover:text-white'}`}
+        title="Dark Mode"
+      >
+        <Moon className="w-3.5 h-3.5" />
+      </button>
+      <button
+        onClick={() => setTheme('system')}
+        className={`p-1.5 rounded-full transition-all ${theme === 'system' ? 'bg-[#10b981] text-black shadow-lg shadow-[#10b981]/20' : 'text-white/40 hover:text-white'}`}
+        title="System Theme"
+      >
+        <Monitor className="w-3.5 h-3.5" />
+      </button>
+    </div>
+  )
+}
 
 const FooterSpotlightText = () => {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -153,16 +189,19 @@ export const Footer = () => {
           <p className="text-white/40 text-[12px] font-medium tracking-wide">
             Copyright © 2025 NextAi. All rights reserved.
           </p>
-          <div className="flex gap-8">
-            {[
-              { name: 'Terms of Service', href: '/terms' },
-              { name: 'Privacy Policy', href: '/privacy' },
-              { name: 'Licensing', href: '#' }
-            ].map((item) => (
-              <Link key={item.name} href={item.href} className="text-white/40 hover:text-[#10b981] transition-colors text-[12px] font-medium tracking-wide">
-                {item.name}
-              </Link>
-            ))}
+          <div className="flex items-center gap-6">
+            <ThemeToggle />
+            <div className="flex gap-8">
+              {[
+                { name: 'Terms of Service', href: '/terms' },
+                { name: 'Privacy Policy', href: '/privacy' },
+                { name: 'Licensing', href: '#' }
+              ].map((item) => (
+                <Link key={item.name} href={item.href} className="text-white/40 hover:text-[#10b981] transition-colors text-[12px] font-medium tracking-wide">
+                  {item.name}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </div>
