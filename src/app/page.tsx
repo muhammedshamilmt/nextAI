@@ -23,7 +23,14 @@ import {
   GitBranch,
   ShieldCheck,
   CheckCircle2,
-  ExternalLink
+  ExternalLink,
+  Facebook,
+  Instagram,
+  Twitter,
+  Linkedin,
+  MapPin,
+  Mail,
+  Phone
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Testimonial } from '@/components/Testimonial'
@@ -937,45 +944,129 @@ export default function Page() {
       <FinalCTA />
       
       {/* Footer */}
-      <footer className="pt-40 pb-12 bg-[#0a0a0a] relative overflow-hidden">
-        {/* Deep background glow */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-gradient-to-t from-[#bef264]/10 to-transparent blur-[120px] pointer-events-none opacity-50" />
+      <footer className="relative bg-[#101010] pt-24 pb-12 px-6 md:px-20 rounded-t-[60px] md:rounded-t-[80px] overflow-hidden">
+        {/* Decorative Glow */}
+        <div className="absolute top-0 right-20 w-64 h-64 bg-[#bef264]/5 rounded-full blur-[100px] pointer-events-none" />
         
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="relative mb-20 overflow-hidden">
+        <div className="container mx-auto relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-24">
+            {/* Brand Column */}
+            <div className="space-y-8">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 flex items-center justify-center">
+                  <div className="w-6 h-6 border-2 border-[#bef264] rounded-full flex items-center justify-center">
+                    <div className="w-3 h-3 bg-[#bef264] rounded-full" />
+                  </div>
+                </div>
+                <span className="text-2xl font-bold tracking-tighter text-white">NextAi</span>
+              </div>
+              <p className="text-white/60 text-sm leading-relaxed max-w-[240px]">
+                NextAi enables developers and teams to build high-quality applications faster with AI power.
+              </p>
+              <div>
+                <h3 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Follow us</h3>
+                <div className="flex gap-3">
+                  {[
+                    { icon: Facebook, label: 'Facebook' },
+                    { icon: Twitter, label: 'Twitter' },
+                    { icon: Instagram, label: 'Instagram' },
+                    { icon: Linkedin, label: 'LinkedIn' }
+                  ].map((social, i) => (
+                    <a 
+                      key={i}
+                      href="#" 
+                      aria-label={social.label}
+                      className="w-10 h-10 rounded-full bg-[#bef264]/10 border border-[#bef264]/20 flex items-center justify-center text-[#bef264] hover:bg-[#bef264] hover:text-[#0a0a0a] transition-all duration-300 hover:scale-110"
+                    >
+                      <social.icon className="w-4 h-4" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Quick Links</h3>
+              <ul className="space-y-4">
+                {['About us', 'Competencies', 'Certification Process', 'Accreditation'].map((link) => (
+                  <li key={link}>
+                    <a href="#" className="text-white/50 hover:text-[#bef264] transition-colors text-sm font-medium">
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Policies */}
+            <div>
+              <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Policies & Resources</h3>
+              <ul className="space-y-4">
+                {['Impartiality Policy', 'Certification Policy', 'Use Of The AI Mark', 'Sitemap'].map((link) => (
+                  <li key={link}>
+                    <a href="#" className="text-white/50 hover:text-[#bef264] transition-colors text-sm font-medium">
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Reach Us */}
+            <div>
+              <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Reach us</h3>
+              <div className="space-y-6">
+                <div className="flex gap-4 items-start">
+                  <MapPin className="w-5 h-5 text-[#bef264] shrink-0 mt-0.5" />
+                  <p className="text-white/50 text-sm leading-relaxed">
+                    213-4, Tech Hub Bldg,<br />
+                    Innovation Street 2,<br />
+                    San Francisco, CA, USA
+                  </p>
+                </div>
+                <div className="flex gap-4 items-center">
+                  <Mail className="w-5 h-5 text-[#bef264] shrink-0" />
+                  <a href="mailto:hello@nextai.com" className="text-white/50 hover:text-[#bef264] transition-colors text-sm">
+                    hello@nextai.com
+                  </a>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex gap-4 items-center">
+                    <Phone className="w-5 h-5 text-[#bef264] shrink-0" />
+                    <a href="tel:+15551234567" className="text-white/50 hover:text-[#bef264] transition-colors text-sm">
+                      +1 (555) 123 4567
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Large Hero Text Integration */}
+          <div className="relative border-t border-white/5 pt-12 -mx-6 md:-mx-20 overflow-hidden">
              <motion.h1 
                initial={{ opacity: 0, y: 100 }}
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
                transition={{ duration: 1, ease: "easeOut" }}
-               className="text-[25vw] font-black leading-none tracking-tighter text-white/[0.03] select-none text-center lg:-mb-12"
+               className="text-[20vw] font-black leading-none tracking-tighter text-white/[0.04] select-none text-center"
              >
                NextAi
              </motion.h1>
           </div>
 
-          <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-10 pt-12 border-t border-white/5">
-            <div className="flex flex-col items-center md:items-start gap-4">
-               <div className="flex items-center gap-2">
-                 <div className="w-5 h-5 border-2 border-white/10 rounded-full flex items-center justify-center">
-                   <div className="w-2 h-2 bg-white/10 rounded-full" />
-                 </div>
-                 <span className="text-md font-bold tracking-tighter text-white/20">NextAi</span>
-               </div>
-               <p className="text-[11px] font-medium text-white/20 tracking-wider uppercase">
-                 © 2025, NextAi. Designed By Orchids.
-               </p>
-            </div>
-
-            <div className="flex gap-8 text-[11px] font-bold uppercase tracking-widest text-white/30">
-              <a href="#" className="hover:text-[#bef264] transition-colors">Twitter</a>
-              <a href="#" className="hover:text-[#bef264] transition-colors">Github</a>
-              <a href="#" className="hover:text-[#bef264] transition-colors">Discord</a>
-              <a href="#" className="hover:text-[#bef264] transition-colors">LinkedIn</a>
-            </div>
-
-            <div className="text-[11px] font-medium text-white/20 tracking-wider uppercase">
-              Built with Next.js & Framer.
+          {/* Bottom Bar */}
+          <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p className="text-white/40 text-[12px] font-medium tracking-wide">
+              Copyright © 2025 NextAi. All rights reserved.
+            </p>
+            <div className="flex gap-8">
+              {['Terms Of Use', 'Privacy Policy', 'Licensing'].map((item) => (
+                <a key={item} href="#" className="text-white/40 hover:text-[#bef264] transition-colors text-[12px] font-medium tracking-wide">
+                  {item}
+                </a>
+              ))}
             </div>
           </div>
         </div>
