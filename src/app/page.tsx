@@ -36,6 +36,8 @@ import { Button } from '@/components/ui/button'
 import { Testimonial } from '@/components/Testimonial'
 import { FAQ } from '@/components/FAQ'
 import { FinalCTA } from '@/components/FinalCTA'
+import { LogoMarquee } from '@/components/LogoMarquee'
+import { FloatingPrompt } from '@/components/FloatingPrompt'
 
 const TopBanner = () => (
   <div className="w-full bg-[#bef264] py-2 text-center relative overflow-hidden">
@@ -221,43 +223,10 @@ const CodeEditor = () => {
         </div>
       </motion.div>
 
-      {/* Floating Prompt Card */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.6 }}
-        className="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-xl"
-      >
-        <div className="bg-[#141414]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-3 flex items-center justify-between shadow-2xl">
-          <div className="flex items-center gap-3 px-2">
-            <div className="w-8 h-8 rounded-lg bg-[#bef264]/20 flex items-center justify-center">
-              <span className="text-[#bef264] font-bold text-lg">A</span>
-            </div>
-            <p className="text-[10px] text-white/60 leading-tight max-w-[180px]">
-              Cost-effective solution to generate text in seconds and increasing your conversion rate.
-            </p>
-          </div>
-          <Button className="bg-[#bef264] hover:bg-[#d9ff96] text-black font-bold text-sm px-6 py-3 rounded-xl flex items-center gap-2 transition-all h-auto">
-            Get started now
-            <ArrowRight size={16} />
-          </Button>
-        </div>
-      </motion.div>
     </div>
   )
 }
 
-const LogoSection = () => {
-  return (
-    <div className="mt-32 w-full max-w-6xl mx-auto px-6">
-      <div className="flex flex-wrap items-center justify-center gap-12 md:gap-20 opacity-40 grayscale brightness-200">
-        {['Adobe', 'Mercedes-Benz', 'NETFLIX', 'Discord', 'Canva', 'Wish', 'Forbes'].map((logo) => (
-          <span key={logo} className="text-xl font-bold text-white tracking-tight">{logo}</span>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 const BentoCard = ({ children, className, title, description }: { children?: React.ReactNode, className?: string, title?: string, description?: string }) => {
   const cardRef = useRef<HTMLDivElement>(null)
@@ -976,7 +945,7 @@ export default function Page() {
           </motion.h1>
 
           <CodeEditor />
-          <LogoSection />
+          <LogoMarquee />
         </div>
       </section>
 
@@ -998,6 +967,7 @@ export default function Page() {
       <Testimonial />
       <FAQ />
       <FinalCTA />
+      <FloatingPrompt />
       
       {/* Footer */}
       <footer className="relative bg-[#101010] pt-24 pb-12 px-6 md:px-20 rounded-t-[60px] md:rounded-t-[80px] overflow-hidden">
