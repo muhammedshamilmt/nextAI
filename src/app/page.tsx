@@ -918,10 +918,10 @@ export default function Page() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-5xl md:text-[68px] font-light tracking-tight max-w-[1000px] mx-auto mb-10 leading-[1.1] text-white"
+            className="text-3xl md:text-[68px] font-light tracking-tight max-w-[1200px] mx-auto mb-10 leading-[1.1] text-white"
           >
-            The world&apos;s most widely adopted <br />
-            <span className="text-[#10b981]">
+            <span className="inline-block md:block whitespace-nowrap">The world&apos;s most widely adopted</span>{" "}
+            <span className="text-[#10b981] inline-block md:block whitespace-nowrap">
               AI developer tool.
             </span>
           </motion.h1>
