@@ -470,7 +470,7 @@ const CaseStudy = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 relative z-10">
           <div className="flex flex-col justify-between">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1] mb-10 tracking-tight max-w-[500px]">
+              <h2 className="text-2xl md:text-[32px] font-bold text-white leading-[1.2] mb-8 tracking-tight max-w-[450px]">
                 Duo-lingo empowers its engineers to be force multipliers for expertise with Autometa AI Code spaces.
               </h2>
               <Button className="bg-[#10b981] hover:bg-[#10b981]/90 text-[#0a0a0a] font-bold px-6 py-3 rounded-lg text-[14px] transition-all transform hover:scale-105 h-auto">
