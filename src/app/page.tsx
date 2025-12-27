@@ -26,6 +26,7 @@ import {
   ExternalLink
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import TestimonialsSection from '@/components/ui/testimonial-v2'
 
 const TopBanner = () => (
   <div className="w-full bg-[#bef264] py-2 text-center relative overflow-hidden">
@@ -923,6 +924,7 @@ export default function Page() {
           <FeatureShowcase />
           <PricingSection />
           <IntegrationsSection />
+          <TestimonialsSection />
         </div>
 
         {/* Background Decorative Elements */}
