@@ -62,7 +62,8 @@ const Navbar = () => {
           </div>
 
           <div className="hidden lg:flex items-center gap-6">
-            {['Features', 'Integrations', 'About', 'Docs', 'Pricing'].map((item) => (
+            <a href="/features" className="text-[13px] font-medium text-white/60 hover:text-white transition-colors">Features</a>
+            {['Integrations', 'About', 'Docs', 'Pricing'].map((item) => (
               <a 
                 key={item} 
                 href="#" 
