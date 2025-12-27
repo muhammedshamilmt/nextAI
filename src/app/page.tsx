@@ -226,7 +226,7 @@ const CodeEditor = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.6 }}
-        className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[90%] md:w-[600px] z-20"
+        className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] md:w-[600px] z-50"
       >
         <div className="bg-[#121212]/90 backdrop-blur-xl border border-[#262626] rounded-xl p-4 flex items-center justify-between shadow-2xl">
           <div className="flex items-center gap-3">
