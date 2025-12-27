@@ -28,16 +28,16 @@ export const Navbar = () => {
             </Link>
           </div>
 
-            <div className="hidden lg:flex items-center gap-6">
-              <Link href="/features" className="text-[13px] font-medium text-white/60 hover:text-white transition-colors">Features</Link>
-              <Link href="/pricing" className="text-[13px] font-medium text-white/60 hover:text-white transition-colors">Pricing</Link>
-              <Link 
-                href="/docs" 
-                className="text-[13px] font-medium text-white/60 hover:text-white transition-colors"
-              >
-                Docs
-              </Link>
-            </div>
+          <div className="hidden lg:flex items-center gap-6">
+            <Link href="/features" className="text-[13px] font-medium text-white/60 hover:text-white transition-colors">Features</Link>
+            <Link href="/pricing" className="text-[13px] font-medium text-white/60 hover:text-white transition-colors">Pricing</Link>
+            <a 
+              href="#" 
+              className="text-[13px] font-medium text-white/60 hover:text-white transition-colors"
+            >
+              Docs
+            </a>
+          </div>
         </div>
 
         <div className="flex items-center gap-6">
