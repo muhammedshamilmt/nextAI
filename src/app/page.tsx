@@ -103,36 +103,22 @@ const Navbar = () => {
 
 const CodeEditor = () => {
   return (
-    <div className="relative w-full max-w-[900px] mx-auto mt-20 group">
-      {/* Background Arch & Glow */}
-      <div className="hero-arch" />
-      <div className="hero-arch-dots hidden md:block">
-        {[...Array(11)].map((_, i) => (
-          <div 
-            key={i} 
-            className="arch-dot" 
-            style={{ 
-              left: `${10 + i * 8}%`, 
-              top: `${Math.sin((i / 10) * Math.PI) * -15 + 100}%`,
-              opacity: 0.3 + Math.sin((i / 10) * Math.PI) * 0.7
-            }} 
-          />
-        ))}
+    <div className="relative w-full max-w-[1200px] mx-auto mt-20 group">
+      {/* Background Hero Image */}
+      <div className="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] aspect-[16/9] opacity-90 pointer-events-none select-none -z-10 overflow-hidden">
+        <img 
+          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766814163308.png?width=8000&height=8000&resize=contain" 
+          alt="Hero background arch"
+          className="w-full h-full object-contain"
+        />
       </div>
-      <div className="hero-glow" />
-      
-      {/* Light Trails */}
-      <div className="light-trail left-[-150px] top-[10%] rotate-[45deg] hidden lg:block" />
-      <div className="light-trail right-[-150px] top-[10%] rotate-[-45deg] hidden lg:block" />
-      <div className="light-trail left-[-250px] top-[40%] rotate-[90deg] opacity-50 hidden lg:block" />
-      <div className="light-trail right-[-250px] top-[40%] rotate-[-90deg] opacity-50 hidden lg:block" />
       
       {/* Editor Frame */}
       <motion.div 
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="bg-[#0a0a0a] border border-[#262626] rounded-xl overflow-hidden code-window-glow relative z-10 code-editor-bg"
+        className="bg-[#0a0a0a]/80 backdrop-blur-sm border border-[#262626] rounded-xl overflow-hidden code-window-glow relative z-10 code-editor-bg max-w-[900px] mx-auto"
       >
         {/* Title Bar */}
         <div className="bg-[#121212] border-b border-[#262626] px-4 py-3 flex items-center justify-between">
