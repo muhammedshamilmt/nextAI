@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useState, useRef, useEffect } from 'react'
-import { motion, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion'
+import React, { useState, useEffect, useRef } from 'react'
+import { motion, useScroll, useTransform, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion'
 import { 
   ChevronDown, 
   Terminal, 
@@ -31,14 +31,15 @@ import {
   MapPin,
   Mail,
   Phone,
-  Rocket,
-  Shield,
-  ZapIcon,
-  Cloud,
-  Database,
-  Lock
+  BarChart3,
+  MousePointer2,
+  Lock,
+  Cloud
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { FAQ } from '@/components/FAQ'
+import { FinalCTA } from '@/components/FinalCTA'
+import { FloatingPrompt } from '@/components/FloatingPrompt'
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
@@ -62,7 +63,7 @@ const Navbar = () => {
           </div>
 
           <div className="hidden lg:flex items-center gap-6">
-            <a href="/features" className="text-[13px] font-medium text-white transition-colors">Features</a>
+            <a href="/features" className="text-[13px] font-medium text-[#10b981] transition-colors">Features</a>
             {['Integrations', 'About', 'Docs', 'Pricing'].map((item) => (
               <a 
                 key={item} 
@@ -130,8 +131,8 @@ const FeatureBentoGrid = () => {
       {/* Large Top Left Card */}
       <BentoCard 
         className="md:col-span-7 min-h-[480px] bg-gradient-to-b from-[#121212] to-[#10b981]/5"
-        title="AI-Powered Script Generation"
-        description="Leverage advanced neural networks to generate production-ready scripts in seconds."
+        title="Create scripts and links"
+        description="Effortlessly generate and apply scripts to your website or share links with customers."
       >
         <div className="relative h-full flex flex-col items-center justify-center pt-8">
           <div className="absolute top-0 left-0 w-12 h-12 rounded-full bg-[#10b981]/10 flex items-center justify-center">
@@ -142,7 +143,7 @@ const FeatureBentoGrid = () => {
                 <div className="w-2 h-2 rounded-full bg-red-500/20" />
                 <div className="w-2 h-2 rounded-full bg-yellow-500/20" />
                 <div className="w-2 h-2 rounded-full bg-green-500/20" />
-                <span className="ml-4 text-[10px] text-white/20 font-mono tracking-widest">script.py</span>
+                <span className="ml-4 text-[10px] text-white/20 font-mono tracking-widest">badge.scss</span>
              </div>
              <div className="p-6 font-mono text-[12px] leading-relaxed text-left">
                 <div className="flex gap-4">
@@ -150,28 +151,30 @@ const FeatureBentoGrid = () => {
                     {Array.from({length: 8}).map((_, i) => <div key={i}>{i + 1}</div>)}
                   </div>
                   <div className="flex-1 space-y-1">
-                    <div><span className="text-purple-400">def</span> <span className="text-[#10b981]">analyze_data</span>(data):</div>
-                    <div className="pl-4 text-white/60">processed = data.map(x =&gt; x * <span className="text-[#3b82f6]">2</span>)</div>
-                    <div className="pl-4 text-white/60"><span className="text-purple-400">return</span> np.mean(processed)</div>
-                    <div className="mt-4"><span className="text-white/40"># AI optimized loop</span></div>
-                    <div className="text-white/60"><span className="text-purple-400">for</span> item <span className="text-purple-400">in</span> processed:</div>
-                    <div className="pl-4 text-white/60">log.info(f<span className="text-yellow-200">"Processing {item}"</span>)</div>
+                    <div><span className="text-[#10b981]">.badge</span> &#123;</div>
+                    <div className="pl-4 text-white/60">--bs-badge-border-radius: <span className="text-[#3b82f6]">0.15rem</span>;</div>
+                    <div className="pl-4 text-white/60">--bs-badge-font-weight: <span className="text-[#3b82f6]">500</span>;</div>
+                    <div className="pl-4 text-white/60">--bs-badge-padding-x: <span className="text-[#3b82f6]">0.5rem</span>;</div>
+                    <div className="pl-4 text-white/60">--bs-badge-padding-y: <span className="text-[#3b82f6]">0.25rem</span>;</div>
+                    <div>&#125;</div>
+                    <div className="mt-4"><span className="text-[#10b981]">display</span>: <span className="text-[#3b82f6]">inline-flex</span>;</div>
+                    <div><span className="text-[#10b981]">align-items</span>: <span className="text-[#3b82f6]">center</span>;</div>
                   </div>
                 </div>
              </div>
           </div>
           <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[80%] bg-[#10b981]/20 backdrop-blur-md border border-[#10b981]/30 rounded-full py-2 px-6 flex items-center justify-between">
-            <span className="text-[11px] text-[#10b981] font-medium tracking-tight">Optimizing performance...</span>
+            <span className="text-[11px] text-[#10b981] font-medium tracking-tight">Generating script...</span>
             <div className="w-4 h-4 rounded-full border-2 border-[#10b981] border-t-transparent animate-spin" />
           </div>
         </div>
       </BentoCard>
 
-      {/* Real-time Insights Card */}
+      {/* Success Rate Card */}
       <BentoCard 
         className="md:col-span-5"
-        title="Real-time Code Insights"
-        description="Monitor your code's performance and efficiency as you write it."
+        title="Success Rate AI Code"
+        description="Effortlessly generate and apply scripts to your website or share links with customers."
       >
         <div className="h-[240px] flex items-center justify-center relative">
           <div className="w-24 h-24 rounded-3xl bg-[#0a0a0a] border border-[#262626] flex items-center justify-center relative z-10 shadow-xl group-hover:border-[#10b981]/40 transition-colors">
@@ -181,6 +184,7 @@ const FeatureBentoGrid = () => {
                 </div>
              </div>
           </div>
+          {/* Animated Glow Squares */}
           <div className="absolute inset-0 flex items-center justify-center opacity-40">
             <div className="w-48 h-48 border border-[#10b981]/20 rounded-3xl rotate-12 animate-pulse" />
             <div className="w-40 h-40 border border-[#10b981]/10 rounded-3xl -rotate-12" />
@@ -188,21 +192,28 @@ const FeatureBentoGrid = () => {
         </div>
       </BentoCard>
 
-      {/* Tech Stack Card */}
+      {/* Integration Card */}
       <BentoCard 
         className="md:col-span-4"
-        title="Unmatched Compatibility"
-        description="Seamlessly integrates with every major framework and language."
+        title="Integrate with existing tools"
+        description="Effortlessly generate and apply scripts to your website or share customers."
       >
         <div className="mt-4 space-y-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/30">Similar Code Tools</p>
           <div className="grid grid-cols-2 gap-3">
              {[
-               { name: 'TypeScript', icon: Code2 },
-               { name: 'Python', icon: Terminal },
-               { name: 'Rust', icon: Box },
-               { name: 'Go', icon: Cpu },
+               { name: 'HTML 5', icon: Globe },
+               { name: 'Phyton', icon: Terminal },
+               { name: 'VS Code', icon: Box },
+               { name: 'Java', icon: Cpu },
+               { name: 'Atom', icon: Zap },
+               { name: 'Bitbucket', icon: GitBranch },
+               { name: 'PHP PHP', icon: Layers },
+               { name: 'WordPress', icon: Layout },
                { name: 'React', icon: Share2 },
-               { name: 'Next.js', icon: Zap },
+               { name: 'Node.js', icon: Zap },
+               { name: 'C++', icon: Code2 },
+               { name: 'Java', icon: GitBranch },
              ].map((tool, i) => (
                <div key={i} className="flex items-center gap-2 bg-[#0a0a0a] border border-[#262626] rounded-lg px-3 py-2 text-[11px] text-white/60 hover:text-white transition-colors cursor-pointer">
                  <tool.icon className="w-3.5 h-3.5 text-[#10b981]" />
@@ -213,18 +224,18 @@ const FeatureBentoGrid = () => {
         </div>
       </BentoCard>
 
-      {/* Cloud Integration Card */}
+      {/* Tree Visualization Card */}
       <BentoCard 
         className="md:col-span-4"
-        title="Cloud Native Sync"
-        description="Keep your development environment in sync across all devices."
+        title="Works with your tools"
+        description="Effortlessly generate and apply scripts to your website or share customers."
       >
         <div className="h-[200px] relative flex flex-col justify-center gap-4">
           {[
-            { name: 'AWS Lambda', active: true, offset: 'ml-0' },
-            { name: 'Google Cloud', active: false, offset: 'ml-12' },
-            { name: 'Vercel Edge', active: true, offset: 'ml-4' },
-            { name: 'Netlify Functions', active: false, offset: 'ml-20' },
+            { name: 'Visual Studio Code', active: true, offset: 'ml-0' },
+            { name: 'Assembly Language', active: false, offset: 'ml-12' },
+            { name: 'Visual Basic .NET', active: true, offset: 'ml-4' },
+            { name: 'Delphi/Object Pascal', active: false, offset: 'ml-20' },
           ].map((item, i) => (
             <div key={i} className={`flex items-center gap-3 ${item.offset}`}>
               <div className={`w-3 h-3 rounded-full border-2 ${item.active ? 'bg-[#10b981] border-[#10b981]' : 'border-white/10'}`} />
@@ -233,37 +244,38 @@ const FeatureBentoGrid = () => {
               </div>
             </div>
           ))}
+          {/* Connecting Lines */}
           <div className="absolute left-[5px] top-[40px] bottom-[40px] w-[1px] bg-gradient-to-b from-transparent via-white/10 to-transparent" />
         </div>
       </BentoCard>
 
-      {/* Security Card */}
+      {/* Graph Card */}
       <BentoCard 
         className="md:col-span-4"
-        title="Enterprise Security"
-        description="Automated security auditing and vulnerability scanning."
+        title="Spot Errors Before they"
+        description="Effortlessly generate and apply scripts to your website or share customers."
       >
         <div className="h-[200px] relative flex items-center justify-center">
           <div className="w-full h-full bg-gradient-to-t from-[#10b981]/10 to-transparent absolute bottom-0" />
           <svg className="w-full h-32 text-[#10b981]" viewBox="0 0 400 100">
             <motion.path
-              d="M 0 50 Q 100 50 200 50 T 400 50"
+              d="M 0 80 Q 50 20 100 70 T 200 30 T 300 60 T 400 10"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              strokeDasharray="5,5"
-              initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              transition={{ duration: 2 }}
+              initial={{ pathLength: 0, opacity: 0 }}
+              whileInView={{ pathLength: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 2, ease: "easeInOut" }}
             />
           </svg>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-3 bg-[#0a0a0a] border border-[#262626] rounded-xl p-3 shadow-2xl">
+          <div className="absolute top-1/2 left-2/3 -translate-x-1/2 -translate-y-1/2 flex items-center gap-3 bg-[#0a0a0a] border border-[#262626] rounded-xl p-3 shadow-2xl">
             <div className="w-10 h-10 rounded-lg bg-[#262626] flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5 text-[#10b981]" />
+              <Zap className="w-5 h-5 text-white/40" />
             </div>
             <div>
-              <p className="text-[12px] font-bold text-white">Vulnerability Scan</p>
-              <p className="text-[10px] text-[#10b981]">0 Threats Detected</p>
+              <p className="text-[12px] font-bold text-white">Github <span className="text-[10px] font-normal text-white/40 ml-1">v.alpha 4</span></p>
+              <p className="text-[10px] text-[#10b981]">+ 120 errors found</p>
             </div>
           </div>
         </div>
@@ -272,41 +284,71 @@ const FeatureBentoGrid = () => {
   )
 }
 
-const FeatureDetail = ({ icon: Icon, title, description, reverse = false }: { icon: any, title: string, description: string, reverse?: boolean }) => {
+const FooterSpotlightText = () => {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
+
+  const springConfig = { damping: 20, stiffness: 300 }
+  const mX = useSpring(mouseX, springConfig)
+  const mY = useSpring(mouseY, springConfig)
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!containerRef.current) return
+    const rect = containerRef.current.getBoundingClientRect()
+    mouseX.set(e.clientX - rect.left)
+    mouseY.set(e.clientY - rect.top)
+  }
+
   return (
-    <div className={`flex flex-col ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-16 py-32 border-b border-white/5`}>
-      <div className="flex-1 space-y-8">
-        <div className="w-16 h-16 rounded-2xl bg-[#10b981]/10 border border-[#10b981]/20 flex items-center justify-center">
-          <Icon className="w-8 h-8 text-[#10b981]" />
-        </div>
-        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.1]">
-          {title}
-        </h2>
-        <p className="text-xl text-white/40 leading-relaxed max-w-xl">
-          {description}
-        </p>
-        <ul className="space-y-4">
-          {['Production ready output', 'Seamless integration', 'Enterprise-grade security'].map((item, i) => (
-            <li key={i} className="flex items-center gap-3 text-white/60">
-              <div className="w-5 h-5 rounded-full bg-[#10b981]/10 flex items-center justify-center">
-                <CheckCircle2 className="w-3 h-3 text-[#10b981]" />
-              </div>
-              <span className="text-sm font-medium">{item}</span>
-            </li>
-          ))}
-        </ul>
-        <Button className="bg-white/5 hover:bg-white/10 text-white border border-white/10 px-8 py-6 rounded-xl font-bold transition-all">
-          Learn More
-        </Button>
-      </div>
-      <div className="flex-1 w-full aspect-square lg:aspect-video bg-[#121212] border border-[#262626] rounded-[40px] relative overflow-hidden group">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#10b981]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        <div className="absolute inset-0 flex items-center justify-center">
-           {/* Abstract visualization placeholder */}
-           <div className="w-1/2 h-1/2 border border-white/10 rounded-3xl rotate-45 flex items-center justify-center">
-              <div className="w-full h-full border border-[#10b981]/20 rounded-3xl animate-spin-slow" />
-           </div>
-        </div>
+    <div 
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      className="relative w-full cursor-default"
+    >
+      <motion.div
+        className="absolute inset-0 pointer-events-none opacity-0"
+        style={{
+          background: useMotionTemplate`
+            radial-gradient(
+              0px circle at ${mX}px ${mY}px,
+              transparent,
+              transparent
+            )
+          `,
+        }}
+      />
+      <div className="relative">
+        <motion.h1 
+          initial={{ opacity: 0, y: 100 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="text-[20vw] font-black leading-none tracking-tighter text-white/[0.04] select-none text-center relative z-10"
+        >
+          NextAi
+        </motion.h1>
+        <motion.h1 
+          className="text-[20vw] font-black leading-none tracking-tighter text-[#10b981] select-none text-center absolute inset-0 z-20 pointer-events-none"
+          style={{
+            maskImage: useMotionTemplate`
+              radial-gradient(
+                150px circle at ${mX}px ${mY}px,
+                black 0%,
+                transparent 100%
+              )
+            `,
+            WebkitMaskImage: useMotionTemplate`
+              radial-gradient(
+                150px circle at ${mX}px ${mY}px,
+                black 0%,
+                transparent 100%
+              )
+            `,
+          }}
+        >
+          NextAi
+        </motion.h1>
       </div>
     </div>
   )
@@ -315,47 +357,172 @@ const FeatureDetail = ({ icon: Icon, title, description, reverse = false }: { ic
 const Footer = () => {
   return (
     <footer className="relative bg-[#101010] pt-24 pb-12 px-6 md:px-20 rounded-t-[60px] md:rounded-t-[80px] overflow-hidden">
-      <div className="container mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-24">
-          <div className="space-y-8">
-            <div className="flex items-center gap-2">
-              <Zap className="w-6 h-6 text-[#10b981]" />
-              <span className="text-2xl font-bold tracking-tighter text-white">Autonity</span>
+        <div className="absolute top-0 right-20 w-64 h-64 bg-[#10b981]/5 rounded-full blur-[100px] pointer-events-none" />
+        
+        <div className="container mx-auto relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-24">
+            <div className="space-y-8">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 flex items-center justify-center">
+                  <div className="w-6 h-6 border-2 border-[#10b981] rounded-full flex items-center justify-center">
+                    <div className="w-3 h-3 bg-[#10b981] rounded-full" />
+                  </div>
+                </div>
+                <span className="text-2xl font-bold tracking-tighter text-white">NextAi</span>
+              </div>
+              <p className="text-white/60 text-sm leading-relaxed max-w-[240px]">
+                NextAi enables developers and teams to build high-quality applications faster with AI power.
+              </p>
+              <div>
+                <h3 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Follow us</h3>
+                <div className="flex gap-3">
+                  {[
+                    { icon: Facebook, label: 'Facebook' },
+                    { icon: Twitter, label: 'Twitter' },
+                    { icon: Instagram, label: 'Instagram' },
+                    { icon: Linkedin, label: 'LinkedIn' }
+                  ].map((social, i) => (
+                    <a 
+                      key={i}
+                      href="#" 
+                      aria-label={social.label}
+                      className="w-10 h-10 rounded-full bg-[#10b981]/10 border border-[#10b981]/20 flex items-center justify-center text-[#10b981] hover:bg-[#10b981] hover:text-[#0a0a0a] transition-all duration-300 hover:scale-110"
+                    >
+                      <social.icon className="w-4 h-4" />
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
-            <p className="text-white/60 text-sm leading-relaxed max-w-[240px]">
-              The next generation of AI-driven development.
+
+            <div>
+              <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Quick Links</h3>
+              <ul className="space-y-4">
+                {['About us', 'Competencies', 'Certification Process', 'Accreditation'].map((link) => (
+                  <li key={link}>
+                    <a href="#" className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Policies & Resources</h3>
+              <ul className="space-y-4">
+                {['Impartiality Policy', 'Certification Policy', 'Use Of The AI Mark', 'Sitemap'].map((link) => (
+                  <li key={link}>
+                    <a href="#" className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Reach us</h3>
+              <div className="space-y-6">
+                <div className="flex gap-4 items-start">
+                  <MapPin className="w-5 h-5 text-[#10b981] shrink-0 mt-0.5" />
+                  <p className="text-white/50 text-sm leading-relaxed">
+                    213-4, Tech Hub Bldg,<br />
+                    Innovation Street 2,<br />
+                    San Francisco, CA, USA
+                  </p>
+                </div>
+                <div className="flex gap-4 items-center">
+                  <Mail className="w-5 h-5 text-[#10b981] shrink-0" />
+                  <a href="mailto:hello@nextai.com" className="text-white/50 hover:text-[#10b981] transition-colors text-sm">
+                    hello@nextai.com
+                  </a>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex gap-4 items-center">
+                    <Phone className="w-5 h-5 text-[#10b981] shrink-0" />
+                    <a href="tel:+15551234567" className="text-white/50 hover:text-[#10b981] transition-colors text-sm">
+                      +1 (555) 123 4567
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative border-t border-white/5 pt-12 -mx-6 md:-mx-20 overflow-hidden group/footer">
+             <FooterSpotlightText />
+          </div>
+
+          <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p className="text-white/40 text-[12px] font-medium tracking-wide">
+              Copyright © 2025 NextAi. All rights reserved.
             </p>
-          </div>
-          <div>
-            <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Platform</h3>
-            <ul className="space-y-4">
-              {['Features', 'Integrations', 'Pricing', 'Documentation'].map((link) => (
-                <li key={link}><a href="#" className="text-white/50 hover:text-[#10b981] transition-colors text-sm">{link}</a></li>
+            <div className="flex gap-8">
+              {['Terms Of Use', 'Privacy Policy', 'Licensing'].map((item) => (
+                <a key={item} href="#" className="text-white/40 hover:text-[#10b981] transition-colors text-[12px] font-medium tracking-wide">
+                  {item}
+                </a>
               ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Company</h3>
-            <ul className="space-y-4">
-              {['About', 'Blog', 'Careers', 'Contact'].map((link) => (
-                <li key={link}><a href="#" className="text-white/50 hover:text-[#10b981] transition-colors text-sm">{link}</a></li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Support</h3>
-            <ul className="space-y-4">
-              {['Help Center', 'API Status', 'Security', 'Privacy'].map((link) => (
-                <li key={link}><a href="#" className="text-white/50 hover:text-[#10b981] transition-colors text-sm">{link}</a></li>
-              ))}
-            </ul>
+            </div>
           </div>
         </div>
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-white/40 text-[12px]">Copyright © 2025 Autonity. All rights reserved.</p>
+      </footer>
+  )
+}
+
+const DetailSection = ({ 
+  title, 
+  subtitle, 
+  description, 
+  icon: Icon, 
+  reversed = false, 
+  children 
+}: { 
+  title: string, 
+  subtitle: string, 
+  description: string, 
+  icon: any, 
+  reversed?: boolean, 
+  children?: React.ReactNode 
+}) => {
+  return (
+    <section className="py-32 relative overflow-hidden">
+      <div className="container mx-auto px-6">
+        <div className={`flex flex-col lg:flex-row items-center gap-16 ${reversed ? 'lg:flex-row-reverse' : ''}`}>
+          <div className="flex-1 space-y-8">
+            <div className="inline-flex items-center gap-2 bg-[#10b981]/10 border border-[#10b981]/20 px-4 py-1.5 rounded-full">
+              <Icon className="w-4 h-4 text-[#10b981]" />
+              <span className="text-[13px] font-medium text-[#10b981] uppercase tracking-wider">{subtitle}</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1]">
+              {title}
+            </h2>
+            <p className="text-lg text-white/50 leading-relaxed max-w-xl">
+              {description}
+            </p>
+            <div className="pt-4">
+              <Button className="bg-white/5 hover:bg-white/10 text-white border border-white/10 px-8 py-6 rounded-2xl font-bold flex items-center gap-2 group">
+                Learn more
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </div>
+          </div>
+          <div className="flex-1 w-full">
+            <div className="relative group">
+              <div className="absolute inset-0 bg-[#10b981]/10 blur-[100px] rounded-full -z-10 group-hover:bg-[#10b981]/20 transition-all duration-700" />
+              {children || (
+                <div className="bg-[#121212] border border-[#262626] rounded-[40px] aspect-video w-full flex items-center justify-center overflow-hidden">
+                  <div className="text-[#10b981]/20">
+                    <Icon className="w-32 h-32" />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </div>
-    </footer>
+    </section>
   )
 }
 
@@ -363,95 +530,182 @@ export default function FeaturesPage() {
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-[#10b981]/30 overflow-x-hidden">
       <Navbar />
-      
-      {/* Header Section */}
-      <section className="pt-48 pb-24 relative px-6">
-        <div className="container mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 bg-[#10b981]/10 border border-[#10b981]/20 px-4 py-1.5 rounded-full mb-8"
+
+      {/* Hero Header */}
+      <section className="pt-52 pb-24 relative">
+        <div className="container mx-auto px-6 text-center">
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-5xl md:text-7xl font-bold tracking-tight mb-8"
           >
-            <Rocket className="w-4 h-4 text-[#10b981]" />
-            <span className="text-[13px] font-medium text-[#10b981]">Platform Features</span>
-          </motion.div>
-          <h1 className="text-5xl md:text-8xl font-light tracking-tight mb-8 leading-[1]">
-            Everything you need to <br />
-            <span className="text-[#10b981]">build faster.</span>
-          </h1>
-          <p className="text-xl text-white/40 max-w-2xl mx-auto leading-relaxed">
-            Powerful tools designed for the modern developer. Automate the mundane and focus on what matters.
-          </p>
+            Capabilities of <span className="text-[#10b981]">Autonity</span>
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.8 }}
+            className="text-xl text-white/40 max-w-2xl mx-auto leading-relaxed"
+          >
+            Explore the powerful features that make Autonity the most advanced AI development platform in the world.
+          </motion.p>
         </div>
+        {/* Background Gradients */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] bg-[radial-gradient(circle_at_50%_-20%,rgba(16,185,129,0.1),transparent_70%)] -z-10" />
       </section>
 
-      {/* Bento Grid Section */}
-      <section className="py-24 px-6">
+      {/* Bento Grid */}
+      <section className="py-20 px-6">
         <div className="container mx-auto">
           <FeatureBentoGrid />
         </div>
       </section>
 
-      {/* Detailed Features Section */}
-      <section className="py-24 px-6 relative">
-        <div className="container mx-auto">
-          <div className="text-center mb-32">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Deep Dive into Features</h2>
-            <div className="w-24 h-1 bg-[#10b981] mx-auto rounded-full" />
-          </div>
-
-          <FeatureDetail 
-            icon={ZapIcon}
-            title="Lightning Fast Execution"
-            description="Our distributed edge network ensures your scripts run with sub-millisecond latency, no matter where your users are located."
-          />
-
-          <FeatureDetail 
-            icon={Shield}
-            title="Proactive Security"
-            reverse
-            description="Built-in security protocols automatically scan your code for vulnerabilities and apply real-time protection against common attack vectors."
-          />
-
-          <FeatureDetail 
-            icon={Cloud}
-            title="Universal Integration"
-            description="Connect Autonity with your existing CI/CD pipelines, cloud providers, and development tools with a single line of code."
-          />
-
-          <FeatureDetail 
-            icon={Database}
-            title="Contextual Intelligence"
-            reverse
-            description="Our AI models learn from your codebase's context to provide hyper-relevant suggestions and automated refactoring that actually works."
-          />
-        </div>
-
-        {/* Background Decorative Elements */}
-        <div className="absolute top-1/4 left-0 -translate-x-1/2 w-[600px] h-[600px] bg-[#10b981]/5 rounded-full blur-[120px] -z-10" />
-        <div className="absolute bottom-1/4 right-0 translate-x-1/2 w-[600px] h-[600px] bg-[#10b981]/5 rounded-full blur-[120px] -z-10" />
-      </section>
-
-      {/* Final CTA */}
-      <section className="py-40 px-6">
-        <div className="container mx-auto max-w-5xl">
-          <div className="bg-gradient-to-br from-[#121212] to-[#10b981]/10 border border-white/10 rounded-[40px] p-12 md:p-24 text-center relative overflow-hidden">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(16,185,129,0.1),transparent_50%)]" />
-            <h2 className="text-4xl md:text-6xl font-bold text-white mb-8 relative z-10">
-              Ready to supercharge your workflow?
-            </h2>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 relative z-10">
-              <Button className="bg-[#10b981] hover:bg-[#10b981]/90 text-black px-10 py-7 rounded-2xl font-bold text-lg">
-                Get Started for Free
-              </Button>
-              <Button className="bg-white/5 hover:bg-white/10 text-white border border-white/10 px-10 py-7 rounded-2xl font-bold text-lg">
-                Schedule a Demo
-              </Button>
+      {/* Detailed Features */}
+      <div className="mt-20">
+        <DetailSection 
+          subtitle="Code Generation"
+          title="Transform your ideas into production-ready code"
+          description="Our advanced AI models understand context, architectural patterns, and security best practices to generate code that isn't just functional, but exceptional."
+          icon={Code2}
+        >
+          <div className="w-full bg-[#0a0a0a] border border-[#262626] rounded-2xl overflow-hidden shadow-2xl">
+            <div className="bg-[#121212] border-b border-[#262626] px-4 py-3 flex items-center gap-2">
+              <div className="flex gap-1.5">
+                <div className="w-2.5 h-2.5 rounded-full bg-red-500/20" />
+                <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/20" />
+                <div className="w-2.5 h-2.5 rounded-full bg-green-500/20" />
+              </div>
+              <span className="text-[11px] text-white/30 font-mono ml-2">auth_service.ts</span>
+            </div>
+            <div className="p-8 font-mono text-[13px] leading-relaxed text-left">
+              <div className="flex gap-4">
+                <div className="text-white/20 select-none text-right w-6">
+                  {Array.from({length: 10}).map((_, i) => <div key={i}>{i + 1}</div>)}
+                </div>
+                <div className="flex-1 space-y-1">
+                  <div><span className="text-purple-400">async function</span> <span className="text-blue-400">validateSession</span>(token: <span className="text-yellow-200">string</span>) &#123;</div>
+                  <div className="pl-4 text-white/60">
+                    <span className="text-purple-400">const</span> payload = <span className="text-purple-400">await</span> jwt.verify(token);
+                  </div>
+                  <div className="pl-4 text-white/60">
+                    <span className="text-purple-400">if</span> (!payload) <span className="text-purple-400">throw new</span> Error(<span className="text-yellow-200">'Invalid token'</span>);
+                  </div>
+                  <div className="pl-4 text-[#10b981]">
+                    // AI optimization: Cache session data
+                  </div>
+                  <div className="pl-4 text-white/60">
+                    <span className="text-purple-400">return await</span> redis.get(`session:${payload.sub}`);
+                  </div>
+                  <div>&#125;</div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </DetailSection>
 
+        <DetailSection 
+          subtitle="Real-time Analytics"
+          title="Gain deep insights into your code performance"
+          description="Monitor execution speed, resource usage, and success rates in real-time. Identify bottlenecks before they become problems with AI-powered forecasting."
+          icon={BarChart3}
+          reversed
+        >
+          <div className="bg-[#121212] border border-[#262626] rounded-[40px] p-8 aspect-video w-full flex flex-col justify-between">
+            <div className="flex justify-between items-start">
+              <div>
+                <p className="text-white/40 text-sm font-medium mb-1">Weekly Success Rate</p>
+                <h4 className="text-3xl font-bold text-white">99.98%</h4>
+              </div>
+              <div className="bg-[#10b981]/10 px-3 py-1 rounded-full border border-[#10b981]/20 flex items-center gap-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" />
+                <span className="text-[11px] text-[#10b981] font-bold">+2.4%</span>
+              </div>
+            </div>
+            <div className="h-32 flex items-end gap-2 px-2">
+              {[40, 60, 45, 80, 55, 90, 75, 85, 95, 80, 100].map((h, i) => (
+                <motion.div 
+                  key={i}
+                  initial={{ height: 0 }}
+                  whileInView={{ height: `${h}%` }}
+                  transition={{ delay: i * 0.05, duration: 0.5 }}
+                  className="flex-1 bg-gradient-to-t from-[#10b981]/20 to-[#10b981] rounded-t-sm"
+                />
+              ))}
+            </div>
+          </div>
+        </DetailSection>
+
+        <DetailSection 
+          subtitle="Security First"
+          title="Automated security auditing and patching"
+          description="Autonity scans your code for vulnerabilities in real-time, providing instant fixes for common security flaws and enforcing enterprise-grade compliance."
+          icon={ShieldCheck}
+        >
+          <div className="relative group">
+            <div className="bg-[#0a0a0a] border border-[#262626] rounded-3xl p-8 overflow-hidden">
+               <div className="flex items-center gap-4 mb-8">
+                 <div className="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center border border-red-500/20">
+                   <ShieldCheck className="w-6 h-6 text-red-500" />
+                 </div>
+                 <div>
+                   <h4 className="text-white font-bold">Vulnerability Detected</h4>
+                   <p className="text-white/40 text-xs">SQL Injection risk at line 24</p>
+                 </div>
+               </div>
+               <div className="space-y-4">
+                 <div className="bg-red-500/5 border border-red-500/10 p-4 rounded-xl text-[12px] font-mono text-red-400 line-through">
+                   query = `SELECT * FROM users WHERE id = ${id}`;
+                 </div>
+                 <div className="flex justify-center">
+                   <ArrowRight className="w-4 h-4 text-white/20 rotate-90" />
+                 </div>
+                 <div className="bg-[#10b981]/5 border border-[#10b981]/10 p-4 rounded-xl text-[12px] font-mono text-[#10b981] flex items-center justify-between">
+                   <span>query = "SELECT * FROM users WHERE id = ?";</span>
+                   <span className="bg-[#10b981] text-black text-[10px] font-bold px-2 py-0.5 rounded">Fixed</span>
+                 </div>
+               </div>
+            </div>
+            {/* Floating badges */}
+            <div className="absolute -top-4 -right-4 bg-[#10b981] text-black text-[11px] font-bold px-4 py-2 rounded-xl shadow-2xl rotate-12">
+              AI Secured
+            </div>
+          </div>
+        </DetailSection>
+
+        <DetailSection 
+          subtitle="Cloud Integration"
+          title="Seamlessly deploy to any cloud provider"
+          description="Connect your AWS, Azure, or Google Cloud account and let Autonity handle the infrastructure, scaling, and monitoring automatically."
+          icon={Cloud}
+          reversed
+        >
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { name: 'AWS', icon: Cpu, status: 'Connected' },
+              { name: 'Azure', icon: Layout, status: 'Active' },
+              { name: 'GCP', icon: Globe, status: 'Pending' },
+              { name: 'Vercel', icon: Box, status: 'Connected' },
+            ].map((cloud, i) => (
+              <div key={i} className="bg-[#121212] border border-[#262626] p-6 rounded-3xl hover:border-[#10b981]/30 transition-all group/cloud">
+                <cloud.icon className="w-8 h-8 text-white/20 mb-4 group-hover/cloud:text-[#10b981] transition-colors" />
+                <h4 className="text-white font-bold text-sm mb-1">{cloud.name}</h4>
+                <p className={`text-[10px] font-bold uppercase tracking-widest ${cloud.status === 'Connected' || cloud.status === 'Active' ? 'text-[#10b981]' : 'text-white/20'}`}>
+                  {cloud.status}
+                </p>
+              </div>
+            ))}
+          </div>
+        </DetailSection>
+      </div>
+
+      <div className="container mx-auto px-6 mb-40">
+        <FAQ />
+      </div>
+
+      <FinalCTA />
+      <FloatingPrompt />
       <Footer />
     </main>
   )
