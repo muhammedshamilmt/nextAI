@@ -24,22 +24,19 @@ export const Navbar = () => {
                 <div className="absolute inset-0 bg-[#10b981]/20 blur-md rounded-full" />
                 <Zap className="w-5 h-5 text-[#10b981] fill-[#10b981] relative z-10" />
               </div>
-              <span className="text-xl font-bold tracking-tight text-white">Autonity</span>
+              <span className="text-xl font-bold tracking-tight text-white">NextAi</span>
             </Link>
           </div>
 
           <div className="hidden lg:flex items-center gap-6">
             <Link href="/features" className="text-[13px] font-medium text-white/60 hover:text-white transition-colors">Features</Link>
             <Link href="/pricing" className="text-[13px] font-medium text-white/60 hover:text-white transition-colors">Pricing</Link>
-            {['Integrations', 'About', 'Docs'].map((item) => (
-              <a 
-                key={item} 
-                href="#" 
-                className="text-[13px] font-medium text-white/60 hover:text-white transition-colors"
-              >
-                {item}
-              </a>
-            ))}
+            <a 
+              href="#" 
+              className="text-[13px] font-medium text-white/60 hover:text-white transition-colors"
+            >
+              Docs
+            </a>
           </div>
         </div>
 
