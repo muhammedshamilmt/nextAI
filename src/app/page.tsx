@@ -27,7 +27,6 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import TestimonialsSection from '@/components/ui/testimonial-v2'
-import { CTASection } from '@/components/ui/cta-with-glow'
 
 const TopBanner = () => (
   <div className="w-full bg-[#bef264] py-2 text-center relative overflow-hidden">
@@ -643,20 +642,37 @@ const FeatureShowcase = () => {
       </div>
 
       {/* Feature Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-16 max-w-6xl mx-auto">
-        {features.map((feature, i) => (
-          <div key={i} className="group cursor-pointer">
-            <div className={`w-10 h-10 rounded-lg flex items-center justify-center mb-6 transition-all duration-300 ${feature.active ? 'bg-[#bef264] text-black shadow-[0_0_20px_rgba(190,242,100,0.3)]' : 'bg-white/5 text-white/40 border border-white/10 group-hover:border-white/20'}`}>
-              <feature.icon className="w-5 h-5" />
-            </div>
-            <h4 className={`text-lg font-bold mb-3 transition-colors ${feature.active ? 'text-[#bef264]' : 'text-white'}`}>
-              {feature.title}
-            </h4>
-            <p className="text-[13px] text-white/40 leading-relaxed font-medium">
-              {feature.description}
-            </p>
-          </div>
-        ))}
+      <div className="relative max-w-6xl mx-auto px-6">
+        {/* Subtle Background Grid Pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+          {features.map((feature, i) => (
+            <motion.div 
+              key={i} 
+              whileHover={{ y: -5, scale: 1.02 }}
+              className={`group cursor-pointer p-8 rounded-2xl border transition-all duration-300 ${
+                feature.active 
+                ? 'bg-[#bef264]/5 border-[#bef264]/20 shadow-[0_0_30px_rgba(190,242,100,0.05)]' 
+                : 'bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.04]'
+              }`}
+            >
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 ${
+                feature.active 
+                ? 'bg-[#bef264] text-black shadow-[0_0_20px_rgba(190,242,100,0.3)]' 
+                : 'bg-white/5 text-white/40 border border-white/10 group-hover:border-[#bef264]/40 group-hover:text-[#bef264]'
+              }`}>
+                <feature.icon className="w-6 h-6" />
+              </div>
+              <h4 className={`text-lg font-bold mb-3 transition-colors ${feature.active ? 'text-[#bef264]' : 'text-white group-hover:text-[#bef264]'}`}>
+                {feature.title}
+              </h4>
+              <p className="text-[13px] text-white/40 leading-relaxed font-medium group-hover:text-white/60 transition-colors">
+                {feature.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </div>
   )
@@ -934,20 +950,20 @@ export default function Page() {
       </section>
 
       {/* CTA Section */}
-      <CTASection
-        title={
-          <>
-            Code Less, <br />
-            <span className="text-[#bef264]">Create More Magic</span>
-          </>
-        }
-        subtitle="Dream it up, then add it to your design"
-        action={{
-          text: "Get a Demo",
-          href: "#",
-          variant: "default"
-        }}
-      />
+      <section className="py-40 bg-[#0d0d0d] border-y border-[#262626]">
+        <div className="container mx-auto px-6 text-center">
+          <h2 className="text-4xl md:text-6xl font-bold mb-10">Ready to build the future?</h2>
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6">
+            <Button className="bg-[#bef264] hover:bg-[#bef264]/90 text-[#0a0a0a] font-bold px-10 py-7 rounded-xl text-lg flex items-center gap-2 group">
+              Get Started for Free
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+            <Button variant="outline" className="border-[#262626] hover:bg-white/5 text-white font-bold px-10 py-7 rounded-xl text-lg">
+              View Documentation
+            </Button>
+          </div>
+        </div>
+      </section>
       
       {/* Footer */}
       <footer className="py-20 bg-[#0a0a0a] border-t border-[#262626]">
