@@ -280,7 +280,7 @@ export default function Page() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-5xl md:text-[68px] font-bold tracking-tight max-w-[900px] mx-auto mb-10 leading-[1.1] text-white"
+            className="text-5xl md:text-[68px] font-light tracking-tight max-w-[900px] mx-auto mb-10 leading-[1.1] text-white"
           >
             The world&apos;s most widely adopted <br />
             <span className="text-[#10b981]">
