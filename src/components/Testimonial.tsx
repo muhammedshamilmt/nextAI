@@ -4,8 +4,8 @@ export const Testimonial: React.FC = () => {
   return (
     <section className="max-w-7xl mx-auto px-6 py-24 relative overflow-hidden">
       {/* Background Decorative Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[#bef264]/5 rounded-full blur-[120px] pointer-events-none -z-10" />
-      <div className="absolute -bottom-20 -right-20 w-[400px] h-[400px] bg-[#bef264]/10 rounded-full blur-[100px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[#10b981]/5 rounded-full blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute -bottom-20 -right-20 w-[400px] h-[400px] bg-[#10b981]/10 rounded-full blur-[100px] pointer-events-none -z-10" />
 
       <div className="relative bg-[#0c0c0c] border border-white/10 rounded-[48px] p-8 md:p-20 overflow-hidden group">
         {/* Quote Mark Icon */}
@@ -34,7 +34,7 @@ export const Testimonial: React.FC = () => {
         </div>
         
         {/* Subtle accent glow */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#bef264]/20 to-transparent blur-3xl opacity-30 group-hover:opacity-50 transition-opacity duration-700" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#10b981]/20 to-transparent blur-3xl opacity-30 group-hover:opacity-50 transition-opacity duration-700" />
       </div>
     </section>
   );
