@@ -27,6 +27,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import TestimonialsSection from '@/components/ui/testimonial-v2'
+import { CTASection } from '@/components/ui/cta-with-glow'
 
 const TopBanner = () => (
   <div className="w-full bg-[#bef264] py-2 text-center relative overflow-hidden">
@@ -933,20 +934,20 @@ export default function Page() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-40 bg-[#0d0d0d] border-y border-[#262626]">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-6xl font-bold mb-10">Ready to build the future?</h2>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-            <Button className="bg-[#bef264] hover:bg-[#bef264]/90 text-[#0a0a0a] font-bold px-10 py-7 rounded-xl text-lg flex items-center gap-2 group">
-              Get Started for Free
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button variant="outline" className="border-[#262626] hover:bg-white/5 text-white font-bold px-10 py-7 rounded-xl text-lg">
-              View Documentation
-            </Button>
-          </div>
-        </div>
-      </section>
+      <CTASection
+        title={
+          <>
+            Code Less, <br />
+            <span className="text-[#bef264]">Create More Magic</span>
+          </>
+        }
+        subtitle="Dream it up, then add it to your design"
+        action={{
+          text: "Get a Demo",
+          href: "#",
+          variant: "default"
+        }}
+      />
       
       {/* Footer */}
       <footer className="py-20 bg-[#0a0a0a] border-t border-[#262626]">

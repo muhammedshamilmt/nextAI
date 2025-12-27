@@ -1,0 +1,46 @@
+"use client"
+
+import { Button } from "@/components/ui/button"
+import { Glow } from "@/components/ui/glow"
+import { cn } from "@/lib/utils"
+
+interface CTAProps {
+  title: string
+  subtitle?: string
+  action: {
+    text: string
+    href: string
+    variant?: "default" | "outline" | "secondary" | "ghost" | "link"
+  }
+  className?: string
+}
+
+export function CTASection({ title, subtitle, action, className }: CTAProps) {
+  return (
+    <section className={cn("group relative overflow-hidden py-24 sm:py-32", className)}>
+      <div className="relative z-10 mx-auto flex max-w-container flex-col items-center gap-6 text-center sm:gap-8">
+        <div className="space-y-4">
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight animate-appear">
+            {title}
+          </h2>
+          {subtitle && (
+            <p className="text-white/60 text-lg md:text-xl animate-appear delay-100">
+              {subtitle}
+            </p>
+          )}
+        </div>
+        <Button 
+          variant={action.variant || "default"} 
+          size="lg" 
+          className="animate-appear delay-300 bg-[#bef264] hover:bg-[#bef264]/90 text-black font-bold px-10 py-7 rounded-xl text-lg"
+          asChild
+        >
+          <a href={action.href}>{action.text}</a>
+        </Button>
+      </div>
+      <div className="absolute left-0 top-0 h-full w-full translate-y-[1rem] opacity-80 transition-all duration-500 ease-in-out group-hover:translate-y-[-2rem] group-hover:opacity-100">
+        <Glow variant="top" className="animate-appear-zoom delay-300" />
+      </div>
+    </section>
+  )
+}

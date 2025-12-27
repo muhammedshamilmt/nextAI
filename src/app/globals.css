@@ -45,6 +45,23 @@
     --animate-marquee-slow: marquee 40s linear infinite;
     --animate-marquee-reverse-slow: marquee-reverse 40s linear infinite;
 
+    --color-brand: hsl(var(--brand));
+    --color-brand-foreground: hsl(var(--brand-foreground));
+    --max-width-container: 80rem;
+
+    --animate-appear: appear 0.5s ease-out forwards;
+    --animate-appear-zoom: appear-zoom 0.5s ease-out forwards;
+
+    @keyframes appear {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes appear-zoom {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
     @keyframes marquee {
       from { transform: translateX(0); }
       to { transform: translateX(calc(-50% - 12px)); }
@@ -94,6 +111,9 @@
   --sidebar-accent-foreground: #09090b;
   --sidebar-border: #e4e4e7;
   --sidebar-ring: #059669;
+
+  --brand: 161 72% 43%;
+  --brand-foreground: 74 84% 67%;
 }
 
 .dark {
@@ -128,6 +148,30 @@
   --sidebar-accent-foreground: #fafafa;
   --sidebar-border: #262626;
   --sidebar-ring: #10b981;
+
+  --brand: 74 84% 67%;
+  --brand-foreground: 161 72% 43%;
+}
+
+@layer utilities {
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  /* Hover эффект для группы */
+  .group:hover .group-hover\:translate-y-\[-2rem\] {
+    --tw-translate-y: -2rem;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate))
+      skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x))
+      scaleY(var(--tw-scale-y));
+  }
+  
+  .group:hover .group-hover\:opacity-100 {
+    opacity: 1;
+  }
 }
 
 @layer base {
