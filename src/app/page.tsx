@@ -702,25 +702,25 @@ const IntegrationsSection = () => {
           {row1.map((tool, i) => (
             <div
               key={i}
-              className={`w-28 h-28 md:w-32 md:h-32 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center group cursor-pointer transition-all duration-500 shrink-0 ${tool.active ? 'border-[#bef264]/30 bg-[#bef264]/5 shadow-[0_0_30px_rgba(190,242,100,0.1)]' : 'hover:border-white/20 hover:bg-white/[0.05]'}`}
+              className={`w-20 h-20 md:w-24 md:h-24 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center group cursor-pointer transition-all duration-500 shrink-0 ${tool.active ? 'border-[#bef264]/30 bg-[#bef264]/5 shadow-[0_0_30px_rgba(190,242,100,0.1)]' : 'hover:border-white/20 hover:bg-white/[0.05]'}`}
             >
-              <div className={`w-8 h-8 md:w-10 md:h-10 opacity-40 group-hover:opacity-100 transition-opacity duration-300 ${tool.color} flex items-center justify-center`}>
+              <div className={`w-6 h-6 md:w-8 md:h-8 opacity-40 group-hover:opacity-100 transition-opacity duration-300 ${tool.color} flex items-center justify-center`}>
                 <div className="w-full h-full flex items-center justify-center font-bold text-[10px] md:text-[12px] tracking-tighter">
-                  {tool.name === 'HTML5' && <Globe className="w-6 h-6" />}
-                  {tool.name === 'Python' && <Terminal className="w-6 h-6" />}
-                  {tool.name === 'VS Code' && <Code2 className="w-6 h-6" />}
-                  {tool.name === 'Java' && <Cpu className="w-6 h-6" />}
-                  {tool.name === 'Ruby' && <Sparkles className="w-6 h-6" />}
-                  {tool.name === 'React' && <Share2 className="w-6 h-6" />}
-                  {tool.name === 'Vercel' && <Box className="w-6 h-6" />}
-                  {tool.name === 'PHP' && <Layers className="w-6 h-6" />}
-                  {tool.name === 'WordPress' && <Globe className="w-6 h-6" />}
-                  {tool.name === 'JS' && <Zap className="w-6 h-6" />}
-                  {tool.name === 'C++' && <Code2 className="w-6 h-6" />}
-                  {tool.name === 'Kotlin' && <Activity className="w-6 h-6" />}
-                  {tool.name === 'Swift' && <Zap className="w-6 h-6" />}
-                  {tool.name === 'Adobe' && <Layers className="w-6 h-6" />}
-                  {tool.name === 'GitHub' && <GitBranch className="w-6 h-6" />}
+                  {tool.name === 'HTML5' && <Globe className="w-5 h-5" />}
+                  {tool.name === 'Python' && <Terminal className="w-5 h-5" />}
+                  {tool.name === 'VS Code' && <Code2 className="w-5 h-5" />}
+                  {tool.name === 'Java' && <Cpu className="w-5 h-5" />}
+                  {tool.name === 'Ruby' && <Sparkles className="w-5 h-5" />}
+                  {tool.name === 'React' && <Share2 className="w-5 h-5" />}
+                  {tool.name === 'Vercel' && <Box className="w-5 h-5" />}
+                  {tool.name === 'PHP' && <Layers className="w-5 h-5" />}
+                  {tool.name === 'WordPress' && <Globe className="w-5 h-5" />}
+                  {tool.name === 'JS' && <Zap className="w-5 h-5" />}
+                  {tool.name === 'C++' && <Code2 className="w-5 h-5" />}
+                  {tool.name === 'Kotlin' && <Activity className="w-5 h-5" />}
+                  {tool.name === 'Swift' && <Zap className="w-5 h-5" />}
+                  {tool.name === 'Adobe' && <Layers className="w-5 h-5" />}
+                  {tool.name === 'GitHub' && <GitBranch className="w-5 h-5" />}
                 </div>
               </div>
             </div>
@@ -732,25 +732,25 @@ const IntegrationsSection = () => {
           {row2.map((tool, i) => (
             <div
               key={i}
-              className={`w-28 h-28 md:w-32 md:h-32 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center group cursor-pointer transition-all duration-500 shrink-0 ${tool.active ? 'border-[#bef264]/30 bg-[#bef264]/5 shadow-[0_0_30px_rgba(190,242,100,0.1)]' : 'hover:border-white/20 hover:bg-white/[0.05]'}`}
+              className={`w-20 h-20 md:w-24 md:h-24 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center group cursor-pointer transition-all duration-500 shrink-0 ${tool.active ? 'border-[#bef264]/30 bg-[#bef264]/5 shadow-[0_0_30px_rgba(190,242,100,0.1)]' : 'hover:border-white/20 hover:bg-white/[0.05]'}`}
             >
-              <div className={`w-8 h-8 md:w-10 md:h-10 opacity-40 group-hover:opacity-100 transition-opacity duration-300 ${tool.color} flex items-center justify-center`}>
+              <div className={`w-6 h-6 md:w-8 md:h-8 opacity-40 group-hover:opacity-100 transition-opacity duration-300 ${tool.color} flex items-center justify-center`}>
                 <div className="w-full h-full flex items-center justify-center font-bold text-[10px] md:text-[12px] tracking-tighter">
-                  {tool.name === 'HTML5' && <Globe className="w-6 h-6" />}
-                  {tool.name === 'Python' && <Terminal className="w-6 h-6" />}
-                  {tool.name === 'VS Code' && <Code2 className="w-6 h-6" />}
-                  {tool.name === 'Java' && <Cpu className="w-6 h-6" />}
-                  {tool.name === 'Ruby' && <Sparkles className="w-6 h-6" />}
-                  {tool.name === 'React' && <Share2 className="w-6 h-6" />}
-                  {tool.name === 'Vercel' && <Box className="w-6 h-6" />}
-                  {tool.name === 'PHP' && <Layers className="w-6 h-6" />}
-                  {tool.name === 'WordPress' && <Globe className="w-6 h-6" />}
-                  {tool.name === 'JS' && <Zap className="w-6 h-6" />}
-                  {tool.name === 'C++' && <Code2 className="w-6 h-6" />}
-                  {tool.name === 'Kotlin' && <Activity className="w-6 h-6" />}
-                  {tool.name === 'Swift' && <Zap className="w-6 h-6" />}
-                  {tool.name === 'Adobe' && <Layers className="w-6 h-6" />}
-                  {tool.name === 'GitHub' && <GitBranch className="w-6 h-6" />}
+                  {tool.name === 'HTML5' && <Globe className="w-5 h-5" />}
+                  {tool.name === 'Python' && <Terminal className="w-5 h-5" />}
+                  {tool.name === 'VS Code' && <Code2 className="w-5 h-5" />}
+                  {tool.name === 'Java' && <Cpu className="w-5 h-5" />}
+                  {tool.name === 'Ruby' && <Sparkles className="w-5 h-5" />}
+                  {tool.name === 'React' && <Share2 className="w-5 h-5" />}
+                  {tool.name === 'Vercel' && <Box className="w-5 h-5" />}
+                  {tool.name === 'PHP' && <Layers className="w-5 h-5" />}
+                  {tool.name === 'WordPress' && <Globe className="w-5 h-5" />}
+                  {tool.name === 'JS' && <Zap className="w-5 h-5" />}
+                  {tool.name === 'C++' && <Code2 className="w-5 h-5" />}
+                  {tool.name === 'Kotlin' && <Activity className="w-5 h-5" />}
+                  {tool.name === 'Swift' && <Zap className="w-5 h-5" />}
+                  {tool.name === 'Adobe' && <Layers className="w-5 h-5" />}
+                  {tool.name === 'GitHub' && <GitBranch className="w-5 h-5" />}
                 </div>
               </div>
             </div>
