@@ -660,7 +660,82 @@ const FeatureShowcase = () => {
   )
 }
 
+const IntegrationsSection = () => {
+  const tools = [
+    { name: 'HTML5', color: 'text-orange-500' },
+    { name: 'Python', color: 'text-blue-400' },
+    { name: 'VS Code', color: 'text-blue-500' },
+    { name: 'Java', color: 'text-red-400' },
+    { name: 'Ruby', color: 'text-red-600', active: true },
+    { name: 'React', color: 'text-cyan-400' },
+    { name: 'Vercel', color: 'text-white' },
+    { name: 'PHP', color: 'text-indigo-400' },
+    { name: 'WordPress', color: 'text-blue-600' },
+    { name: 'JS', color: 'text-yellow-400' },
+    { name: 'Ruby', color: 'text-red-500' },
+    { name: 'Java', color: 'text-orange-600' },
+    { name: 'C++', color: 'text-blue-700', active: true },
+    { name: 'React', color: 'text-cyan-500' },
+    { name: 'Kotlin', color: 'text-purple-500' },
+    { name: 'Swift', color: 'text-orange-600' },
+    { name: 'Adobe', color: 'text-red-500' },
+    { name: 'GitHub', color: 'text-white' },
+  ]
+
+  return (
+    <div className="mt-40 relative py-20 overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#bef264]/10 rounded-full blur-[120px] pointer-events-none" />
+      
+      <div className="text-center mb-20 relative z-10">
+        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
+          Integrating with <br />
+          <span className="text-[#bef264]">Top Tools</span>
+        </h2>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="grid grid-cols-5 md:grid-cols-9 gap-4 md:gap-6">
+          {tools.map((tool, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.05 }}
+              className={`aspect-square rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center group cursor-pointer transition-all duration-500 ${tool.active ? 'border-[#bef264]/30 bg-[#bef264]/5 shadow-[0_0_30px_rgba(190,242,100,0.1)]' : 'hover:border-white/20 hover:bg-white/[0.05]'}`}
+            >
+              <div className={`w-8 h-8 md:w-10 md:h-10 opacity-40 group-hover:opacity-100 transition-opacity duration-300 ${tool.color} flex items-center justify-center`}>
+                {/* Simplified Icon Placeholders matching the image colors */}
+                <div className="w-full h-full flex items-center justify-center font-bold text-[10px] md:text-[12px] tracking-tighter">
+                  {tool.name === 'HTML5' && <Globe className="w-6 h-6" />}
+                  {tool.name === 'Python' && <Terminal className="w-6 h-6" />}
+                  {tool.name === 'VS Code' && <Code2 className="w-6 h-6" />}
+                  {tool.name === 'Java' && <Cpu className="w-6 h-6" />}
+                  {tool.name === 'Ruby' && <Sparkles className="w-6 h-6" />}
+                  {tool.name === 'React' && <Share2 className="w-6 h-6" />}
+                  {tool.name === 'Vercel' && <Box className="w-6 h-6" />}
+                  {tool.name === 'PHP' && <Layers className="w-6 h-6" />}
+                  {tool.name === 'WordPress' && <Globe className="w-6 h-6" />}
+                  {tool.name === 'JS' && <Zap className="w-6 h-6" />}
+                  {tool.name === 'C++' && <Code2 className="w-6 h-6" />}
+                  {tool.name === 'Kotlin' && <Activity className="w-6 h-6" />}
+                  {tool.name === 'Swift' && <Zap className="w-6 h-6" />}
+                  {tool.name === 'Adobe' && <Layers className="w-6 h-6" />}
+                  {tool.name === 'GitHub' && <GitBranch className="w-6 h-6" />}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+      
+      {/* Decorative reflection lines */}
+      <div className="mt-20 w-full h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+    </div>
+  )
+}
+
 export default function Page() {
+
   const containerRef = useRef<HTMLDivElement>(null)
   
   return (
@@ -704,6 +779,7 @@ export default function Page() {
           <FeatureBentoGrid />
           <CaseStudy />
           <FeatureShowcase />
+          <IntegrationsSection />
         </div>
 
         {/* Background Decorative Elements */}
