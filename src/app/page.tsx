@@ -39,17 +39,6 @@ import { FinalCTA } from '@/components/FinalCTA'
 import { LogoMarquee } from '@/components/LogoMarquee'
 import { FloatingPrompt } from '@/components/FloatingPrompt'
 
-const TopBanner = () => (
-  <div className="w-full bg-[#bef264] py-2 text-center relative overflow-hidden">
-    <motion.p 
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="text-[12px] font-bold text-[#0a0a0a] flex items-center justify-center gap-2 tracking-tight"
-    >
-      Autometa 2.0 is here. The most popular Code Generator just got even better!
-    </motion.p>
-  </div>
-)
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
@@ -910,7 +899,6 @@ export default function Page() {
   
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-[#bef264]/30 overflow-x-hidden">
-      <TopBanner />
       <Navbar />
       
       {/* Hero Section */}
