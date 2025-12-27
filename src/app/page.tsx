@@ -21,14 +21,13 @@ import {
 import { Button } from '@/components/ui/button'
 
 const TopBanner = () => (
-  <div className="w-full bg-[#10b981]/10 border-b border-[#10b981]/20 py-2.5 text-center relative overflow-hidden">
+  <div className="w-full bg-[#10b981] py-2 text-center relative overflow-hidden">
     <motion.p 
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="text-[13px] font-medium text-[#10b981] flex items-center justify-center gap-2"
+      className="text-[12px] font-bold text-[#0a0a0a] flex items-center justify-center gap-2 tracking-tight"
     >
-      <span className="bg-[#10b981] text-[#0a0a0a] text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-tight">New</span>
-      Kiro 2.0 is here. The most popular Code Generator just got even better!
+      Autometa 2.0 is here. The most popular Code Generator just got even better!
     </motion.p>
   </div>
 )
@@ -43,40 +42,42 @@ const Navbar = () => {
   }, [])
 
   return (
-    <nav className={`fixed top-12 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#0a0a0a]/80 backdrop-blur-md border-b border-[#262626] py-3' : 'bg-transparent py-5'}`}>
-      <div className="container mx-auto px-6 flex items-center justify-between">
-        <div className="flex items-center gap-10">
+    <nav className={`fixed top-8 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#0a0a0a]/80 backdrop-blur-md border-b border-[#262626] py-3' : 'bg-transparent py-5'}`}>
+      <div className="container mx-auto px-6 flex items-center justify-between max-w-7xl">
+        <div className="flex items-center gap-12">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-[#10b981] to-[#3b82f6] rounded-lg flex items-center justify-center">
-              <Terminal className="w-5 h-5 text-white" />
+            <div className="w-8 h-8 flex items-center justify-center">
+              <div className="w-6 h-6 border-2 border-white rounded-full flex items-center justify-center">
+                <div className="w-3 h-3 bg-white rounded-full" />
+              </div>
             </div>
-            <span className="text-xl font-bold tracking-tight text-white">Kiro</span>
+            <span className="text-2xl font-bold tracking-tighter text-white">NextAi</span>
           </div>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8">
             {['Home', 'Pricing', 'Integration', 'Contact Us'].map((item) => (
               <a 
                 key={item} 
                 href="#" 
-                className="text-sm font-medium text-white/70 hover:text-[#10b981] transition-colors flex items-center gap-1"
+                className="text-[14px] font-medium text-white/90 hover:text-white transition-colors flex items-center gap-1"
               >
                 {item}
-                {['Home', 'Integration'].includes(item) && <ChevronDown className="w-4 h-4" />}
+                {['Home', 'Integration'].includes(item) && <ChevronDown className="w-4 h-4 opacity-50" />}
               </a>
             ))}
           </div>
         </div>
 
-        <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2 text-sm font-medium text-white/70 cursor-pointer hover:text-white">
-            <Globe className="w-4 h-4" />
+        <div className="flex items-center gap-8">
+          <div className="flex items-center gap-2 text-[14px] font-medium text-white/90 cursor-pointer hover:text-white">
+            <Globe className="w-4 h-4 opacity-50" />
             <span>EN</span>
-            <ChevronDown className="w-4 h-4" />
+            <ChevronDown className="w-4 h-4 opacity-50" />
           </div>
-          <a href="#" className="text-sm font-medium text-white/70 hover:text-white">Login</a>
-          <Button className="bg-transparent border border-[#262626] text-white hover:bg-white/5 font-medium px-6 py-2 rounded-lg transition-all">
+          <a href="#" className="text-[14px] font-medium text-white/90 hover:text-white">Login</a>
+          <button className="border border-white/20 text-white text-[14px] font-medium px-5 py-2 rounded-md hover:bg-white/5 transition-all">
             Sign up now
-          </Button>
+          </button>
         </div>
       </div>
     </nav>
@@ -88,14 +89,33 @@ const CodeEditor = () => {
     <div className="relative w-full max-w-[900px] mx-auto mt-20 group">
       {/* Background Arch & Glow */}
       <div className="hero-arch" />
+      <div className="hero-arch-dots hidden md:block">
+        {[...Array(11)].map((_, i) => (
+          <div 
+            key={i} 
+            className="arch-dot" 
+            style={{ 
+              left: `${10 + i * 8}%`, 
+              top: `${Math.sin((i / 10) * Math.PI) * -15 + 100}%`,
+              opacity: 0.3 + Math.sin((i / 10) * Math.PI) * 0.7
+            }} 
+          />
+        ))}
+      </div>
       <div className="hero-glow" />
+      
+      {/* Light Trails */}
+      <div className="light-trail left-[-150px] top-[10%] rotate-[45deg] hidden lg:block" />
+      <div className="light-trail right-[-150px] top-[10%] rotate-[-45deg] hidden lg:block" />
+      <div className="light-trail left-[-250px] top-[40%] rotate-[90deg] opacity-50 hidden lg:block" />
+      <div className="light-trail right-[-250px] top-[40%] rotate-[-90deg] opacity-50 hidden lg:block" />
       
       {/* Editor Frame */}
       <motion.div 
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="bg-[#0a0a0a] border border-[#262626] rounded-xl overflow-hidden code-window-glow relative z-10"
+        className="bg-[#0a0a0a] border border-[#262626] rounded-xl overflow-hidden code-window-glow relative z-10 code-editor-bg"
       >
         {/* Title Bar */}
         <div className="bg-[#121212] border-b border-[#262626] px-4 py-3 flex items-center justify-between">
@@ -260,10 +280,10 @@ export default function Page() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-5xl md:text-7xl font-bold tracking-tight max-w-4xl mx-auto mb-8 leading-[1.1]"
+            className="text-5xl md:text-[68px] font-bold tracking-tight max-w-[900px] mx-auto mb-10 leading-[1.1] text-white"
           >
             The world&apos;s most widely adopted <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#10b981] to-[#10b981]/50">
+            <span className="text-[#10b981]">
               AI developer tool.
             </span>
           </motion.h1>
