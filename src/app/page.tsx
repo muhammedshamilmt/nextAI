@@ -159,7 +159,7 @@ const CodeEditor = () => {
                 </div>
               ))}
             </div>
-            <div className="p-6 font-mono text-[13px] leading-relaxed overflow-hidden">
+            <div className="p-6 font-mono text-[13px] leading-relaxed overflow-hidden text-left">
               <div className="flex gap-4">
                 <div className="text-white/20 select-none text-right w-8">
                   {Array.from({length: 15}).map((_, i) => <div key={i}>{i + 1}</div>)}
@@ -268,7 +268,7 @@ const FeatureBentoGrid = () => {
                 <div className="w-2 h-2 rounded-full bg-green-500/20" />
                 <span className="ml-4 text-[10px] text-white/20 font-mono tracking-widest">badge.scss</span>
              </div>
-             <div className="p-6 font-mono text-[12px] leading-relaxed">
+             <div className="p-6 font-mono text-[12px] leading-relaxed text-left">
                 <div className="flex gap-4">
                   <div className="text-white/20 select-none text-right w-4">
                     {Array.from({length: 8}).map((_, i) => <div key={i}>{i + 1}</div>)}
@@ -549,7 +549,7 @@ const FeatureShowcase = () => {
                <Share2 className="w-3.5 h-3.5" />
             </div>
           </div>
-          <div className="p-8 font-mono text-[13px] leading-relaxed flex">
+          <div className="p-8 font-mono text-[13px] leading-relaxed flex text-left">
             <div className="text-white/20 pr-6 text-right select-none">
               {Array.from({length: 12}).map((_, i) => <div key={i}>{i + 1}</div>)}
             </div>
