@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import React, { useState, useEffect, useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { 
   ChevronDown, 
   Terminal, 
@@ -16,7 +16,14 @@ import {
   Layout,
   Layers,
   FileCode,
-  Zap
+  Zap,
+  Activity,
+  Box,
+  Share2,
+  GitBranch,
+  ShieldCheck,
+  CheckCircle2,
+  ExternalLink
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -257,7 +264,255 @@ const LogoSection = () => {
   )
 }
 
+const BentoCard = ({ children, className, title, description }: { children?: React.ReactNode, className?: string, title?: string, description?: string }) => {
+  const cardRef = useRef<HTMLDivElement>(null)
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return
+    const rect = cardRef.current.getBoundingClientRect()
+    setMousePosition({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    })
+  }
+
+  return (
+    <div 
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      className={`relative group bg-[#121212] border border-[#262626] rounded-3xl overflow-hidden p-8 flex flex-col transition-all duration-300 hover:border-[#10b981]/30 ${className}`}
+      style={{
+        '--mouse-x': `${mousePosition.x}px`,
+        '--mouse-y': `${mousePosition.y}px`,
+      } as any}
+    >
+      <div className="bento-card-glow" />
+      <div className="relative z-10 flex-1">
+        {children}
+      </div>
+      {(title || description) && (
+        <div className="relative z-10 mt-6">
+          {title && <h3 className="text-xl font-bold text-white mb-2">{title}</h3>}
+          {description && <p className="text-white/40 text-[14px] leading-relaxed">{description}</p>}
+        </div>
+      )}
+    </div>
+  )
+}
+
+const FeatureBentoGrid = () => {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-7xl mx-auto">
+      {/* Large Top Left Card */}
+      <BentoCard 
+        className="md:col-span-7 min-h-[480px] bg-gradient-to-b from-[#121212] to-[#10b981]/5"
+        title="Create scripts and links"
+        description="Effortlessly generate and apply scripts to your website or share links with customers."
+      >
+        <div className="relative h-full flex flex-col items-center justify-center pt-8">
+          <div className="absolute top-0 left-0 w-12 h-12 rounded-full bg-[#10b981]/10 flex items-center justify-center">
+            <Sparkles className="w-6 h-6 text-[#10b981]" />
+          </div>
+          <div className="w-full bg-[#0a0a0a] border border-[#262626] rounded-xl overflow-hidden shadow-2xl transform transition-transform duration-500 group-hover:scale-[1.02]">
+             <div className="bg-[#121212] border-b border-[#262626] px-3 py-2 flex items-center gap-1.5">
+                <div className="w-2 h-2 rounded-full bg-red-500/20" />
+                <div className="w-2 h-2 rounded-full bg-yellow-500/20" />
+                <div className="w-2 h-2 rounded-full bg-green-500/20" />
+                <span className="ml-4 text-[10px] text-white/20 font-mono tracking-widest">badge.scss</span>
+             </div>
+             <div className="p-6 font-mono text-[12px] leading-relaxed">
+                <div className="flex gap-4">
+                  <div className="text-white/20 select-none text-right w-4">
+                    {Array.from({length: 8}).map((_, i) => <div key={i}>{i + 1}</div>)}
+                  </div>
+                  <div className="flex-1 space-y-1">
+                    <div><span className="text-[#10b981]">.badge</span> &#123;</div>
+                    <div className="pl-4 text-white/60">--bs-badge-border-radius: <span className="text-[#3b82f6]">0.15rem</span>;</div>
+                    <div className="pl-4 text-white/60">--bs-badge-font-weight: <span className="text-[#3b82f6]">500</span>;</div>
+                    <div className="pl-4 text-white/60">--bs-badge-padding-x: <span className="text-[#3b82f6]">0.5rem</span>;</div>
+                    <div className="pl-4 text-white/60">--bs-badge-padding-y: <span className="text-[#3b82f6]">0.25rem</span>;</div>
+                    <div>&#125;</div>
+                    <div className="mt-4"><span className="text-[#10b981]">display</span>: <span className="text-[#3b82f6]">inline-flex</span>;</div>
+                    <div><span className="text-[#10b981]">align-items</span>: <span className="text-[#3b82f6]">center</span>;</div>
+                  </div>
+                </div>
+             </div>
+          </div>
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[80%] bg-[#10b981]/20 backdrop-blur-md border border-[#10b981]/30 rounded-full py-2 px-6 flex items-center justify-between">
+            <span className="text-[11px] text-[#10b981] font-medium tracking-tight">Generating script...</span>
+            <div className="w-4 h-4 rounded-full border-2 border-[#10b981] border-t-transparent animate-spin" />
+          </div>
+        </div>
+      </BentoCard>
+
+      {/* Success Rate Card */}
+      <BentoCard 
+        className="md:col-span-5"
+        title="Success Rate AI Code"
+        description="Effortlessly generate and apply scripts to your website or share links with customers."
+      >
+        <div className="h-[240px] flex items-center justify-center relative">
+          <div className="w-24 h-24 rounded-3xl bg-[#0a0a0a] border border-[#262626] flex items-center justify-center relative z-10 shadow-xl group-hover:border-[#10b981]/40 transition-colors">
+             <div className="w-12 h-12 bg-[#10b981] rounded-lg flex items-center justify-center rotate-45">
+                <div className="rotate-[-45deg] text-[#0a0a0a]">
+                   <Activity className="w-6 h-6" />
+                </div>
+             </div>
+          </div>
+          {/* Animated Glow Squares */}
+          <div className="absolute inset-0 flex items-center justify-center opacity-40">
+            <div className="w-48 h-48 border border-[#10b981]/20 rounded-3xl rotate-12 animate-pulse" />
+            <div className="w-40 h-40 border border-[#10b981]/10 rounded-3xl -rotate-12" />
+          </div>
+        </div>
+      </BentoCard>
+
+      {/* Integration Card */}
+      <BentoCard 
+        className="md:col-span-4"
+        title="Integrate with existing tools"
+        description="Effortlessly generate and apply scripts to your website or share customers."
+      >
+        <div className="mt-4 space-y-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/30">Similar Code Tools</p>
+          <div className="grid grid-cols-2 gap-3">
+             {[
+               { name: 'HTML 5', icon: Globe },
+               { name: 'Phyton', icon: Terminal },
+               { name: 'VS Code', icon: Box },
+               { name: 'Java', icon: Cpu },
+               { name: 'Atom', icon: Zap },
+               { name: 'Bitbucket', icon: GitBranch },
+               { name: 'PHP PHP', icon: Layers },
+               { name: 'WordPress', icon: Layout },
+               { name: 'React', icon: Share2 },
+               { name: 'Node.js', icon: Zap },
+               { name: 'C++', icon: Code2 },
+               { name: 'Java', icon: GitBranch },
+             ].map((tool, i) => (
+               <div key={i} className="flex items-center gap-2 bg-[#0a0a0a] border border-[#262626] rounded-lg px-3 py-2 text-[11px] text-white/60 hover:text-white transition-colors cursor-pointer">
+                 <tool.icon className="w-3.5 h-3.5 text-[#10b981]" />
+                 {tool.name}
+               </div>
+             ))}
+          </div>
+        </div>
+      </BentoCard>
+
+      {/* Tree Visualization Card */}
+      <BentoCard 
+        className="md:col-span-4"
+        title="Works with your tools"
+        description="Effortlessly generate and apply scripts to your website or share customers."
+      >
+        <div className="h-[200px] relative flex flex-col justify-center gap-4">
+          {[
+            { name: 'Visual Studio Code', active: true, offset: 'ml-0' },
+            { name: 'Assembly Language', active: false, offset: 'ml-12' },
+            { name: 'Visual Basic .NET', active: true, offset: 'ml-4' },
+            { name: 'Delphi/Object Pascal', active: false, offset: 'ml-20' },
+          ].map((item, i) => (
+            <div key={i} className={`flex items-center gap-3 ${item.offset}`}>
+              <div className={`w-3 h-3 rounded-full border-2 ${item.active ? 'bg-[#10b981] border-[#10b981]' : 'border-white/10'}`} />
+              <div className={`px-4 py-2 rounded-full border text-[12px] font-medium ${item.active ? 'bg-[#10b981]/10 border-[#10b981]/30 text-white' : 'bg-transparent border-white/5 text-white/20'}`}>
+                {item.name}
+              </div>
+            </div>
+          ))}
+          {/* Connecting Lines */}
+          <div className="absolute left-[5px] top-[40px] bottom-[40px] w-[1px] bg-gradient-to-b from-transparent via-white/10 to-transparent" />
+        </div>
+      </BentoCard>
+
+      {/* Graph Card */}
+      <BentoCard 
+        className="md:col-span-4"
+        title="Spot Errors Before they"
+        description="Effortlessly generate and apply scripts to your website or share customers."
+      >
+        <div className="h-[200px] relative flex items-center justify-center">
+          <div className="w-full h-full bg-gradient-to-t from-[#10b981]/10 to-transparent absolute bottom-0" />
+          <svg className="w-full h-32 text-[#10b981]" viewBox="0 0 400 100">
+            <motion.path
+              d="M 0 80 Q 50 20 100 70 T 200 30 T 300 60 T 400 10"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              initial={{ pathLength: 0, opacity: 0 }}
+              whileInView={{ pathLength: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 2, ease: "easeInOut" }}
+            />
+          </svg>
+          <div className="absolute top-1/2 left-2/3 -translate-x-1/2 -translate-y-1/2 flex items-center gap-3 bg-[#0a0a0a] border border-[#262626] rounded-xl p-3 shadow-2xl">
+            <div className="w-10 h-10 rounded-lg bg-[#262626] flex items-center justify-center">
+              <Zap className="w-5 h-5 text-white/40" />
+            </div>
+            <div>
+              <p className="text-[12px] font-bold text-white">Github <span className="text-[10px] font-normal text-white/40 ml-1">v.alpha 4</span></p>
+              <p className="text-[10px] text-[#10b981]">+ 120 errors found</p>
+            </div>
+          </div>
+        </div>
+      </BentoCard>
+    </div>
+  )
+}
+
+const CaseStudy = () => {
+  return (
+    <div className="mt-20 max-w-7xl mx-auto">
+      <div className="bg-[#121212] border border-[#262626] rounded-[40px] p-10 md:p-16 relative overflow-hidden group hover:border-[#10b981]/20 transition-all duration-500">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#10b981]/5 via-transparent to-transparent opacity-50" />
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 relative z-10">
+          <div>
+            <h2 className="text-3xl md:text-5xl font-bold text-white leading-[1.2] mb-10 tracking-tight">
+              Duo-lingo empowers its engineers to be force multipliers for expertise with Autometa AI Code spaces.
+            </h2>
+            <Button className="bg-[#cfff3e] hover:bg-[#b5e02a] text-[#0a0a0a] font-bold px-8 py-6 rounded-xl text-[15px] transition-all transform hover:scale-105">
+              Read Documentation
+            </Button>
+            
+            <div className="flex gap-8 mt-16">
+              <div className="bg-[#171717] border border-[#262626] rounded-2xl p-6 min-w-[160px]">
+                <p className="text-4xl font-bold text-white mb-2">~25%</p>
+                <p className="text-[12px] text-white/40 leading-snug">increase in developer speed with Autometa Copilot</p>
+              </div>
+              <div className="bg-[#171717] border border-[#262626] rounded-2xl p-6 min-w-[160px]">
+                <p className="text-4xl font-bold text-white mb-2">1m</p>
+                <p className="text-[12px] text-white/40 leading-snug">set-up time for largest repo with Codespaces</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-12">
+            {[
+              { id: '01', title: 'Problem', content: 'Inconsistent standards and workflows limited developer mobility and efficiency, limiting Duolingo\'s ability to expand its content and deliver on its core mission.' },
+              { id: '02', title: 'Solution', content: 'Autometa Copilot, Codespaces, and custom API integrations enforce code consistency, accelerate developer speed, and remove the barriers.', active: true },
+              { id: '03', title: 'For Developers', content: 'Our team has the expertise to help you achieve your visual content goals.' },
+            ].map((step, i) => (
+              <div key={i} className="flex gap-6 group/item">
+                <div className={`timeline-dot w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 transition-all duration-300 ${step.active ? 'bg-[#cfff3e] text-[#0a0a0a] shadow-[0_0_20px_rgba(207,255,62,0.3)]' : 'bg-[#171717] text-white/40 border border-[#262626]'}`}>
+                  {step.id}
+                </div>
+                <div className="flex-1 -mt-1">
+                  <h4 className={`text-lg font-bold mb-2 transition-colors ${step.active ? 'text-white' : 'text-white/40 group-hover/item:text-white/60'}`}>{step.title}</h4>
+                  <p className={`text-[14px] leading-relaxed transition-colors ${step.active ? 'text-white/60' : 'text-white/20 group-hover/item:text-white/40'}`}>{step.content}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function Page() {
+  const containerRef = useRef<HTMLDivElement>(null)
+  
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-[#10b981]/30 overflow-x-hidden">
       <TopBanner />
@@ -293,33 +548,66 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Features Section - Extra content to make it a full landing page */}
-      <section className="py-32 relative bg-[#0d0d0d]">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { title: 'Intelligent Autocomplete', desc: 'Context-aware suggestions that understand your codebase.', icon: Code2 },
-              { title: 'Natural Language to Code', desc: 'Describe what you want and watch it appear instantly.', icon: Sparkles },
-              { title: 'Real-time Collaboration', desc: 'Pair program with AI or your team seamlessly.', icon: Layers },
-            ].map((feature, i) => (
-              <motion.div 
-                key={feature.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="p-8 rounded-2xl bg-[#121212] border border-[#262626] hover:border-[#10b981]/30 transition-all group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-[#10b981]/10 flex items-center justify-center mb-6 group-hover:bg-[#10b981]/20 transition-colors">
-                  <feature.icon className="w-6 h-6 text-[#10b981]" />
-                </div>
-                <h3 className="text-xl font-bold mb-4">{feature.title}</h3>
-                <p className="text-white/60 leading-relaxed">{feature.desc}</p>
-              </motion.div>
-            ))}
+      {/* New Bento Grid Section */}
+      <section className="py-40 relative px-6 overflow-hidden">
+        <div className="container mx-auto">
+          <div className="text-center mb-24">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-6xl font-bold tracking-tight mb-6"
+            >
+              Unlock the full power of <br />
+              <span className="text-[#10b981]">AI-driven coding</span>
+            </motion.h2>
+          </div>
+
+          <FeatureBentoGrid />
+          <CaseStudy />
+        </div>
+
+        {/* Background Decorative Elements */}
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-[#10b981]/5 rounded-full blur-[120px] -z-10" />
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#cfff3e]/5 rounded-full blur-[150px] -z-10" />
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-40 bg-[#0d0d0d] border-y border-[#262626]">
+        <div className="container mx-auto px-6 text-center">
+          <h2 className="text-4xl md:text-6xl font-bold mb-10">Ready to build the future?</h2>
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6">
+            <Button className="bg-[#10b981] hover:bg-[#10b981]/90 text-[#0a0a0a] font-bold px-10 py-7 rounded-xl text-lg flex items-center gap-2 group">
+              Get Started for Free
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+            <Button variant="outline" className="border-[#262626] hover:bg-white/5 text-white font-bold px-10 py-7 rounded-xl text-lg">
+              View Documentation
+            </Button>
           </div>
         </div>
       </section>
+      
+      {/* Footer */}
+      <footer className="py-20 bg-[#0a0a0a] border-t border-[#262626]">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-10">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 border-2 border-white rounded-full flex items-center justify-center">
+                <div className="w-3 h-3 bg-white rounded-full" />
+              </div>
+              <span className="text-2xl font-bold tracking-tighter text-white">NextAi</span>
+            </div>
+            <div className="flex gap-10 text-[14px] text-white/40">
+              <a href="#" className="hover:text-white transition-colors">Twitter</a>
+              <a href="#" className="hover:text-white transition-colors">Github</a>
+              <a href="#" className="hover:text-white transition-colors">Discord</a>
+              <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
+            </div>
+            <p className="text-[14px] text-white/20">© 2025 NextAi Inc. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
     </main>
   )
 }

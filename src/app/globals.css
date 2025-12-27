@@ -212,3 +212,41 @@ nextjs-portal {
   background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
   pointer-events: none;
 }
+
+.bento-card-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(16, 185, 129, 0.15) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.group:hover .bento-card-glow {
+  opacity: 1;
+}
+
+.green-gradient-text {
+  background: linear-gradient(to right, #10b981, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.timeline-dot {
+  position: relative;
+}
+
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: calc(100% + 2rem);
+  background: linear-gradient(to bottom, #262626, transparent);
+  transform: translateX(-50%);
+}
+
+.timeline-dot:last-child::after {
+  display: none;
+}
