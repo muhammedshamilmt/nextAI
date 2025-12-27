@@ -463,46 +463,54 @@ const FeatureBentoGrid = () => {
 const CaseStudy = () => {
   return (
     <div className="mt-20 max-w-7xl mx-auto">
-      <div className="bg-[#121212] border border-[#262626] rounded-[40px] p-10 md:p-16 relative overflow-hidden group hover:border-[#10b981]/20 transition-all duration-500">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#10b981]/5 via-transparent to-transparent opacity-50" />
+      <div className="bg-[#0c0c0c] border border-white/5 rounded-[48px] p-12 md:p-20 relative overflow-hidden group transition-all duration-500 hover:border-[#10b981]/20">
+        {/* Enhanced radial gradient background */}
+        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_0%_0%,rgba(16,185,129,0.12)_0%,transparent_50%)]" />
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 relative z-10">
-          <div>
-            <h2 className="text-3xl md:text-5xl font-bold text-white leading-[1.2] mb-10 tracking-tight">
-              Duo-lingo empowers its engineers to be force multipliers for expertise with Autometa AI Code spaces.
-            </h2>
-            <Button className="bg-[#10b981] hover:bg-[#10b981]/90 text-[#0a0a0a] font-bold px-8 py-6 rounded-xl text-[15px] transition-all transform hover:scale-105">
-              Read Documentation
-            </Button>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 relative z-10">
+          <div className="flex flex-col justify-between">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold text-white leading-[1.1] mb-10 tracking-tight max-w-[500px]">
+                Duo-lingo empowers its engineers to be force multipliers for expertise with Autometa AI Code spaces.
+              </h2>
+              <Button className="bg-[#10b981] hover:bg-[#10b981]/90 text-[#0a0a0a] font-bold px-6 py-3 rounded-lg text-[14px] transition-all transform hover:scale-105 h-auto">
+                Read Documentation
+              </Button>
+            </div>
             
-            <div className="flex gap-8 mt-16">
-              <div className="bg-[#171717] border border-[#262626] rounded-2xl p-6 min-w-[160px]">
-                <p className="text-4xl font-bold text-white mb-2">~25%</p>
-                <p className="text-[12px] text-white/40 leading-snug">increase in developer speed with Autometa Copilot</p>
+            <div className="flex gap-4 mt-20">
+              <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-6 flex-1 max-w-[180px]">
+                <p className="text-4xl font-bold text-white mb-2 tracking-tight">~25%</p>
+                <p className="text-[10px] text-white/40 leading-snug font-medium uppercase tracking-[0.1em]">increase in developer speed with Autometa Copilot</p>
               </div>
-              <div className="bg-[#171717] border border-[#262626] rounded-2xl p-6 min-w-[160px]">
-                <p className="text-4xl font-bold text-white mb-2">1m</p>
-                <p className="text-[12px] text-white/40 leading-snug">set-up time for largest repo with Codespaces</p>
+              <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-6 flex-1 max-w-[180px]">
+                <p className="text-4xl font-bold text-white mb-2 tracking-tight">1m</p>
+                <p className="text-[10px] text-white/40 leading-snug font-medium uppercase tracking-[0.1em]">set-up time for largest repo with Codespaces</p>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col gap-12">
-            {[
-              { id: '01', title: 'Problem', content: 'Inconsistent standards and workflows limited developer mobility and efficiency, limiting Duolingo\'s ability to expand its content and deliver on its core mission.' },
-              { id: '02', title: 'Solution', content: 'Autometa Copilot, Codespaces, and custom API integrations enforce code consistency, accelerate developer speed, and remove the barriers.', active: true },
-              { id: '03', title: 'For Developers', content: 'Our team has the expertise to help you achieve your visual content goals.' },
-            ].map((step, i) => (
-              <div key={i} className="flex gap-6 group/item">
-                <div className={`timeline-dot w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 transition-all duration-300 ${step.active ? 'bg-[#10b981] text-[#0a0a0a] shadow-[0_0_20px_rgba(16,185,129,0.3)]' : 'bg-[#171717] text-white/40 border border-[#262626]'}`}>
-                  {step.id}
+          <div className="relative">
+            {/* Timeline Connecting Line */}
+            <div className="absolute left-[15.5px] top-4 bottom-4 w-[1px] bg-white/[0.05] z-0" />
+            
+            <div className="flex flex-col gap-16 relative z-10">
+              {[
+                { id: '01', title: 'Problem', content: 'Inconsistent standards and workflows limited developer mobility and efficiency, limiting Duolingo\'s ability to expand its content and deliver on its core mission.' },
+                { id: '02', title: 'Solution', content: 'Autometa Copilot, Codespaces, and custom API integrations enforce code consistency, accelerate developer speed, and remove the barriers.', active: true },
+                { id: '03', title: 'For Developers', content: 'Our team has the expertise to help you achieve your visual content goals.' },
+              ].map((step, i) => (
+                <div key={i} className="flex gap-8 group/item">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 transition-all duration-300 relative z-10 ${step.active ? 'bg-[#10b981] text-[#0a0a0a] shadow-[0_0_30px_rgba(16,185,129,0.3)]' : 'bg-[#171717] text-white/40 border border-white/10'}`}>
+                    {step.id}
+                  </div>
+                  <div className="flex-1 -mt-1">
+                    <h4 className={`text-[19px] font-bold mb-3 transition-colors ${step.active ? 'text-white' : 'text-white/40 group-hover/item:text-white/60'}`}>{step.title}</h4>
+                    <p className={`text-[13px] leading-relaxed transition-colors max-w-[380px] ${step.active ? 'text-white/60' : 'text-white/20 group-hover/item:text-white/40'}`}>{step.content}</p>
+                  </div>
                 </div>
-                <div className="flex-1 -mt-1">
-                  <h4 className={`text-lg font-bold mb-2 transition-colors ${step.active ? 'text-white' : 'text-white/40 group-hover/item:text-white/60'}`}>{step.title}</h4>
-                  <p className={`text-[14px] leading-relaxed transition-colors ${step.active ? 'text-white/60' : 'text-white/20 group-hover/item:text-white/40'}`}>{step.content}</p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
