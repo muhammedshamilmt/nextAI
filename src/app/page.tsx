@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useEffect, useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion'
 import { 
   ChevronDown, 
   Terminal, 
@@ -885,6 +885,76 @@ const IntegrationsSection = () => {
   )
 }
 
+const FooterSpotlightText = () => {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
+
+  const springConfig = { damping: 20, stiffness: 300 }
+  const mX = useSpring(mouseX, springConfig)
+  const mY = useSpring(mouseY, springConfig)
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!containerRef.current) return
+    const rect = containerRef.current.getBoundingClientRect()
+    mouseX.set(e.clientX - rect.left)
+    mouseY.set(e.clientY - rect.top)
+  }
+
+  return (
+    <div 
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      className="relative w-full cursor-default"
+    >
+      <motion.div
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover/footer:opacity-100 transition duration-500"
+        style={{
+          background: useMotionTemplate`
+            radial-gradient(
+              600px circle at ${mX}px ${mY}px,
+              rgba(190, 242, 100, 0.08),
+              transparent 80%
+            )
+          `,
+        }}
+      />
+      <div className="relative">
+        <motion.h1 
+          initial={{ opacity: 0, y: 100 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="text-[20vw] font-black leading-none tracking-tighter text-white/[0.04] select-none text-center relative z-10"
+        >
+          NextAi
+        </motion.h1>
+        <motion.h1 
+          className="text-[20vw] font-black leading-none tracking-tighter text-[#bef264] select-none text-center absolute inset-0 z-20 pointer-events-none"
+          style={{
+            maskImage: useMotionTemplate`
+              radial-gradient(
+                200px circle at ${mX}px ${mY}px,
+                black 0%,
+                transparent 100%
+              )
+            `,
+            WebkitMaskImage: useMotionTemplate`
+              radial-gradient(
+                200px circle at ${mX}px ${mY}px,
+                black 0%,
+                transparent 100%
+              )
+            `,
+          }}
+        >
+          NextAi
+        </motion.h1>
+      </div>
+    </div>
+  )
+}
+
 export default function Page() {
 
   const containerRef = useRef<HTMLDivElement>(null)
@@ -1044,16 +1114,8 @@ export default function Page() {
           </div>
 
           {/* Large Hero Text Integration */}
-          <div className="relative border-t border-white/5 pt-12 -mx-6 md:-mx-20 overflow-hidden">
-             <motion.h1 
-               initial={{ opacity: 0, y: 100 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               viewport={{ once: true }}
-               transition={{ duration: 1, ease: "easeOut" }}
-               className="text-[20vw] font-black leading-none tracking-tighter text-white/[0.04] select-none text-center"
-             >
-               NextAi
-             </motion.h1>
+          <div className="relative border-t border-white/5 pt-12 -mx-6 md:-mx-20 overflow-hidden group/footer">
+             <FooterSpotlightText />
           </div>
 
           {/* Bottom Bar */}
