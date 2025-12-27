@@ -106,15 +106,6 @@ const Navbar = () => {
 const CodeEditor = () => {
   return (
     <div className="relative w-full max-w-[1200px] mx-auto mt-20 group">
-      {/* Background Hero Image */}
-      <div className="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] aspect-[16/9] opacity-90 pointer-events-none select-none -z-10 overflow-hidden">
-        <img 
-          src="https://aicdn.picsart.com/0350c051-a549-4fb0-9f22-8ed72ba16e19.png"
-          alt="Hero background arch"
-          className="w-full h-full object-contain"
-        />
-      </div>
-      
       {/* Editor Frame */}
       <motion.div 
         initial={{ opacity: 0, y: 40 }}
@@ -920,8 +911,20 @@ export default function Page() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-40 pb-20 relative">
-        <div className="container mx-auto px-6 text-center">
+      <section className="pt-40 pb-20 relative isolate">
+        {/* Background Grid Pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] -z-10" />
+        
+        {/* Background Hero Image */}
+        <div className="absolute top-[25%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] max-w-[1400px] aspect-[16/9] opacity-70 pointer-events-none select-none z-[-1]">
+          <img 
+            src="https://aicdn.picsart.com/0350c051-a549-4fb0-9f22-8ed72ba16e19.png"
+            alt="Hero background arch"
+            className="w-full h-full object-contain"
+          />
+        </div>
+
+        <div className="container mx-auto px-6 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
