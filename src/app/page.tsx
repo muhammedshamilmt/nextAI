@@ -937,22 +937,46 @@ export default function Page() {
       <FinalCTA />
       
       {/* Footer */}
-      <footer className="py-20 bg-[#0a0a0a] border-t border-[#262626]">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-10">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 border-2 border-white rounded-full flex items-center justify-center">
-                <div className="w-3 h-3 bg-white rounded-full" />
-              </div>
-              <span className="text-2xl font-bold tracking-tighter text-white">NextAi</span>
+      <footer className="pt-40 pb-12 bg-[#0a0a0a] relative overflow-hidden">
+        {/* Deep background glow */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-gradient-to-t from-[#bef264]/10 to-transparent blur-[120px] pointer-events-none opacity-50" />
+        
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="relative mb-20 overflow-hidden">
+             <motion.h1 
+               initial={{ opacity: 0, y: 100 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               viewport={{ once: true }}
+               transition={{ duration: 1, ease: "easeOut" }}
+               className="text-[25vw] font-black leading-none tracking-tighter text-white/[0.03] select-none text-center lg:-mb-12"
+             >
+               NextAi
+             </motion.h1>
+          </div>
+
+          <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-10 pt-12 border-t border-white/5">
+            <div className="flex flex-col items-center md:items-start gap-4">
+               <div className="flex items-center gap-2">
+                 <div className="w-5 h-5 border-2 border-white/10 rounded-full flex items-center justify-center">
+                   <div className="w-2 h-2 bg-white/10 rounded-full" />
+                 </div>
+                 <span className="text-md font-bold tracking-tighter text-white/20">NextAi</span>
+               </div>
+               <p className="text-[11px] font-medium text-white/20 tracking-wider uppercase">
+                 © 2025, NextAi. Designed By Orchids.
+               </p>
             </div>
-            <div className="flex gap-10 text-[14px] text-white/40">
-              <a href="#" className="hover:text-white transition-colors">Twitter</a>
-              <a href="#" className="hover:text-white transition-colors">Github</a>
-              <a href="#" className="hover:text-white transition-colors">Discord</a>
-              <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
+
+            <div className="flex gap-8 text-[11px] font-bold uppercase tracking-widest text-white/30">
+              <a href="#" className="hover:text-[#bef264] transition-colors">Twitter</a>
+              <a href="#" className="hover:text-[#bef264] transition-colors">Github</a>
+              <a href="#" className="hover:text-[#bef264] transition-colors">Discord</a>
+              <a href="#" className="hover:text-[#bef264] transition-colors">LinkedIn</a>
             </div>
-            <p className="text-[14px] text-white/20">© 2025 NextAi Inc. All rights reserved.</p>
+
+            <div className="text-[11px] font-medium text-white/20 tracking-wider uppercase">
+              Built with Next.js & Framer.
+            </div>
           </div>
         </div>
       </footer>
