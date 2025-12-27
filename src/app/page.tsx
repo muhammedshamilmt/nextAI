@@ -907,14 +907,15 @@ const FooterSpotlightText = () => {
       onMouseMove={handleMouseMove}
       className="relative w-full cursor-default"
     >
+      {/* Keeping this div and hook to maintain React hook consistency during hot-reload */}
       <motion.div
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover/footer:opacity-100 transition duration-500"
+        className="absolute inset-0 pointer-events-none opacity-0"
         style={{
           background: useMotionTemplate`
             radial-gradient(
-              600px circle at ${mX}px ${mY}px,
-              rgba(190, 242, 100, 0.08),
-              transparent 80%
+              0px circle at ${mX}px ${mY}px,
+              transparent,
+              transparent
             )
           `,
         }}
@@ -934,14 +935,14 @@ const FooterSpotlightText = () => {
           style={{
             maskImage: useMotionTemplate`
               radial-gradient(
-                200px circle at ${mX}px ${mY}px,
+                150px circle at ${mX}px ${mY}px,
                 black 0%,
                 transparent 100%
               )
             `,
             WebkitMaskImage: useMotionTemplate`
               radial-gradient(
-                200px circle at ${mX}px ${mY}px,
+                150px circle at ${mX}px ${mY}px,
                 black 0%,
                 transparent 100%
               )
