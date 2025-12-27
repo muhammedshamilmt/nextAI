@@ -107,7 +107,7 @@ const CodeEditor = () => {
       {/* Background Hero Image */}
       <div className="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] aspect-[16/9] opacity-90 pointer-events-none select-none -z-10 overflow-hidden">
         <img 
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/image-1766814163308.png?width=8000&height=8000&resize=contain" 
+          src="https://aicdn.picsart.com/0350c051-a549-4fb0-9f22-8ed72ba16e19.png"
           alt="Hero background arch"
           className="w-full h-full object-contain"
         />
@@ -226,21 +226,20 @@ const CodeEditor = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.6 }}
-        className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] md:w-[600px] z-50"
+        className="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-xl"
       >
-        <div className="bg-[#121212]/90 backdrop-blur-xl border border-[#262626] rounded-xl p-4 flex items-center justify-between shadow-2xl">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#bef264]/20 flex items-center justify-center">
-              <Terminal className="w-5 h-5 text-[#bef264]" />
+        <div className="bg-[#141414]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-3 flex items-center justify-between shadow-2xl">
+          <div className="flex items-center gap-3 px-2">
+            <div className="w-8 h-8 rounded-lg bg-[#bef264]/20 flex items-center justify-center">
+              <span className="text-[#bef264] font-bold text-lg">A</span>
             </div>
-            <div>
-              <p className="text-[13px] text-white font-medium">Cost-effective solution to generate text in seconds</p>
-              <p className="text-[11px] text-white/40">and increasing your conversion rate.</p>
-            </div>
+            <p className="text-[10px] text-white/60 leading-tight max-w-[180px]">
+              Cost-effective solution to generate text in seconds and increasing your conversion rate.
+            </p>
           </div>
-          <Button className="bg-[#bef264] hover:bg-[#bef264]/90 text-[#0a0a0a] font-bold px-6 py-5 rounded-lg flex items-center gap-2">
+          <Button className="bg-[#bef264] hover:bg-[#d9ff96] text-black font-bold text-sm px-6 py-3 rounded-xl flex items-center gap-2 transition-all h-auto">
             Get started now
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight size={16} />
           </Button>
         </div>
       </motion.div>
