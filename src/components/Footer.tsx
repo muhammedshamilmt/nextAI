@@ -115,16 +115,16 @@ export const Footer = () => {
               </ul>
             </div>
 
-          <div>
-            <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Resources</h3>
-            <ul className="space-y-4">
-              <li>
-                <a href="#" className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
-                  Docs
-                </a>
-              </li>
-            </ul>
-          </div>
+            <div>
+              <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Resources</h3>
+              <ul className="space-y-4">
+                <li>
+                  <Link href="/docs" className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
+                    Docs
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
           <div>
             <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Community</h3>
