@@ -478,15 +478,15 @@ const CaseStudy = () => {
           </button>
           
           <div className="flex gap-4">
-            <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl p-6">
-              <div className="text-3xl font-bold text-white mb-1">~25%</div>
-              <div className="text-[10px] text-white/50 leading-relaxed">
+            <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#bef264]/30 hover:bg-[#bef264]/5 transition-all duration-300 group/stat cursor-default">
+              <div className="text-3xl font-bold text-white mb-1 group-hover/stat:text-[#bef264] transition-colors">~25%</div>
+              <div className="text-[10px] text-white/50 leading-relaxed group-hover/stat:text-white/70 transition-colors">
                 increase in developer speed with Autometa Copilot
               </div>
             </div>
-            <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl p-6">
-              <div className="text-3xl font-bold text-white mb-1">1m</div>
-              <div className="text-[10px] text-white/50 leading-relaxed">
+            <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#bef264]/30 hover:bg-[#bef264]/5 transition-all duration-300 group/stat cursor-default">
+              <div className="text-3xl font-bold text-white mb-1 group-hover/stat:text-[#bef264] transition-colors">1m</div>
+              <div className="text-[10px] text-white/50 leading-relaxed group-hover/stat:text-white/70 transition-colors">
                 set-up time for largest repo with Codespaces
               </div>
             </div>
@@ -631,9 +631,9 @@ const FeatureShowcase = () => {
           </div>
           {/* Ask me anything bar */}
           <div className="px-8 pb-8">
-            <div className="bg-[#171717] border border-white/10 rounded-full py-3 px-6 flex items-center justify-between">
-              <span className="text-[12px] text-white/30">Ask me anything...</span>
-              <div className="w-6 h-6 bg-[#bef264] rounded-full flex items-center justify-center">
+            <div className="bg-[#171717] border border-white/10 rounded-full py-3 px-6 flex items-center justify-between group/input cursor-pointer hover:border-[#bef264]/30 transition-all duration-300">
+              <span className="text-[12px] text-white/30 group-hover/input:text-white/50 transition-colors">Ask me anything...</span>
+              <div className="w-6 h-6 bg-[#bef264] rounded-full flex items-center justify-center group-hover/input:scale-110 transition-transform duration-300">
                 <ArrowRight className="w-3.5 h-3.5 text-black" />
               </div>
             </div>
@@ -646,14 +646,14 @@ const FeatureShowcase = () => {
       {/* Feature Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-16 max-w-6xl mx-auto">
         {features.map((feature, i) => (
-          <div key={i} className="group cursor-pointer">
-            <div className={`w-10 h-10 rounded-lg flex items-center justify-center mb-6 transition-all duration-300 ${feature.active ? 'bg-[#bef264] text-black shadow-[0_0_20px_rgba(190,242,100,0.3)]' : 'bg-white/5 text-white/40 border border-white/10 group-hover:border-white/20'}`}>
-              <feature.icon className="w-5 h-5" />
+          <div key={i} className="group cursor-pointer transition-all duration-300 hover:-translate-y-2">
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 ${feature.active ? 'bg-[#bef264] text-black shadow-[0_0_20px_rgba(190,242,100,0.3)]' : 'bg-white/5 text-white/40 border border-white/10 group-hover:border-[#bef264]/50 group-hover:bg-[#bef264]/10 group-hover:text-[#bef264]'}`}>
+              <feature.icon className="w-6 h-6" />
             </div>
-            <h4 className={`text-lg font-bold mb-3 transition-colors ${feature.active ? 'text-[#bef264]' : 'text-white'}`}>
+            <h4 className={`text-lg font-bold mb-3 transition-colors duration-300 ${feature.active ? 'text-[#bef264]' : 'text-white group-hover:text-[#bef264]'}`}>
               {feature.title}
             </h4>
-            <p className="text-[13px] text-white/40 leading-relaxed font-medium">
+            <p className="text-[13px] text-white/40 leading-relaxed font-medium transition-colors duration-300 group-hover:text-white/70">
               {feature.description}
             </p>
           </div>
