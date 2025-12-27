@@ -19,10 +19,10 @@ import {
   CheckCircle2,
   X,
   MessageSquare,
-    Github,
-    Linkedin,
-    Monitor,
-
+  Github,
+  Twitter,
+  Linkedin,
+  Monitor,
   Cpu,
   ShieldCheck,
   Globe
