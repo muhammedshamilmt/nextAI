@@ -471,7 +471,7 @@ const CaseStudy = () => {
             <h2 className="text-3xl md:text-5xl font-bold text-white leading-[1.2] mb-10 tracking-tight">
               Duo-lingo empowers its engineers to be force multipliers for expertise with Autometa AI Code spaces.
             </h2>
-            <Button className="bg-[#cfff3e] hover:bg-[#b5e02a] text-[#0a0a0a] font-bold px-8 py-6 rounded-xl text-[15px] transition-all transform hover:scale-105">
+            <Button className="bg-[#10b981] hover:bg-[#10b981]/90 text-[#0a0a0a] font-bold px-8 py-6 rounded-xl text-[15px] transition-all transform hover:scale-105">
               Read Documentation
             </Button>
             
@@ -494,7 +494,7 @@ const CaseStudy = () => {
               { id: '03', title: 'For Developers', content: 'Our team has the expertise to help you achieve your visual content goals.' },
             ].map((step, i) => (
               <div key={i} className="flex gap-6 group/item">
-                <div className={`timeline-dot w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 transition-all duration-300 ${step.active ? 'bg-[#cfff3e] text-[#0a0a0a] shadow-[0_0_20px_rgba(207,255,62,0.3)]' : 'bg-[#171717] text-white/40 border border-[#262626]'}`}>
+                <div className={`timeline-dot w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 transition-all duration-300 ${step.active ? 'bg-[#10b981] text-[#0a0a0a] shadow-[0_0_20px_rgba(16,185,129,0.3)]' : 'bg-[#171717] text-white/40 border border-[#262626]'}`}>
                   {step.id}
                 </div>
                 <div className="flex-1 -mt-1">
@@ -569,7 +569,7 @@ export default function Page() {
 
         {/* Background Decorative Elements */}
         <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-[#10b981]/5 rounded-full blur-[120px] -z-10" />
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#cfff3e]/5 rounded-full blur-[150px] -z-10" />
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#10b981]/5 rounded-full blur-[150px] -z-10" />
       </section>
 
       {/* CTA Section */}
