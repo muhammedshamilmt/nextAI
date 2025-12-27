@@ -660,6 +660,118 @@ const FeatureShowcase = () => {
   )
 }
 
+const PricingSection = () => {
+  const plans = [
+    {
+      name: 'Basic',
+      price: '19',
+      description: 'For organizations ready to improve engineering velocity, code quality, and developer experience.',
+      features: ['Api Access', 'User Analytics', '2 Languages', 'Multi-Currency Support'],
+      active: false
+    },
+    {
+      name: 'Spellar Pro',
+      price: '50',
+      description: 'For organizations ready to improve engineering velocity, code quality, and developer experience.',
+      features: ['Api Access', 'User Analytics', '2 Languages', 'Multi-Currency Support', '1 CMS collection'],
+      active: true,
+      badge: 'Most Popular'
+    },
+    {
+      name: 'Enterprise',
+      price: '99',
+      description: 'For organizations ready to improve engineering velocity, code quality, and developer experience.',
+      features: ['Api Access', 'User Analytics', '2 Languages', 'Multi-Currency Support'],
+      active: false
+    }
+  ]
+
+  return (
+    <div className="mt-40 relative py-20">
+      {/* Decorative side lines for title */}
+      <div className="absolute top-[88px] left-1/2 -translate-x-1/2 w-full max-w-[1000px] flex justify-between px-6 pointer-events-none hidden md:flex">
+        <div className="flex flex-col items-center">
+          <div className="w-[1px] h-20 bg-gradient-to-b from-transparent via-[#bef264]/50 to-transparent" />
+          <div className="w-3 h-3 rounded-full bg-[#bef264]/20 border border-[#bef264]/40 blur-[2px]" />
+        </div>
+        <div className="flex flex-col items-center">
+          <div className="w-[1px] h-20 bg-gradient-to-b from-transparent via-[#bef264]/50 to-transparent" />
+          <div className="w-3 h-3 rounded-full bg-[#bef264]/20 border border-[#bef264]/40 blur-[2px]" />
+        </div>
+      </div>
+
+      <div className="text-center mb-24 relative z-10">
+        <div className="inline-block relative">
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-4 px-12">
+            Integrating with <br />
+            <span className="text-[#bef264]">Top Tools</span>
+          </h2>
+          {/* Subtle horizontal lines for the frame effect */}
+          <div className="absolute top-1/2 -translate-y-1/2 left-0 w-8 h-[1px] bg-gradient-to-r from-transparent to-[#bef264]/30" />
+          <div className="absolute top-1/2 -translate-y-1/2 right-0 w-8 h-[1px] bg-gradient-to-l from-transparent to-[#bef264]/30" />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
+        {plans.map((plan, i) => (
+          <div 
+            key={i}
+            className={`relative group bg-[#121212] border ${plan.active ? 'border-[#bef264]/30' : 'border-[#262626]'} rounded-[32px] p-8 transition-all duration-300 hover:border-[#bef264]/30 flex flex-col`}
+          >
+            {plan.active && (
+              <div className="absolute inset-0 bg-[#bef264]/5 blur-[80px] rounded-full -z-10" />
+            )}
+            
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-white/40" />
+                <h3 className="text-xl font-bold text-white">{plan.name}</h3>
+              </div>
+              {plan.badge && (
+                <span className="bg-[#bef264]/10 text-[#bef264] text-[10px] font-bold px-3 py-1 rounded-full border border-[#bef264]/20">
+                  {plan.badge}
+                </span>
+              )}
+            </div>
+
+            <div className="mb-8">
+              <div className="flex items-baseline gap-1">
+                <span className="text-2xl font-bold text-white/40">$</span>
+                <span className="text-6xl font-bold text-white">{plan.price}</span>
+                <span className="text-white/40 text-sm ml-1">/month</span>
+              </div>
+            </div>
+
+            <p className="text-white/40 text-sm leading-relaxed mb-10">
+              {plan.description}
+            </p>
+
+            <div className="space-y-4 mb-12 flex-1">
+              {plan.features.map((feature, j) => (
+                <div key={j} className="flex items-center gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#bef264]" />
+                  <span className="text-[13px] text-white/80">{feature}</span>
+                </div>
+              ))}
+            </div>
+
+            <Button 
+              className={`w-full py-6 rounded-xl font-bold flex items-center justify-center gap-2 transition-all duration-300 ${
+                plan.active 
+                  ? 'bg-[#bef264] hover:bg-[#bef264]/90 text-black' 
+                  : 'bg-white/5 hover:bg-white/10 text-white border border-white/10'
+              }`}
+            >
+              Buy Now
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 const IntegrationsSection = () => {
   const tools = [
     { name: 'HTML5', color: 'text-orange-500' },
@@ -809,6 +921,7 @@ export default function Page() {
           <FeatureBentoGrid />
           <CaseStudy />
           <FeatureShowcase />
+          <PricingSection />
           <IntegrationsSection />
         </div>
 
