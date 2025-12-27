@@ -545,12 +545,11 @@ const FeatureShowcase = () => {
       description: "Create AI images that visualize a product or idea, draft a creative concept, or push the limits of what's possible.",
       icon: Settings
     },
-    {
-      title: "Customizable",
-      description: "Create AI images that visualize a product or idea, draft a creative concept, or push the limits of what's possible.",
-      icon: Layout,
-      active: true
-    },
+      {
+        title: "Customizable",
+        description: "Create AI images that visualize a product or idea, draft a creative concept, or push the limits of what's possible.",
+        icon: Layout
+      },
     {
       title: "Scalable",
       description: "Create AI images lets you add to, replace, or edit your image with a short written prompt.",
