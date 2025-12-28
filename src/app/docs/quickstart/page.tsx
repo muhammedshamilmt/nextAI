@@ -107,10 +107,10 @@ export default function QuickstartPage() {
               className="flex items-center justify-between p-4 rounded-xl border border-white/10 hover:border-white/20 hover:bg-white/5 transition-all group text-right"
             >
               <ChevronRight className="w-5 h-5 text-white/20 group-hover:text-white" />
-              <div className="flex flex-col">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-white/40 mb-1">Next</span>
-                <span className="font-bold group-hover:text-[#10b981] transition-colors">Pricing, Plans, and Tokens</span>
-              </div>
+                <div className="flex flex-col">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-white/40 mb-1">Next</span>
+                  <span className="font-bold group-hover:text-[#10b981] transition-colors">Pricing</span>
+                </div>
             </Link>
           </div>
         </div>

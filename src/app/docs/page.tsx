@@ -92,7 +92,7 @@ export default function IntroductionPage() {
               <Coins className="w-5 h-5 text-white/60" />
             </div>
             <div>
-              <h3 className="font-bold">Pricing, Plans, and Tokens</h3>
+              <h3 className="font-bold">Pricing</h3>
               <p className="text-white/40 text-xs">Learn about our pricing, plans, and token usage policies.</p>
             </div>
           </div>

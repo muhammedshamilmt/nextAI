@@ -48,7 +48,7 @@ export default function PricingPage() {
       {/* Page Header */}
       <div className="flex items-start justify-between">
         <div className="space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight">Pricing, Plans, and Tokens</h1>
+            <h1 className="text-4xl font-bold tracking-tight">Pricing</h1>
           <p className="text-white/60 text-lg max-w-2xl leading-relaxed">
             Learn about our pricing plans and how token usage works.
           </p>
@@ -129,7 +129,7 @@ export default function PricingPage() {
               <div key={usage.action} className="px-6 py-4 flex items-center justify-between group hover:bg-white/[0.01] transition-colors">
                 <code className="text-sm text-[#10b981] bg-[#10b981]/5 px-2 py-0.5 rounded border border-[#10b981]/10">
                   {usage.action}
-                </div>
+                </code>
                 <span className="text-sm font-medium text-white/60 group-hover:text-white transition-colors">
                   ~{usage.tokens}
                 </span>

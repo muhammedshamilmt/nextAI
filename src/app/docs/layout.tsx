@@ -13,8 +13,27 @@ import {
   Menu,
   X,
   Zap,
-  ChevronRight
+  ChevronRight,
+  List
 } from 'lucide-react'
+
+const sectionsMap: Record<string, { id: string; title: string }[]> = {
+  '/docs': [
+    { id: 'introduction', title: 'Introduction' },
+    { id: 'navigation', title: 'Navigation' }
+  ],
+  '/docs/quickstart': [
+    { id: 'step-1', title: 'Step 1: Start from scratch or import' },
+    { id: 'step-2', title: 'Step 2: Chat to make changes' },
+    { id: 'step-3', title: 'Step 3: Deploy' },
+    { id: 'next-steps', title: 'Next steps' }
+  ],
+  '/docs/pricing': [
+    { id: 'pricing', title: 'Pricing' },
+    { id: 'tokens', title: 'What are Tokens?' },
+    { id: 'consumption', title: 'Token consumption' }
+  ]
+}
 
 const sidebarItems = [
   {
@@ -34,7 +53,7 @@ const sidebarItems = [
     href: '/docs/quickstart'
   },
   {
-    title: 'Pricing, Plans, and Tokens',
+    title: 'Pricing',
     icon: Coins,
     href: '/docs/pricing'
   }
@@ -106,42 +125,75 @@ export default function DocsLayout({
         </div>
       </header>
 
-      <div className="flex flex-1 overflow-hidden relative">
-        {/* Sidebar */}
-        <aside className={`
-          fixed md:sticky top-16 bottom-0 left-0 w-64 border-r border-white/5 bg-[#0a0a0a] z-40 transition-transform duration-300
-          ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
-        `}>
-          <div className="p-6 space-y-8 h-full overflow-y-auto">
-            <div className="space-y-1">
-              {sidebarItems.map((item) => (
-                <Link
-                  key={item.title}
-                  href={item.href}
-                  className={`
-                    flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-all group
-                    ${pathname === item.href ? 'bg-[#10b981]/10 text-[#10b981]' : 'text-white/60 hover:text-white hover:bg-white/5'}
-                  `}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <div className="flex items-center gap-3">
-                    <item.icon className={`w-4 h-4 ${pathname === item.href ? 'text-[#10b981]' : 'text-white/40 group-hover:text-white/60'}`} />
-                    <span>{item.title}</span>
-                  </div>
-                  {item.isExternal && <ArrowRight className="w-3 h-3 rotate-[-45deg] opacity-40 group-hover:opacity-100" />}
-                </Link>
-              ))}
+        <div className="flex flex-1 relative min-h-0">
+          {/* Sidebar */}
+          <aside className={`
+            fixed md:sticky top-16 h-[calc(100vh-64px)] w-64 border-r border-white/5 bg-[#0a0a0a] z-40 transition-transform duration-300 overflow-y-auto
+            ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+          `}>
+            <div className="p-6 space-y-8">
+              <div className="space-y-1">
+                {sidebarItems.map((item) => (
+                  <Link
+                    key={item.title}
+                    href={item.href}
+                    className={`
+                      flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-all group
+                      ${pathname === item.href ? 'bg-[#10b981]/10 text-[#10b981]' : 'text-white/60 hover:text-white hover:bg-white/5'}
+                    `}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <div className="flex items-center gap-3">
+                      <item.icon className={`w-4 h-4 ${pathname === item.href ? 'text-[#10b981]' : 'text-white/40 group-hover:text-white/60'}`} />
+                      <span>{item.title}</span>
+                    </div>
+                    {item.isExternal && <ArrowRight className="w-3 h-3 rotate-[-45deg] opacity-40 group-hover:opacity-100" />}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
-        </aside>
+          </aside>
 
-        {/* Main Content */}
-        <main className="flex-1 overflow-y-auto">
-          <div className="max-w-4xl mx-auto px-6 py-12 md:px-12 md:py-16">
-            {children}
+          {/* Main Content Area */}
+          <div className="flex-1 flex min-w-0">
+            {/* Main Content */}
+            <main className="flex-1 overflow-y-auto">
+              <div className="max-w-3xl mx-auto px-6 py-12 md:px-12 md:py-16">
+                {children}
+              </div>
+            </main>
+
+            {/* Right Sidebar - On this page */}
+            <aside className="hidden xl:block w-64 sticky top-16 h-[calc(100vh-64px)] overflow-y-auto p-8 border-l border-white/5">
+              <div className="space-y-6">
+                <div className="flex items-center gap-2 text-white/40">
+                  <List className="w-4 h-4" />
+                  <span className="text-[10px] font-bold uppercase tracking-wider">On this page</span>
+                </div>
+                
+                <div className="space-y-4">
+                  {sectionsMap[pathname]?.map((section, idx) => (
+                    <div 
+                      key={section.id}
+                      className="group cursor-pointer animate-in fade-in slide-in-from-right-4 duration-500 fill-mode-both"
+                      style={{ animationDelay: `${idx * 100}ms` }}
+                    >
+                      <span className={`
+                        text-sm block transition-all
+                        ${idx === 0 ? 'text-[#10b981] font-medium' : 'text-white/40 group-hover:text-white/60'}
+                      `}>
+                        {section.title}
+                      </span>
+                    </div>
+                  ))}
+                  {(!sectionsMap[pathname] || sectionsMap[pathname].length === 0) && (
+                    <span className="text-sm text-white/20 italic">No sections found</span>
+                  )}
+                </div>
+              </div>
+            </aside>
           </div>
-        </main>
-      </div>
+        </div>
     </div>
   )
 }
