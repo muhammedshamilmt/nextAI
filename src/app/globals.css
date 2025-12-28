@@ -42,8 +42,14 @@
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) + 4px);
 
-    --animate-marquee-slow: marquee 40s linear infinite;
-    --animate-marquee-reverse-slow: marquee-reverse 40s linear infinite;
+      --animate-marquee-slow: marquee 40s linear infinite;
+      --animate-marquee-reverse-slow: marquee-reverse 40s linear infinite;
+      --animate-spin-slow: spin 8s linear infinite;
+
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
 
     @keyframes marquee {
       from { transform: translateX(0); }

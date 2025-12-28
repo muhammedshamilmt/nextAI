@@ -116,7 +116,7 @@ export default function UsersPage() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-semibold dark:text-white">Users</h1>
+          <h1 className="text-3xl font-normal dark:text-white">Users</h1>
           <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Manage and monitor your application users</p>
         </div>
         <div className="flex gap-3">

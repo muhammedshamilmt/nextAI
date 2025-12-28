@@ -73,7 +73,7 @@ export default function PaymentsPage() {
     <div className="p-6 space-y-8 animate-in fade-in duration-700 max-w-[1600px] mx-auto">
       {/* Header */}
       <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-semibold dark:text-white">Payment</h1>
+        <h1 className="text-3xl font-normal dark:text-white">Payment</h1>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="default" className="bg-[#10b981] hover:bg-[#059669] text-white rounded-xl px-6 border-none shadow-sm">

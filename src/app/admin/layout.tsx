@@ -17,12 +17,13 @@ import {
   Mail,
   Bell,
   Plus,
-  Download
+  Download,
+  Sparkles
 } from 'lucide-react'
-import { cn } from '@/lib/utils'
 
 const sidebarItems = [
   { name: 'Dashboard', icon: LayoutDashboard, href: '/admin/dashboard' },
+  { name: 'AI Assistant', icon: Sparkles, href: '/admin/ai' },
   { name: 'Models', icon: Cpu, href: '/admin/models' },
   { name: 'Payments', icon: CreditCard, href: '/admin/payments' },
   { name: 'Users', icon: Users, href: '/admin/users' },
