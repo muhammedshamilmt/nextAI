@@ -8,11 +8,9 @@ import {
   Play, 
   Clock, 
   Square,
-  ChevronRight,
-  TrendingUp,
-  Users as UsersIcon,
-  CheckCircle2,
-  Activity
+  Video,
+  Pause,
+  Circle
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { motion } from 'framer-motion'
@@ -24,15 +22,16 @@ import {
   CartesianGrid, 
   Tooltip, 
   ResponsiveContainer,
-  AreaChart,
-  Area
+  PieChart,
+  Pie,
+  Cell
 } from 'recharts'
 
 const stats = [
-  { label: 'Total Projects', value: '24', change: '+12% from last month', icon: TrendingUp, active: true },
-  { label: 'Ended Projects', value: '10', change: '+2 new this week', icon: CheckCircle2, active: false },
-  { label: 'Running Projects', value: '12', change: '4 active now', icon: Activity, active: false },
-  { label: 'Pending Project', value: '2', change: 'Awaiting review', icon: Clock, active: false },
+  { label: 'Total Projects', value: '24', change: 'Increased from last month', active: true },
+  { label: 'Ended Projects', value: '10', change: 'Increased from last month', active: false },
+  { label: 'Running Projects', value: '12', change: 'Increased from last month', active: false },
+  { label: 'Pending Project', value: '2', change: 'On Discuss', active: false },
 ]
 
 const teamMembers = [
@@ -42,173 +41,190 @@ const teamMembers = [
   { name: 'David Oshodi', role: 'Working on Responsive Layout for Homepage', status: 'In Progress', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=David' },
 ]
 
-const projects = [
-  { name: 'Develop API Endpoints', date: 'Nov 26, 2024', color: 'bg-blue-500' },
-  { name: 'Onboarding Flow', date: 'Nov 30, 2024', color: 'bg-emerald-500' },
-  { name: 'Build Dashboard', date: 'Nov 30, 2024', color: 'bg-orange-500' },
-  { name: 'Optimize Page Load', date: 'Dec 5, 2024', color: 'bg-yellow-500' },
-  { name: 'Cross-Browser Testing', date: 'Dec 6, 2024', color: 'bg-purple-500' },
+const projectsList = [
+  { name: 'Develop API Endpoints', date: 'Nov 26, 2024', icon: '⚡' },
+  { name: 'Onboarding Flow', date: 'Nov 28, 2024', icon: '🌊' },
+  { name: 'Build Dashboard', date: 'Nov 30, 2024', icon: '🏗️' },
+  { name: 'Optimize Page Load', date: 'Dec 5, 2024', icon: '🚀' },
+  { name: 'Cross-Browser Testing', date: 'Dec 6, 2024', icon: '🧪' },
 ]
 
 const analyticsData = [
-  { name: 'Mon', value: 400 },
-  { name: 'Tue', value: 300 },
-  { name: 'Wed', value: 600 },
-  { name: 'Thu', value: 800 },
-  { name: 'Fri', value: 500 },
-  { name: 'Sat', value: 900 },
-  { name: 'Sun', value: 700 },
+  { name: 'S', value: 40, type: 'striped' },
+  { name: 'M', value: 70, type: 'solid' },
+  { name: 'T', value: 55, type: 'light' },
+  { name: 'W', value: 90, type: 'dark' },
+  { name: 'T', value: 65, type: 'striped' },
+  { name: 'F', value: 50, type: 'light' },
+  { name: 'S', value: 45, type: 'striped' },
+]
+
+const progressData = [
+  { name: 'Completed', value: 41, color: '#065f46' },
+  { name: 'In Progress', value: 30, color: '#064e3b' },
+  { name: 'Pending', value: 29, color: '#e5e7eb' },
 ]
 
 export default function DashboardPage() {
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="p-6 max-w-[1400px] mx-auto bg-[#f8fafc] min-h-screen dark:bg-[#020617] space-y-8">
       {/* Header */}
-      <div className="flex items-end justify-between">
+      <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold mb-1 dark:text-white">Dashboard</h1>
-          <p className="text-gray-400 text-xs">Plan, prioritize, and accomplish your tasks with ease.</p>
+          <h1 className="text-4xl font-bold tracking-tight text-[#0f172a] dark:text-white">Dashboard</h1>
+          <p className="text-gray-500 mt-2 text-lg">Plan, prioritize, and accomplish your tasks with ease.</p>
         </div>
-        <div className="flex items-center gap-2">
-          <button className="flex items-center gap-2 bg-[#111827] dark:bg-white dark:text-black text-white px-4 py-2 rounded-xl font-bold text-xs hover:opacity-90 transition-all">
-            <Plus className="w-3.5 h-3.5" />
+        <div className="flex items-center gap-3">
+          <button className="flex items-center gap-2 bg-[#065f46] text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-[#064e3b] transition-all shadow-md">
+            <Plus className="w-4 h-4" />
             Add Project
           </button>
-          <button className="px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-800 dark:text-gray-400 font-bold text-xs hover:bg-gray-50 dark:hover:bg-gray-900 transition-all">
+          <button className="px-6 py-3 rounded-full border-2 border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 font-bold text-sm hover:bg-white dark:hover:bg-gray-900 transition-all">
             Import Data
           </button>
         </div>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map((stat, i) => (
-          <motion.div 
+          <div 
             key={i} 
-            whileHover={{ y: -4, scale: 1.01 }}
             className={cn(
-              "p-4 rounded-[1.25rem] border transition-all duration-300 cursor-pointer group",
+              "p-6 rounded-[2rem] border transition-all duration-300 relative overflow-hidden h-44 flex flex-col justify-between shadow-sm",
               stat.active 
-                ? "bg-[#14532d] border-[#14532d] text-white shadow-xl shadow-[#14532d]/20" 
-                : "bg-white dark:bg-[#0f172a]/50 dark:border-gray-800 border-gray-100 hover:border-emerald-500/50 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 hover:shadow-lg hover:shadow-emerald-500/5"
+                ? "bg-gradient-to-br from-[#065f46] to-[#10b981] border-transparent text-white" 
+                : "bg-white dark:bg-[#0f172a] border-gray-100 dark:border-gray-800"
             )}
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className={cn("text-[10px] font-bold uppercase tracking-wider", stat.active ? "text-white/60" : "text-gray-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400")}>{stat.label}</span>
+            <div className="flex items-start justify-between">
+              <span className={cn("text-lg font-medium", stat.active ? "text-white/80" : "text-gray-900 dark:text-gray-100")}>{stat.label}</span>
               <div className={cn(
-                "w-6 h-6 rounded-full flex items-center justify-center border transition-colors",
-                stat.active ? "border-white/20 bg-white/10" : "border-gray-100 dark:border-gray-800 group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10"
+                "w-10 h-10 rounded-full flex items-center justify-center transition-colors shadow-sm",
+                stat.active ? "bg-white/20" : "bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700"
               )}>
-                <stat.icon className={cn("w-3 h-3", stat.active ? "text-white" : "text-gray-600 dark:text-gray-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400")} />
+                <ArrowUpRight className={cn("w-5 h-5", stat.active ? "text-white" : "text-gray-600 dark:text-gray-300")} />
               </div>
             </div>
-            <div className="flex items-baseline gap-2 mb-1">
-              <span className="text-2xl font-bold tracking-tight dark:text-white group-hover:text-emerald-900 dark:group-hover:text-emerald-50">{stat.value}</span>
+            <div>
+              <div className="text-5xl font-bold tracking-tight mb-2">{stat.value}</div>
+              <div className="flex items-center gap-2">
+                {!stat.active && (
+                  <div className="w-5 h-5 rounded-md border border-gray-200 dark:border-gray-700 flex items-center justify-center text-[10px] font-bold text-gray-400">
+                    {i === 1 ? '6' : i === 2 ? '2' : ''}
+                  </div>
+                )}
+                {stat.active && (
+                   <div className="w-5 h-5 rounded-md bg-white/20 flex items-center justify-center text-[10px] font-bold text-white">
+                    5
+                  </div>
+                )}
+                <span className={cn("text-sm font-medium", stat.active ? "text-white/70" : "text-gray-400")}>{stat.change}</span>
+              </div>
             </div>
-            <div className="flex items-center gap-1">
-              <span className={cn("text-[9px] font-medium", stat.active ? "text-white/60" : "text-gray-400 group-hover:text-emerald-600/70")}>{stat.change}</span>
-            </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 
-      {/* Charts & Lists Section */}
-      <div className="grid grid-cols-12 gap-5">
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-12 gap-6">
         {/* Project Analytics */}
-        <div className="col-span-12 lg:col-span-7 bg-white dark:bg-[#0f172a]/50 border border-gray-100 dark:border-gray-800 rounded-[1.25rem] p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-xs dark:text-white">Project Analytics</h3>
-            <button className="text-gray-400 hover:text-gray-900 dark:hover:text-white">
-              <MoreHorizontal className="w-3.5 h-3.5" />
-            </button>
+        <div className="col-span-12 lg:col-span-6 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[2rem] p-8 shadow-sm">
+          <div className="flex items-center justify-between mb-8">
+            <h3 className="text-xl font-bold dark:text-white">Project Analytics</h3>
           </div>
-          <div className="h-48 w-full">
+          <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={analyticsData}>
-                <defs>
-                  <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.1}/>
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#374151" opacity={0.05} />
+              <BarChart data={analyticsData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
+                <CartesianGrid vertical={false} stroke="#f1f5f9" strokeDasharray="0" />
                 <XAxis 
                   dataKey="name" 
                   axisLine={false} 
                   tickLine={false} 
-                  tick={{ fontSize: 9, fill: '#9ca3af' }}
+                  tick={{ fontSize: 14, fill: '#94a3b8', fontWeight: 500 }}
+                  dy={10}
                 />
                 <YAxis hide />
-                <Tooltip 
-                  contentStyle={{ 
-                    backgroundColor: '#111827', 
-                    border: 'none', 
-                    borderRadius: '8px',
-                    fontSize: '10px',
-                    color: '#fff',
-                    boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)'
-                  }}
-                  itemStyle={{ color: '#10b981' }}
-                />
-                <Area 
-                  type="monotone" 
+                <Tooltip cursor={{ fill: 'transparent' }} />
+                <Bar 
                   dataKey="value" 
-                  stroke="#10b981" 
-                  strokeWidth={2}
-                  fillOpacity={1} 
-                  fill="url(#colorValue)" 
-                />
-              </AreaChart>
+                  radius={[20, 20, 20, 20]} 
+                  barSize={45}
+                >
+                  {analyticsData.map((entry, index) => {
+                    let fill = '#10b981'
+                    if (entry.type === 'striped') fill = '#e2e8f0'
+                    if (entry.type === 'dark') fill = '#064e3b'
+                    if (entry.type === 'light') fill = '#6ee7b7'
+                    return <Cell key={`cell-${index}`} fill={fill} />
+                  })}
+                </Bar>
+              </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Reminders */}
-        <div className="col-span-12 lg:col-span-5 bg-white dark:bg-[#0f172a]/50 border border-gray-100 dark:border-gray-800 rounded-[1.25rem] p-5 flex flex-col">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="font-bold text-xs dark:text-white">Upcoming Tasks</h3>
+        <div className="col-span-12 lg:col-span-3 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[2rem] p-8 shadow-sm flex flex-col">
+          <h3 className="text-xl font-bold dark:text-white mb-6">Reminders</h3>
+          <div className="space-y-4 mb-8">
+            <h4 className="text-2xl font-bold dark:text-white leading-tight">Meeting with Arc Company</h4>
+            <p className="text-gray-400 text-lg">Time: 02:00 pm - 04:00 pm</p>
           </div>
-          <div className="space-y-3 mb-4">
-            <div className="p-3 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800 hover:border-emerald-500/30 transition-colors cursor-pointer group">
-              <h4 className="text-[11px] font-bold dark:text-white mb-0.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">Meeting with Arc Company</h4>
-              <p className="text-[9px] text-gray-400">Today • 02:00 pm - 04:00 pm</p>
-            </div>
-            <div className="p-3 rounded-xl border border-dashed border-gray-200 dark:border-gray-800 flex items-center justify-center cursor-pointer hover:bg-emerald-50/30 dark:hover:bg-emerald-900/10 hover:border-emerald-500/30 transition-all">
-              <span className="text-[9px] font-bold text-gray-400 hover:text-emerald-500">Add New Reminder</span>
-            </div>
-          </div>
-          <button className="mt-auto w-full bg-[#14532d] text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 hover:bg-emerald-800 transition-colors shadow-lg shadow-emerald-900/10">
-            <div className="w-3.5 h-3.5 bg-white/20 rounded flex items-center justify-center">
-              <Play className="w-1.5 h-1.5 fill-white text-white ml-0.5" />
-            </div>
-            Start Workspace
+          <button className="mt-auto w-full bg-[#064e3b] text-white py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 hover:bg-emerald-900 transition-colors shadow-lg shadow-emerald-900/10">
+            <Video className="w-6 h-6 fill-white/20" />
+            Start Meeting
           </button>
         </div>
 
+        {/* Project List */}
+        <div className="col-span-12 lg:col-span-3 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[2rem] p-8 shadow-sm">
+          <div className="flex items-center justify-between mb-8">
+            <h3 className="text-xl font-bold dark:text-white">Project</h3>
+            <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 text-sm font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
+              <Plus className="w-3.5 h-3.5" />
+              New
+            </button>
+          </div>
+          <div className="space-y-6">
+            {projectsList.map((project, i) => (
+              <div key={i} className="flex items-center gap-4 group cursor-pointer">
+                <div className="w-10 h-10 rounded-xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                  {project.icon}
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-[15px] font-bold dark:text-white leading-none mb-1">{project.name}</h4>
+                  <p className="text-[12px] text-gray-400">Due date: {project.date}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Team Collaboration */}
-        <div className="col-span-12 lg:col-span-8 bg-white dark:bg-[#0f172a]/50 border border-gray-100 dark:border-gray-800 rounded-[1.25rem] p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-xs dark:text-white">Team Collaboration</h3>
-            <button className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-100 dark:border-gray-800 text-[9px] font-bold hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:text-emerald-600 dark:text-white transition-colors">
-              <Plus className="w-2.5 h-2.5" />
+        <div className="col-span-12 lg:col-span-6 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[2rem] p-8 shadow-sm">
+          <div className="flex items-center justify-between mb-8">
+            <h3 className="text-xl font-bold dark:text-white">Team Collaboration</h3>
+            <button className="flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 dark:border-gray-700 text-sm font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
+              <Plus className="w-4 h-4" />
               Add Member
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="space-y-4">
             {teamMembers.map((member, i) => (
-              <div key={i} className="flex items-center justify-between p-2.5 rounded-xl hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 border border-transparent hover:border-emerald-500/10 transition-all cursor-pointer group">
-                <div className="flex items-center gap-2.5">
-                  <img src={member.avatar} alt="" className="w-7 h-7 rounded-full border border-gray-100 dark:border-gray-800 shadow-sm" />
+              <div key={i} className="flex items-center justify-between p-4 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-all group">
+                <div className="flex items-center gap-4">
+                  <img src={member.avatar} alt="" className="w-12 h-12 rounded-full border-2 border-white dark:border-gray-700 shadow-sm" />
                   <div>
-                    <h4 className="text-[10px] font-bold dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400">{member.name}</h4>
-                    <p className="text-[8px] text-gray-400 truncate max-w-[100px]">{member.role.split('on ')[1]}</p>
+                    <h4 className="text-base font-bold dark:text-white">{member.name}</h4>
+                    <p className="text-sm text-gray-500">Working on <span className="font-bold text-gray-700 dark:text-gray-300">{member.role.split('on ')[1]}</span></p>
                   </div>
                 </div>
                 <div className={cn(
-                  "px-2 py-0.5 rounded-md text-[8px] font-bold",
-                  member.status === 'Completed' ? "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600" :
-                  member.status === 'In Progress' ? "bg-orange-50 dark:bg-orange-900/20 text-orange-600" :
-                  "bg-rose-50 dark:bg-rose-900/20 text-rose-600"
+                  "px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider border",
+                  member.status === 'Completed' ? "bg-green-50 text-green-600 border-green-100" :
+                  member.status === 'In Progress' ? "bg-orange-50 text-orange-600 border-orange-100" :
+                  "bg-rose-50 text-rose-600 border-rose-100"
                 )}>
                   {member.status}
                 </div>
@@ -217,19 +233,68 @@ export default function DashboardPage() {
           </div>
         </div>
 
+        {/* Project Progress */}
+        <div className="col-span-12 lg:col-span-3 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[2rem] p-8 shadow-sm flex flex-col">
+          <h3 className="text-xl font-bold dark:text-white mb-4">Project Progress</h3>
+          <div className="flex-1 flex flex-col items-center justify-center relative">
+            <div className="w-full h-40">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={progressData}
+                    cx="50%"
+                    cy="80%"
+                    startAngle={180}
+                    endAngle={0}
+                    innerRadius={60}
+                    outerRadius={90}
+                    paddingAngle={0}
+                    dataKey="value"
+                    stroke="none"
+                  >
+                    {progressData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="absolute top-[55%] flex flex-col items-center">
+              <span className="text-5xl font-bold dark:text-white">41%</span>
+              <span className="text-sm text-gray-400 mt-1">Project Ended</span>
+            </div>
+          </div>
+          <div className="flex items-center justify-center gap-4 mt-4">
+            {progressData.map((item, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
+                <span className="text-[10px] font-bold text-gray-500">{item.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Time Tracker */}
-        <div className="col-span-12 lg:col-span-4 bg-gradient-to-br from-gray-900 to-black dark:from-[#111827] dark:to-black rounded-[1.25rem] p-5 text-white relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-20 h-20 bg-emerald-500/10 rounded-full -mr-8 -mt-8 blur-2xl group-hover:bg-emerald-500/20 transition-all duration-500" />
+        <div className="col-span-12 lg:col-span-3 bg-[#064e3b] dark:bg-emerald-950 rounded-[2rem] p-8 text-white relative overflow-hidden group shadow-lg">
+          {/* Wave Background Overlay */}
+          <div className="absolute inset-0 opacity-20 pointer-events-none">
+            <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M0,50 Q25,30 50,50 T100,50 V100 H0 Z" fill="white" />
+              <path d="M0,60 Q25,40 50,60 T100,60 V100 H0 Z" fill="white" opacity="0.5" />
+              <path d="M0,70 Q25,50 50,70 T100,70 V100 H0 Z" fill="white" opacity="0.3" />
+            </svg>
+          </div>
+          
           <div className="relative z-10 flex flex-col h-full">
-            <h3 className="font-bold text-white/40 text-[10px] mb-4">Session Tracker</h3>
-            <div className="flex flex-col items-center justify-center flex-1 space-y-4">
-              <div className="text-3xl font-bold tracking-tighter tabular-nums">01:24:08</div>
-              <div className="flex items-center gap-3">
-                <button className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
-                  <Square className="w-3 h-3 fill-white text-white" />
+            <h3 className="font-bold text-white/60 text-lg mb-8">Time Tracker</h3>
+            <div className="flex flex-col items-center justify-center flex-1 space-y-8">
+              <div className="text-6xl font-bold tracking-tighter tabular-nums">01:24:08</div>
+              <div className="flex items-center gap-4">
+                <button className="w-14 h-14 rounded-full bg-white flex items-center justify-center hover:bg-gray-100 transition-colors shadow-lg">
+                  <Pause className="w-6 h-6 fill-emerald-900 text-emerald-900" />
                 </button>
-                <button className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/30">
-                  <Clock className="w-3.5 h-3.5 text-white" />
+                <button className="w-14 h-14 rounded-full bg-rose-500 flex items-center justify-center hover:bg-rose-400 transition-colors shadow-lg">
+                  <Square className="w-6 h-6 fill-white text-white" />
                 </button>
               </div>
             </div>
