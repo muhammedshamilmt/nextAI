@@ -167,34 +167,6 @@ export default function UserDetailPage({ params }: { params: Promise<{ id: strin
               Send Message
             </Button>
           </motion.div>
-
-          {/* Activity Logs */}
-          <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[2rem] p-6 shadow-sm">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-lg font-bold dark:text-white flex items-center gap-2">
-                <History className="h-5 w-5 text-[#10b981]" /> Activity Logs
-              </h3>
-              <Button variant="ghost" size="sm" className="text-[#10b981] text-xs">View All</Button>
-            </div>
-            <div className="space-y-6 relative before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gray-50 dark:before:bg-gray-800">
-              {[
-                { action: 'Logged in from New Device', time: '2 hours ago', icon: '💻' },
-                { action: 'Updated Project Settings', time: '5 hours ago', icon: '⚙️' },
-                { action: 'Payment Successful', time: '1 day ago', icon: '✅' },
-                { action: 'Invited new member', time: '3 days ago', icon: '📩' },
-              ].map((log, i) => (
-                <div key={i} className="flex gap-4 relative z-10">
-                  <div className="w-8 h-8 rounded-full bg-white dark:bg-[#1e293b] border-2 border-emerald-500 flex items-center justify-center text-xs">
-                    {log.icon}
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium dark:text-gray-200">{log.action}</p>
-                    <p className="text-xs text-gray-400">{log.time}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* Main Content Area */}
@@ -269,8 +241,41 @@ export default function UserDetailPage({ params }: { params: Promise<{ id: strin
         </div>
       </div>
 
-      {/* Full Width Map Session at bottom */}
-      <WorldMap />
+      {/* Bottom Grid: Activity Logs and Map Session */}
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        {/* Activity Logs */}
+        <div className="lg:col-span-1 bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[2rem] p-6 shadow-sm">
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="text-lg font-bold dark:text-white flex items-center gap-2">
+              <History className="h-5 w-5 text-[#10b981]" /> Activity Logs
+            </h3>
+            <Button variant="ghost" size="sm" className="text-[#10b981] text-xs">View All</Button>
+          </div>
+          <div className="space-y-6 relative before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gray-50 dark:before:bg-gray-800">
+            {[
+              { action: 'Logged in from New Device', time: '2 hours ago', icon: '💻' },
+              { action: 'Updated Project Settings', time: '5 hours ago', icon: '⚙️' },
+              { action: 'Payment Successful', time: '1 day ago', icon: '✅' },
+              { action: 'Invited new member', time: '3 days ago', icon: '📩' },
+            ].map((log, i) => (
+              <div key={i} className="flex gap-4 relative z-10">
+                <div className="w-8 h-8 rounded-full bg-white dark:bg-[#1e293b] border-2 border-emerald-500 flex items-center justify-center text-xs">
+                  {log.icon}
+                </div>
+                <div>
+                  <p className="text-sm font-medium dark:text-gray-200">{log.action}</p>
+                  <p className="text-xs text-gray-400">{log.time}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Map Session */}
+        <div className="lg:col-span-3">
+          <WorldMap />
+        </div>
+      </div>
     </div>
   )
 }
