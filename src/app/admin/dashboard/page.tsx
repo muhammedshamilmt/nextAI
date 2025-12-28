@@ -71,7 +71,7 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#0f172a] dark:text-white">Dashboard</h1>
+          <h1 className="text-2xl font-normal tracking-tight text-[#0f172a] dark:text-white">Dashboard</h1>
           <p className="text-gray-500 mt-1 text-sm">Plan, prioritize, and accomplish your tasks with ease.</p>
         </div>
         <div className="flex items-center gap-2">
@@ -98,7 +98,7 @@ export default function DashboardPage() {
             )}
           >
             <div className="flex items-start justify-between">
-              <span className={cn("text-sm font-semibold", stat.active ? "text-white/80" : "text-gray-900 dark:text-gray-100")}>{stat.label}</span>
+              <span className={cn("text-sm font-normal", stat.active ? "text-white/80" : "text-gray-900 dark:text-gray-100")}>{stat.label}</span>
               <div className={cn(
                 "w-8 h-8 rounded-full flex items-center justify-center transition-colors shadow-sm",
                 stat.active ? "bg-white/20" : "bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700"
@@ -131,7 +131,7 @@ export default function DashboardPage() {
         {/* Project Analytics */}
         <div className="col-span-12 lg:col-span-6 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-base font-semibold dark:text-white">Project Analytics</h3>
+            <h3 className="text-base font-normal dark:text-white">Project Analytics</h3>
           </div>
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -166,9 +166,9 @@ export default function DashboardPage() {
 
         {/* Reminders */}
         <div className="col-span-12 lg:col-span-3 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm flex flex-col">
-          <h3 className="text-base font-semibold dark:text-white mb-4">Reminders</h3>
+          <h3 className="text-base font-normal dark:text-white mb-4">Reminders</h3>
           <div className="space-y-3 mb-6">
-            <h4 className="text-lg font-semibold dark:text-white leading-tight">Meeting with Arc Company</h4>
+            <h4 className="text-lg font-normal dark:text-white leading-tight">Meeting with Arc Company</h4>
             <p className="text-gray-400 text-sm">Time: 02:00 pm - 04:00 pm</p>
           </div>
           <button className="mt-auto w-full bg-[#064e3b] text-white py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-emerald-900 transition-colors shadow-lg shadow-emerald-900/10">
@@ -180,7 +180,7 @@ export default function DashboardPage() {
         {/* Project List */}
         <div className="col-span-12 lg:col-span-3 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-base font-semibold dark:text-white">Project</h3>
+            <h3 className="text-base font-normal dark:text-white">Project</h3>
             <button className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-200 dark:border-gray-700 text-[11px] font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
               <Plus className="w-3 h-3" />
               New
@@ -193,7 +193,7 @@ export default function DashboardPage() {
                   {project.icon}
                 </div>
                 <div className="flex-1">
-                  <h4 className="text-[13px] font-semibold dark:text-white leading-none mb-0.5">{project.name}</h4>
+                  <h4 className="text-[13px] font-normal dark:text-white leading-none mb-0.5">{project.name}</h4>
                   <p className="text-[10px] text-gray-400">Due date: {project.date}</p>
                 </div>
               </div>
@@ -204,7 +204,7 @@ export default function DashboardPage() {
         {/* Team Collaboration */}
         <div className="col-span-12 lg:col-span-6 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-base font-semibold dark:text-white">Team Collaboration</h3>
+            <h3 className="text-base font-normal dark:text-white">Team Collaboration</h3>
             <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 text-[11px] font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
               <Plus className="w-3.5 h-3.5" />
               Add Member
@@ -215,10 +215,10 @@ export default function DashboardPage() {
               <div key={i} className="flex items-center justify-between p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-all group">
                 <div className="flex items-center gap-3">
                   <img src={member.avatar} alt="" className="w-9 h-9 rounded-full border-2 border-white dark:border-gray-700 shadow-sm" />
-                  <div>
-                    <h4 className="text-sm font-semibold dark:text-white">{member.name}</h4>
-                    <p className="text-[11px] text-gray-500">Working on <span className="font-semibold text-gray-700 dark:text-gray-300">{member.role.split('on ')[1]}</span></p>
-                  </div>
+                    <div>
+                      <h4 className="text-sm font-normal dark:text-white">{member.name}</h4>
+                      <p className="text-[11px] text-gray-500">Working on <span className="font-semibold text-gray-700 dark:text-gray-300">{member.role.split('on ')[1]}</span></p>
+                    </div>
                 </div>
                 <div className={cn(
                   "px-2 py-0.5 rounded text-[8px] font-semibold uppercase tracking-wider border",
@@ -235,7 +235,7 @@ export default function DashboardPage() {
 
         {/* Project Progress */}
         <div className="col-span-12 lg:col-span-3 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm flex flex-col">
-          <h3 className="text-base font-semibold dark:text-white mb-3">Project Progress</h3>
+          <h3 className="text-base font-normal dark:text-white mb-3">Project Progress</h3>
           <div className="flex-1 flex flex-col items-center justify-center relative min-h-[140px]">
             <div className="w-full h-32">
               <ResponsiveContainer width="100%" height="100%">
@@ -286,7 +286,7 @@ export default function DashboardPage() {
           </div>
           
           <div className="relative z-10 flex flex-col h-full">
-            <h3 className="font-semibold text-white/60 text-sm mb-6">Time Tracker</h3>
+            <h3 className="font-normal text-white/60 text-sm mb-6">Time Tracker</h3>
             <div className="flex flex-col items-center justify-center flex-1 space-y-6">
               <div className="text-4xl font-semibold tracking-tighter tabular-nums">01:24:08</div>
               <div className="flex items-center gap-3">
