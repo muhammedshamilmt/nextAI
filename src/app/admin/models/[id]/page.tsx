@@ -15,14 +15,13 @@ import {
   MoreVertical
 } from 'lucide-react'
 import { 
-  BarChart, 
-  Bar, 
+  AreaChart, 
+  Area, 
   XAxis, 
   YAxis, 
   CartesianGrid, 
   Tooltip, 
-  ResponsiveContainer,
-  Cell
+  ResponsiveContainer
 } from 'recharts'
 import { UsageGauge } from '@/components/UsageGauge'
 import { cn } from '@/lib/utils'
@@ -138,7 +137,13 @@ export default function ModelDetailPage() {
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={analyticsData}>
+              <AreaChart data={analyticsData}>
+                <defs>
+                  <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" className="dark:stroke-gray-800/50" />
                 <XAxis 
                   dataKey="name" 
@@ -149,7 +154,6 @@ export default function ModelDetailPage() {
                 />
                 <YAxis hide />
                 <Tooltip 
-                  cursor={{ fill: '#f8fafc' }}
                   contentStyle={{ 
                     backgroundColor: '#1e293b', 
                     border: 'none', 
@@ -158,20 +162,15 @@ export default function ModelDetailPage() {
                     fontSize: '12px'
                   }}
                 />
-                <Bar 
+                <Area 
+                  type="monotone" 
                   dataKey="value" 
-                  radius={[8, 8, 8, 8]} 
-                  barSize={40}
-                >
-                  {analyticsData.map((entry, index) => (
-                    <Cell 
-                      key={`cell-${index}`} 
-                      fill={index === 3 ? '#10b981' : '#e2e8f0'} 
-                      className={index === 3 ? '' : 'dark:fill-gray-800'}
-                    />
-                  ))}
-                </Bar>
-              </BarChart>
+                  stroke="#10b981" 
+                  strokeWidth={3}
+                  fillOpacity={1} 
+                  fill="url(#colorValue)" 
+                />
+              </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
