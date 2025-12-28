@@ -5,21 +5,16 @@ import {
   Search, 
   Filter, 
   Plus, 
-  MoreHorizontal, 
   ChevronDown, 
   TrendingUp, 
   TrendingDown,
   ArrowUpRight,
-  Download,
-  Mail,
-  MoreVertical
+  ChevronUp
 } from 'lucide-react'
 import { 
   AreaChart, 
   Area, 
   XAxis, 
-  YAxis, 
-  CartesianGrid, 
   Tooltip, 
   ResponsiveContainer,
   Cell,
@@ -35,7 +30,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Badge } from "@/components/ui/badge"
 
 const chartData = [
   { name: '01 May', value: 42000 },
@@ -59,9 +53,9 @@ const invoices = [
 ]
 
 const gaugeData = [
-  { name: 'Transaction', value: 55580, color: '#3b82f6' },
-  { name: 'Sales', value: 40580, color: '#10b981' },
-  { name: 'Payment', value: 15580, color: '#f59e0b' },
+  { name: 'Transaction', value: 55, color: '#3b82f6' },
+  { name: 'Sales', value: 30, color: '#10b981' },
+  { name: 'Payment', value: 15, color: '#f59e0b' },
 ]
 
 export default function PaymentsPage() {
@@ -72,7 +66,7 @@ export default function PaymentsPage() {
         <h1 className="text-3xl font-semibold dark:text-white">Payment</h1>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="default" className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl px-6">
+            <Button variant="default" className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl px-6 border-none">
               More Action <ChevronDown className="ml-2 h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -84,118 +78,127 @@ export default function PaymentsPage() {
         </DropdownMenu>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
-          <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Total Transaction</p>
-          <h2 className="text-3xl font-bold dark:text-white mb-2">$55,580</h2>
-          <div className="flex items-center text-emerald-500 text-sm font-medium">
-            <TrendingUp className="h-4 w-4 mr-1" />
-            <span>3.9%</span>
-            <span className="text-gray-400 ml-2 font-normal text-xs">Last month</span>
-          </div>
-        </div>
-        <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
-          <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Total Sales</p>
-          <h2 className="text-3xl font-bold dark:text-white mb-2">$40,580</h2>
-          <div className="flex items-center text-emerald-500 text-sm font-medium">
-            <TrendingUp className="h-4 w-4 mr-1" />
-            <span>2.1%</span>
-            <span className="text-gray-400 ml-2 font-normal text-xs">Last month</span>
-          </div>
-        </div>
-        <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
-          <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Total Payment</p>
-          <h2 className="text-3xl font-bold dark:text-white mb-2">$15,580</h2>
-          <div className="flex items-center text-red-500 text-sm font-medium">
-            <TrendingDown className="h-4 w-4 mr-1" />
-            <span>1.9%</span>
-            <span className="text-gray-400 ml-2 font-normal text-xs">Last month</span>
-          </div>
-        </div>
-      </div>
-
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        {/* Invoice Table */}
-        <div className="xl:col-span-2 bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] overflow-hidden shadow-sm">
-          <div className="p-6 flex flex-wrap items-center justify-between gap-4">
-            <h3 className="text-xl font-bold dark:text-white">All Invoice</h3>
-            <div className="flex items-center gap-4 flex-1 max-w-md">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                <Input placeholder="Search" className="pl-10 bg-gray-50 dark:bg-[#0f172a] border-none rounded-xl" />
+        {/* Left Column (Stats + Table) */}
+        <div className="xl:col-span-2 space-y-8">
+          {/* Stats Row */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
+              <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Total Transaction</p>
+              <h2 className="text-3xl font-bold dark:text-white mb-2">$55,580</h2>
+              <div className="flex items-center text-emerald-500 text-sm font-medium">
+                <TrendingUp className="h-4 w-4 mr-1" />
+                <span>3.9%</span>
+                <span className="text-gray-400 ml-2 font-normal text-xs">Last month</span>
               </div>
-              <Button variant="ghost" className="text-gray-500">
-                Filter <Filter className="ml-2 h-4 w-4" />
-              </Button>
-              <Button className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl">
-                <Plus className="h-4 w-4 mr-1" /> Request Payment
-              </Button>
+            </div>
+            <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
+              <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Total Sales</p>
+              <div className="flex items-center gap-2 mb-2">
+                <h2 className="text-3xl font-bold dark:text-white">$40,580</h2>
+                <TrendingUp className="h-5 w-5 text-emerald-500" />
+              </div>
+              <div className="flex items-center text-emerald-500 text-sm font-medium">
+                <TrendingUp className="h-4 w-4 mr-1" />
+                <span>2.1%</span>
+                <span className="text-gray-400 ml-2 font-normal text-xs">Last month</span>
+              </div>
+            </div>
+            <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
+              <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Total Payment</p>
+              <div className="flex items-center gap-2 mb-2">
+                <h2 className="text-3xl font-bold dark:text-white">$15,580</h2>
+                <TrendingDown className="h-5 w-5 text-red-500" />
+              </div>
+              <div className="flex items-center text-red-500 text-sm font-medium">
+                <TrendingDown className="h-4 w-4 mr-1" />
+                <span>1.9%</span>
+                <span className="text-gray-400 ml-2 font-normal text-xs">Last month</span>
+              </div>
             </div>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-b border-gray-100 dark:border-gray-800 text-gray-400 text-xs uppercase tracking-wider">
-                  <th className="px-6 py-4 font-medium"><input type="checkbox" className="rounded" /></th>
-                  <th className="px-6 py-4 font-medium">Name</th>
-                  <th className="px-6 py-4 font-medium">Mail</th>
-                  <th className="px-6 py-4 font-medium">Status</th>
-                  <th className="px-6 py-4 font-medium text-right">Value</th>
-                  <th className="px-6 py-4 font-medium text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-50 dark:divide-gray-800">
-                {invoices.map((invoice) => (
-                  <tr key={invoice.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
-                    <td className="px-6 py-4"><input type="checkbox" className="rounded" /></td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
-                          <img src={invoice.logo} alt={invoice.name} className="w-5 h-5 object-contain" />
-                        </div>
-                        <span className="font-medium dark:text-gray-200">{invoice.name}</span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 text-gray-500 dark:text-gray-400 text-sm">{invoice.email}</td>
-                    <td className="px-6 py-4">
-                      <span className={`px-3 py-1 rounded-lg text-xs font-medium ${
-                        invoice.status === 'Paid' 
-                          ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400' 
-                          : 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400'
-                      }`}>
-                        {invoice.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-right font-semibold dark:text-white">{invoice.value}</td>
-                    <td className="px-6 py-4 text-right">
-                      <Link href={`/admin/payments/${invoice.id}`}>
-                        <Button variant="ghost" size="icon" className="text-gray-400 hover:text-gray-600">
-                          <ArrowUpRight className="h-4 w-4" />
-                        </Button>
-                      </Link>
-                    </td>
+          {/* Invoice Table Card */}
+          <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] overflow-hidden shadow-sm">
+            <div className="p-6 flex flex-wrap items-center justify-between gap-4">
+              <h3 className="text-xl font-bold dark:text-white">All Invoice</h3>
+              <div className="flex items-center gap-4 flex-1 max-w-md justify-end">
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2 text-gray-400">
+                    <Search className="h-4 w-4" />
+                    <span className="text-sm">Search</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-400 border-l border-gray-100 dark:border-gray-800 pl-4">
+                    <span className="text-sm font-medium">Filter</span>
+                    <Filter className="h-4 w-4" />
+                  </div>
+                </div>
+                <Button className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl h-10 px-4">
+                  <Plus className="h-4 w-4 mr-1" /> Request Payment
+                </Button>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="border-b border-gray-100 dark:border-gray-800 text-gray-400 text-xs font-medium">
+                    <th className="px-6 py-4 w-12"><input type="checkbox" className="rounded border-gray-200" /></th>
+                    <th className="px-6 py-4">Name</th>
+                    <th className="px-6 py-4">Mail</th>
+                    <th className="px-6 py-4">Status</th>
+                    <th className="px-6 py-4">Value</th>
+                    <th className="px-6 py-4 w-12"></th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-gray-50 dark:divide-gray-800">
+                  {invoices.map((invoice) => (
+                    <tr key={invoice.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-800/50 transition-colors">
+                      <td className="px-6 py-4"><input type="checkbox" className="rounded border-gray-200" /></td>
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
+                            <img src={invoice.logo} alt={invoice.name} className="w-5 h-5 object-contain" />
+                          </div>
+                          <span className="font-medium dark:text-gray-200">{invoice.name}</span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 text-gray-500 dark:text-gray-400 text-sm">{invoice.email}</td>
+                      <td className="px-6 py-4">
+                        <span className={`px-3 py-1 rounded-lg text-xs font-medium ${
+                          invoice.status === 'Paid' 
+                            ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400' 
+                            : 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400'
+                        }`}>
+                          {invoice.status}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 font-semibold dark:text-white">{invoice.value}</td>
+                      <td className="px-6 py-4 text-right">
+                        <Link href={`/admin/payments/${invoice.id}`}>
+                          <Button variant="ghost" size="icon" className="text-gray-400 hover:text-gray-600">
+                            <ArrowUpRight className="h-4 w-4" />
+                          </Button>
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
-        {/* Charts Column */}
+        {/* Right Column (Charts) */}
         <div className="space-y-8">
-          {/* Monthly Transaction Chart */}
+          {/* Monthly Transaction Card */}
           <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
             <div className="flex justify-between items-start mb-6">
-              <div>
-                <h3 className="text-xl font-bold dark:text-white">Monthly Transaction</h3>
-                <p className="text-gray-400 text-xs mt-1">This month day sale volume is 4.6% large than last month</p>
-              </div>
+              <h3 className="text-xl font-bold dark:text-white">Monthly Transaction</h3>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm" className="rounded-xl border-gray-200 dark:border-gray-700">
-                    Monthly <ChevronDown className="ml-2 h-4 w-4" />
+                  <Button variant="outline" size="sm" className="rounded-xl border-gray-200 dark:border-gray-700 h-8 gap-2">
+                    Monthly <ChevronDown className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
@@ -206,17 +209,18 @@ export default function PaymentsPage() {
               </DropdownMenu>
             </div>
 
-            <div className="flex gap-2 mb-8 bg-gray-50 dark:bg-[#0f172a] p-1 rounded-xl">
-              <Button size="sm" className="flex-1 bg-black text-white dark:bg-white dark:text-black rounded-lg shadow-sm">Total Transaction</Button>
+            <div className="flex gap-2 mb-6 bg-gray-50 dark:bg-[#0f172a] p-1 rounded-xl">
+              <Button size="sm" className="flex-1 bg-black text-white dark:bg-white dark:text-black rounded-lg shadow-sm font-medium">Total Transaction</Button>
               <Button size="sm" variant="ghost" className="flex-1 text-gray-500 hover:text-gray-700 dark:text-gray-400">Total Sales</Button>
               <Button size="sm" variant="ghost" className="flex-1 text-gray-500 hover:text-gray-700 dark:text-gray-400">Total Payment</Button>
             </div>
 
-            <div className="mb-4">
+            <div className="mb-2">
               <h4 className="text-3xl font-bold dark:text-white">$55,580</h4>
+              <p className="text-gray-400 text-xs mt-1">This month day sale volume is 4.6% large than last month</p>
             </div>
 
-            <div className="h-[200px] w-full">
+            <div className="h-[200px] w-full mt-4">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData}>
                   <defs>
@@ -246,17 +250,17 @@ export default function PaymentsPage() {
                 </AreaChart>
               </ResponsiveContainer>
             </div>
-            <div className="flex justify-between mt-2 text-xs text-gray-400 font-medium px-2">
+            <div className="flex justify-between mt-2 text-xs text-gray-400 font-medium">
               <span>01 May</span>
               <span>30 May</span>
             </div>
           </div>
 
-          {/* Transaction View Gauge */}
+          {/* Transaction View Card */}
           <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
-            <div className="flex justify-between items-center mb-8">
+            <div className="flex justify-between items-center mb-4">
               <h3 className="text-xl font-bold dark:text-white">Transaction View</h3>
-              <span className="text-3xl font-bold dark:text-white">$55,580</span>
+              <span className="text-2xl font-bold dark:text-white">$55,580</span>
             </div>
 
             <div className="h-[240px] relative flex items-center justify-center">
@@ -270,8 +274,9 @@ export default function PaymentsPage() {
                     endAngle={0}
                     innerRadius={80}
                     outerRadius={110}
-                    paddingAngle={0}
+                    paddingAngle={2}
                     dataKey="value"
+                    stroke="none"
                   >
                     {gaugeData.map((entry, index) => (
                       <Cell key={`cell-${index}`} fill={entry.color} />
@@ -279,17 +284,17 @@ export default function PaymentsPage() {
                   </Pie>
                 </PieChart>
               </ResponsiveContainer>
-              <div className="absolute top-[60%] left-1/2 -translate-x-1/2 text-center">
-                <p className="text-2xl font-bold dark:text-white">$55,580</p>
+              <div className="absolute top-[55%] left-1/2 -translate-x-1/2 text-center">
+                <p className="text-3xl font-bold dark:text-white tracking-tight">$55,580</p>
                 <p className="text-emerald-500 text-sm font-medium">Up 4.6% Growth</p>
               </div>
             </div>
 
-            <div className="flex justify-center gap-6 mt-4">
+            <div className="flex justify-center gap-6 mt-2">
               {gaugeData.map((item) => (
                 <div key={item.name} className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-                  <span className="text-sm text-gray-500 dark:text-gray-400">{item.name}</span>
+                  <div className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />
+                  <span className="text-xs font-medium text-gray-500 dark:text-gray-400">{item.name}</span>
                 </div>
               ))}
             </div>
