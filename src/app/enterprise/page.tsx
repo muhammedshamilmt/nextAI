@@ -43,14 +43,17 @@ const EnterpriseHero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <div className="flex items-center justify-center gap-4 mb-10 mt-12">
+          <div className="flex items-center justify-center gap-4 mb-10 mt-24">
             <span className="text-6xl md:text-8xl font-serif italic text-white leading-none">Idea</span>
             <span className="text-6xl md:text-8xl font-light tracking-tight text-white leading-none">App</span>
           </div>
           
-          <div className="flex justify-center mb-32">
-            <Button className="bg-white text-black hover:bg-white/90 px-8 py-3 rounded-lg text-sm font-semibold h-auto">
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-40">
+            <Button className="bg-white text-black hover:bg-white/90 px-8 py-3 rounded-lg text-sm font-semibold h-auto w-full sm:w-auto">
               Talk to our team
+            </Button>
+            <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 px-8 py-3 rounded-lg text-sm font-semibold h-auto w-full sm:w-auto">
+              Book a Demo
             </Button>
           </div>
         </motion.div>
@@ -177,7 +180,7 @@ const ProcessSection = () => {
             </div>
           </div>
           <div className="relative">
-            <div className="aspect-square max-w-xl mx-auto rounded-[40px] bg-gradient-to-br from-emerald-500/20 to-blue-500/20 border border-white/10 p-8 flex items-center justify-center overflow-hidden">
+            <div className="aspect-square rounded-[40px] bg-gradient-to-br from-emerald-500/20 to-blue-500/20 border border-white/10 p-8 flex items-center justify-center overflow-hidden">
               <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
               <div className="grid grid-cols-2 gap-4 w-full relative z-10">
                 {[1, 2, 3, 4].map((i) => (
