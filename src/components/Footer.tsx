@@ -113,7 +113,7 @@ export const Footer = () => {
 
           <div>
             <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Company</h3>
-            <ul className="space-y-4">
+            <ul className="space-y-2">
               {[
                 { name: 'Enterprise', href: '#' },
                 { name: 'Pricing', href: '#' },
@@ -132,7 +132,7 @@ export const Footer = () => {
 
           <div>
             <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Resources</h3>
-            <ul className="space-y-4">
+            <ul className="space-y-2">
               {[
                 { name: 'Docs', href: '#' },
                 { name: 'Community', href: '#' }
@@ -148,14 +148,15 @@ export const Footer = () => {
 
           <div>
             <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Community</h3>
-            <ul className="space-y-4">
+            <ul className="space-y-2">
               {[
-                { name: 'Discord', href: '#' },
-                { name: 'X', href: '#' },
-                { name: 'LinkedIn', href: '#' }
+                { name: 'Discord', href: '#', icon: MessageSquare },
+                { name: 'X', href: '#', icon: Twitter },
+                { name: 'LinkedIn', href: '#', icon: Linkedin }
               ].map((link) => (
                 <li key={link.name}>
-                  <a href={link.href} className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
+                  <a href={link.href} className="flex items-center gap-2 text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium group">
+                    <link.icon className="w-4 h-4 text-white/30 group-hover:text-[#10b981] transition-colors" />
                     {link.name}
                   </a>
                 </li>
