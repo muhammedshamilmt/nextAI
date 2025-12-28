@@ -177,7 +177,7 @@ const ProcessSection = () => {
             </div>
           </div>
           <div className="relative">
-            <div className="aspect-square rounded-[40px] bg-gradient-to-br from-emerald-500/20 to-blue-500/20 border border-white/10 p-8 flex items-center justify-center overflow-hidden">
+            <div className="aspect-square max-w-xl mx-auto rounded-[40px] bg-gradient-to-br from-emerald-500/20 to-blue-500/20 border border-white/10 p-8 flex items-center justify-center overflow-hidden">
               <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
               <div className="grid grid-cols-2 gap-4 w-full relative z-10">
                 {[1, 2, 3, 4].map((i) => (
