@@ -3,13 +3,10 @@
 import React, { useRef } from 'react'
 import { motion, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion'
 import { 
-  Facebook, 
-  Instagram, 
   Twitter, 
-  Linkedin, 
-  MapPin, 
-  Mail, 
-  Phone 
+  Linkedin,
+  Github,
+  MessageSquare
 } from 'lucide-react'
 
 const FooterSpotlightText = () => {
@@ -54,7 +51,7 @@ const FooterSpotlightText = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="text-[20vw] font-black leading-none tracking-tighter text-white/[0.04] select-none text-center relative z-10"
         >
-          NextAi
+          Autonity
         </motion.h1>
         <motion.h1 
           className="text-[20vw] font-black leading-none tracking-tighter text-[#10b981] select-none text-center absolute inset-0 z-20 pointer-events-none"
@@ -75,7 +72,7 @@ const FooterSpotlightText = () => {
             `,
           }}
         >
-          NextAi
+          Autonity
         </motion.h1>
       </div>
     </div>
@@ -96,40 +93,37 @@ export const Footer = () => {
                   <div className="w-3 h-3 bg-[#10b981] rounded-full" />
                 </div>
               </div>
-              <span className="text-2xl font-bold tracking-tighter text-white">NextAi</span>
+              <span className="text-2xl font-bold tracking-tighter text-white">Autonity</span>
             </div>
             <p className="text-white/60 text-sm leading-relaxed max-w-[240px]">
-              NextAi enables developers and teams to build high-quality applications faster with AI power.
+              The world's most advanced AI-powered coding platform for elite engineering teams.
             </p>
-            <div>
-              <h3 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">Follow us</h3>
-              <div className="flex gap-3">
-                {[
-                  { icon: Facebook, label: 'Facebook' },
-                  { icon: Twitter, label: 'Twitter' },
-                  { icon: Instagram, label: 'Instagram' },
-                  { icon: Linkedin, label: 'LinkedIn' }
-                ].map((social, i) => (
-                  <a 
-                    key={i}
-                    href="#" 
-                    aria-label={social.label}
-                    className="w-10 h-10 rounded-full bg-[#10b981]/10 border border-[#10b981]/20 flex items-center justify-center text-[#10b981] hover:bg-[#10b981] hover:text-[#0a0a0a] transition-all duration-300 hover:scale-110"
-                  >
-                    <social.icon className="w-4 h-4" />
-                  </a>
-                ))}
-              </div>
+            <div className="flex gap-4">
+              <a href="#" className="text-white/40 hover:text-[#10b981] transition-colors">
+                <Github className="w-5 h-5" />
+              </a>
+              <a href="#" className="text-white/40 hover:text-[#10b981] transition-colors">
+                <Twitter className="w-5 h-5" />
+              </a>
+              <a href="#" className="text-white/40 hover:text-[#10b981] transition-colors">
+                <Linkedin className="w-5 h-5" />
+              </a>
             </div>
           </div>
 
           <div>
-            <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Quick Links</h3>
+            <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Company</h3>
             <ul className="space-y-4">
-              {['About us', 'Competencies', 'Certification Process', 'Accreditation'].map((link) => (
-                <li key={link}>
-                  <a href="#" className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
-                    {link}
+              {[
+                { name: 'Enterprise', href: '#' },
+                { name: 'Pricing', href: '#' },
+                { name: 'Careers', href: '#' },
+                { name: 'Privacy Policy', href: '#' },
+                { name: 'Terms of Service', href: '#' }
+              ].map((link) => (
+                <li key={link.name}>
+                  <a href={link.href} className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
+                    {link.name}
                   </a>
                 </li>
               ))}
@@ -137,12 +131,15 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Policies & Resources</h3>
+            <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Resources</h3>
             <ul className="space-y-4">
-              {['Impartiality Policy', 'Certification Policy', 'Use Of The AI Mark', 'Sitemap'].map((link) => (
-                <li key={link}>
-                  <a href="#" className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
-                    {link}
+              {[
+                { name: 'Docs', href: '#' },
+                { name: 'Community', href: '#' }
+              ].map((link) => (
+                <li key={link.name}>
+                  <a href={link.href} className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
+                    {link.name}
                   </a>
                 </li>
               ))}
@@ -150,31 +147,20 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Reach us</h3>
-            <div className="space-y-6">
-              <div className="flex gap-4 items-start">
-                <MapPin className="w-5 h-5 text-[#10b981] shrink-0 mt-0.5" />
-                <p className="text-white/50 text-sm leading-relaxed">
-                  213-4, Tech Hub Bldg,<br />
-                  Innovation Street 2,<br />
-                  San Francisco, CA, USA
-                </p>
-              </div>
-              <div className="flex gap-4 items-center">
-                <Mail className="w-5 h-5 text-[#10b981] shrink-0" />
-                <a href="mailto:hello@nextai.com" className="text-white/50 hover:text-[#10b981] transition-colors text-sm">
-                  hello@nextai.com
-                </a>
-              </div>
-              <div className="space-y-3">
-                <div className="flex gap-4 items-center">
-                  <Phone className="w-5 h-5 text-[#10b981] shrink-0" />
-                  <a href="tel:+15551234567" className="text-white/50 hover:text-[#10b981] transition-colors text-sm">
-                    +1 (555) 123 4567
+            <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Community</h3>
+            <ul className="space-y-4">
+              {[
+                { name: 'Discord', href: '#' },
+                { name: 'X', href: '#' },
+                { name: 'LinkedIn', href: '#' }
+              ].map((link) => (
+                <li key={link.name}>
+                  <a href={link.href} className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
+                    {link.name}
                   </a>
-                </div>
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -184,7 +170,7 @@ export const Footer = () => {
 
         <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-white/40 text-[12px] font-medium tracking-wide">
-            Copyright © 2025 NextAi. All rights reserved.
+            Copyright © 2025 Autonity. All rights reserved.
           </p>
           <div className="flex gap-8">
             {['Terms Of Use', 'Privacy Policy', 'Licensing'].map((item) => (
