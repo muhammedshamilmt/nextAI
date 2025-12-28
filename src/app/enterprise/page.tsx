@@ -43,7 +43,7 @@ const EnterpriseHero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <div className="flex items-center justify-center gap-4 mb-6">
+          <div className="flex items-center justify-center gap-4 mb-10 mt-12">
             <span className="text-6xl md:text-8xl font-serif italic text-white leading-none">Idea</span>
             <span className="text-6xl md:text-8xl font-light tracking-tight text-white leading-none">App</span>
           </div>
