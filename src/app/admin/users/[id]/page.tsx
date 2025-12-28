@@ -25,29 +25,30 @@ import { motion } from "framer-motion"
 // Custom World Map Component mimicking the reference image
 const WorldMap = () => {
   return (
-    <div className="relative w-full aspect-[4/3] bg-[#fdfbf7] dark:bg-[#0f172a] rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800">
-      <div className="absolute top-6 left-6 z-10">
-        <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Map Session</h3>
+    <div className="relative w-full aspect-[21/9] bg-[#fdfbf7] dark:bg-[#0f172a] rounded-[2.5rem] overflow-hidden border border-gray-100 dark:border-gray-800 shadow-sm">
+      <div className="absolute top-8 left-8 z-10">
+        <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Map Session</h3>
+        <p className="text-sm text-gray-400 mt-1">Global user activity and session distribution</p>
       </div>
       
       {/* Zoom Controls */}
-      <div className="absolute top-6 right-6 flex flex-col gap-2 z-10">
-        <button className="w-10 h-10 bg-white dark:bg-gray-800 rounded-full shadow-lg flex items-center justify-center text-gray-400 hover:text-gray-600 border border-gray-100 dark:border-gray-700">
-          <Plus className="h-5 w-5" />
+      <div className="absolute top-8 right-8 flex flex-col gap-3 z-10">
+        <button className="w-12 h-12 bg-white dark:bg-gray-800 rounded-2xl shadow-lg flex items-center justify-center text-gray-400 hover:text-[#10b981] border border-gray-100 dark:border-gray-700 transition-colors">
+          <Plus className="h-6 w-6" />
         </button>
-        <button className="w-10 h-10 bg-white dark:bg-gray-800 rounded-full shadow-lg flex items-center justify-center text-gray-400 hover:text-gray-600 border border-gray-100 dark:border-gray-700">
-          <Minus className="h-5 w-5" />
+        <button className="w-12 h-12 bg-white dark:bg-gray-800 rounded-2xl shadow-lg flex items-center justify-center text-gray-400 hover:text-[#10b981] border border-gray-100 dark:border-gray-700 transition-colors">
+          <Minus className="h-6 w-6" />
         </button>
       </div>
 
       {/* Simplified SVG Map with pins */}
-      <svg viewBox="0 0 800 500" className="w-full h-full opacity-60 dark:opacity-40">
+      <svg viewBox="0 0 1200 500" className="w-full h-full opacity-60 dark:opacity-40 translate-y-10">
         {/* Simplified continents as paths */}
         <path d="M150,150 L250,150 L280,250 L220,300 L120,280 Z" fill="#94a3b8" /> {/* North America */}
         <path d="M180,320 L240,320 L260,450 L180,450 Z" fill="#94a3b8" /> {/* South America */}
-        <path d="M400,120 L500,120 L520,220 L420,220 Z" fill="#94a3b8" /> {/* Europe */}
-        <path d="M420,240 L500,240 L520,400 L420,400 Z" fill="#94a3b8" /> {/* Africa */}
-        <path d="M520,120 L750,150 L750,350 L520,350 Z" fill="#94a3b8" /> {/* Asia */}
+        <path d="M450,120 L550,120 L570,220 L470,220 Z" fill="#94a3b8" /> {/* Europe */}
+        <path d="M470,240 L550,240 L570,400 L470,400 Z" fill="#94a3b8" /> {/* Africa */}
+        <path d="M570,120 L950,150 L950,350 L570,350 Z" fill="#94a3b8" /> {/* Asia */}
         
         {/* Activity Pins/Badges as seen in image */}
         <g transform="translate(180, 220)">
@@ -60,7 +61,7 @@ const WorldMap = () => {
            <circle cx="0" cy="10" r="14" fill="#fbbf24" />
            <text x="0" y="15" textAnchor="middle" fontSize="12" fontWeight="bold" fill="white">6</text>
         </g>
-        <g transform="translate(480, 220)">
+        <g transform="translate(530, 180)">
            <path d="M-10,-10 L30,-10 L30,30 L-10,30 Z" fill="#fbbf24" opacity="0.4" />
         </g>
         <g transform="translate(280, 380)">
@@ -198,55 +199,51 @@ export default function UserDetailPage({ params }: { params: Promise<{ id: strin
 
         {/* Main Content Area */}
         <div className="xl:col-span-8 space-y-8">
-          {/* Top Row: Map and Stats */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <WorldMap />
-            
-            <div className="space-y-6">
-              <div className="bg-emerald-500 rounded-3xl p-8 text-white relative overflow-hidden shadow-lg shadow-emerald-500/20 group">
-                <div className="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full blur-3xl transition-all group-hover:scale-110" />
-                <h3 className="text-white/80 text-sm font-medium mb-1">Subscription Revenue</h3>
-                <div className="flex items-end gap-3 mb-4">
-                  <h2 className="text-4xl font-bold">$1,250.00</h2>
-                  <span className="bg-white/20 px-2 py-1 rounded-lg text-xs font-bold mb-1 flex items-center gap-1">
-                    <TrendingUp className="h-3 w-3" /> +12%
-                  </span>
-                </div>
-                <p className="text-white/60 text-xs">Next billing cycle on Feb 12, 2025</p>
-                <Button variant="secondary" className="mt-6 w-full bg-white/10 hover:bg-white/20 text-white border-none rounded-xl">
-                  Manage Subscription
-                </Button>
+          {/* Top Row: Revenue and Payments */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-emerald-500 rounded-3xl p-8 text-white relative overflow-hidden shadow-lg shadow-emerald-500/20 group">
+              <div className="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full blur-3xl transition-all group-hover:scale-110" />
+              <h3 className="text-white/80 text-sm font-medium mb-1">Subscription Revenue</h3>
+              <div className="flex items-end gap-3 mb-4">
+                <h2 className="text-4xl font-bold">$1,250.00</h2>
+                <span className="bg-white/20 px-2 py-1 rounded-lg text-xs font-bold mb-1 flex items-center gap-1">
+                  <TrendingUp className="h-3 w-3" /> +12%
+                </span>
               </div>
+              <p className="text-white/60 text-xs">Next billing cycle on Feb 12, 2025</p>
+              <Button variant="secondary" className="mt-6 w-full bg-white/10 hover:bg-white/20 text-white border-none rounded-xl">
+                Manage Subscription
+              </Button>
+            </div>
 
-              <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-3xl p-6 shadow-sm">
-                 <div className="flex justify-between items-center mb-4">
-                    <h3 className="font-bold dark:text-white">Recent Payments</h3>
-                    <MoreVertical className="h-4 w-4 text-gray-400" />
-                 </div>
-                 <div className="space-y-4">
-                    {[
-                      { id: '#PAY-8821', date: 'Dec 24, 2024', amount: '$450.00', status: 'Completed' },
-                      { id: '#PAY-7712', date: 'Nov 24, 2024', amount: '$450.00', status: 'Completed' },
-                      { id: '#PAY-6651', date: 'Oct 24, 2024', amount: '$350.00', status: 'Refunded' },
-                    ].map((pay, i) => (
-                      <div key={i} className="flex items-center justify-between p-3 rounded-2xl bg-gray-50 dark:bg-[#0f172a] hover:bg-emerald-50/50 transition-colors">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700">
-                            <CreditCard className="h-5 w-5 text-[#10b981]" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-bold dark:text-white">{pay.id}</p>
-                            <p className="text-[10px] text-gray-400 uppercase font-medium">{pay.date}</p>
-                          </div>
+            <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-3xl p-6 shadow-sm">
+               <div className="flex justify-between items-center mb-4">
+                  <h3 className="font-bold dark:text-white">Recent Payments</h3>
+                  <MoreVertical className="h-4 w-4 text-gray-400" />
+               </div>
+               <div className="space-y-4">
+                  {[
+                    { id: '#PAY-8821', date: 'Dec 24, 2024', amount: '$450.00', status: 'Completed' },
+                    { id: '#PAY-7712', date: 'Nov 24, 2024', amount: '$450.00', status: 'Completed' },
+                    { id: '#PAY-6651', date: 'Oct 24, 2024', amount: '$350.00', status: 'Refunded' },
+                  ].map((pay, i) => (
+                    <div key={i} className="flex items-center justify-between p-3 rounded-2xl bg-gray-50 dark:bg-[#0f172a] hover:bg-emerald-50/50 transition-colors">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-white dark:bg-gray-800 flex items-center justify-center border border-gray-100 dark:border-gray-700">
+                          <CreditCard className="h-5 w-5 text-[#10b981]" />
                         </div>
-                        <div className="text-right">
-                          <p className="text-sm font-bold dark:text-white">{pay.amount}</p>
-                          <p className={`text-[10px] font-bold ${pay.status === 'Completed' ? 'text-emerald-500' : 'text-red-400'}`}>{pay.status}</p>
+                        <div>
+                          <p className="text-sm font-bold dark:text-white">{pay.id}</p>
+                          <p className="text-[10px] text-gray-400 uppercase font-medium">{pay.date}</p>
                         </div>
                       </div>
-                    ))}
-                 </div>
-              </div>
+                      <div className="text-right">
+                        <p className="text-sm font-bold dark:text-white">{pay.amount}</p>
+                        <p className={`text-[10px] font-bold ${pay.status === 'Completed' ? 'text-emerald-500' : 'text-red-400'}`}>{pay.status}</p>
+                      </div>
+                    </div>
+                  ))}
+               </div>
             </div>
           </div>
 
@@ -269,43 +266,11 @@ export default function UserDetailPage({ params }: { params: Promise<{ id: strin
               <ProjectCard title="Brand Identity" category="Graphic Design" status="Active" />
             </div>
           </div>
-
-          {/* User Details Form/Info Grid */}
-          <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[2rem] p-8 shadow-sm">
-            <h3 className="text-xl font-bold dark:text-white mb-8 flex items-center gap-2">
-              <FileText className="h-5 w-5 text-[#10b981]" /> Account Specifications
-            </h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Full Name</label>
-                <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 text-sm dark:text-gray-200">
-                  Sarah Jenkins
-                </div>
-              </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Email Address</label>
-                <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 text-sm dark:text-gray-200">
-                  sarah.jenkins.creative@gmail.com
-                </div>
-              </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Professional Role</label>
-                <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 text-sm dark:text-gray-200">
-                  Lead Product Designer
-                </div>
-              </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Current Plan</label>
-                <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0f172a] border border-emerald-500/30 text-sm dark:text-gray-200 flex justify-between items-center">
-                  <span>Premium Enterprise</span>
-                  <ShieldCheck className="h-4 w-4 text-[#10b981]" />
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
+
+      {/* Full Width Map Session at bottom */}
+      <WorldMap />
     </div>
   )
 }
