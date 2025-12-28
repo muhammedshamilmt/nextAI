@@ -162,7 +162,7 @@ export default function AdminLayout({
           </header>
 
           {/* Page Content */}
-          <main className="flex-1 overflow-y-auto px-10 pb-10 pt-10 custom-scrollbar bg-gray-50/30 dark:bg-[#030712]">
+          <main className="flex-1 overflow-y-auto px-6 pb-6 pt-6 custom-scrollbar bg-gray-50/30 dark:bg-[#030712]">
             {children}
           </main>
         </div>
