@@ -135,17 +135,14 @@ export default function AdminLayout({
               </div>
             </div>
 
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-3">
-                <ThemeToggle />
-                <button className="p-2.5 rounded-xl border border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
-                  <Mail className="w-5 h-5 text-gray-500 dark:text-gray-400" />
-                </button>
-                <button className="p-2.5 rounded-xl border border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors relative">
-                  <Bell className="w-5 h-5 text-gray-500 dark:text-gray-400" />
-                  <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-[#10b981] rounded-full border-2 border-white dark:border-gray-900" />
-                </button>
-              </div>
+              <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3">
+                  <ThemeToggle />
+                  <button className="p-2.5 rounded-xl border border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors relative">
+                    <Bell className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                    <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-[#10b981] rounded-full border-2 border-white dark:border-gray-900" />
+                  </button>
+                </div>
               
               <div className="h-10 w-[1px] bg-gray-100 dark:bg-gray-800" />
 

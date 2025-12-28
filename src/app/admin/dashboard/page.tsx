@@ -136,7 +136,6 @@ export default function DashboardPage() {
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={analyticsData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke="#f1f5f9" strokeDasharray="0" />
                 <XAxis 
                   dataKey="name" 
                   axisLine={false} 
