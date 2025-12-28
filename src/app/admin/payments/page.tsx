@@ -59,6 +59,8 @@ const gaugeData = [
 ]
 
 export default function PaymentsPage() {
+  const [activeTab, setActiveTab] = useState('Total Transaction')
+
   return (
     <div className="p-6 space-y-8 animate-in fade-in duration-700 max-w-[1600px] mx-auto">
       {/* Header */}
@@ -66,7 +68,7 @@ export default function PaymentsPage() {
         <h1 className="text-3xl font-semibold dark:text-white">Payment</h1>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="default" className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl px-6 border-none">
+            <Button variant="default" className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl px-6 border-none shadow-sm">
               More Action <ChevronDown className="ml-2 h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -78,9 +80,9 @@ export default function PaymentsPage() {
         </DropdownMenu>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        {/* Left Column (Stats + Table) */}
-        <div className="xl:col-span-2 space-y-8">
+      <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
+        {/* Left Column (Stats + Table) - Spans 4 columns */}
+        <div className="xl:col-span-4 space-y-8">
           {/* Stats Row */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
@@ -133,7 +135,7 @@ export default function PaymentsPage() {
                     <Filter className="h-4 w-4" />
                   </div>
                 </div>
-                <Button className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl h-10 px-4">
+                <Button className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl h-10 px-4 shadow-sm border-none">
                   <Plus className="h-4 w-4 mr-1" /> Request Payment
                 </Button>
               </div>
@@ -189,8 +191,8 @@ export default function PaymentsPage() {
           </div>
         </div>
 
-        {/* Right Column (Charts) */}
-        <div className="space-y-8">
+        {/* Right Column (Charts) - Spans 1 column */}
+        <div className="xl:col-span-1 space-y-8">
           {/* Monthly Transaction Card */}
           <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
             <div className="flex justify-between items-start mb-6">
@@ -210,14 +212,26 @@ export default function PaymentsPage() {
             </div>
 
             <div className="flex gap-2 mb-6 bg-gray-50 dark:bg-[#0f172a] p-1 rounded-xl">
-              <Button size="sm" className="flex-1 bg-black text-white dark:bg-white dark:text-black rounded-lg shadow-sm font-medium">Total Transaction</Button>
-              <Button size="sm" variant="ghost" className="flex-1 text-gray-500 hover:text-gray-700 dark:text-gray-400">Total Sales</Button>
-              <Button size="sm" variant="ghost" className="flex-1 text-gray-500 hover:text-gray-700 dark:text-gray-400">Total Payment</Button>
+              {['Total Transaction', 'Total Sales', 'Total Payment'].map((tab) => (
+                <Button 
+                  key={tab}
+                  size="sm" 
+                  onClick={() => setActiveTab(tab)}
+                  className={`flex-1 rounded-lg shadow-sm font-medium transition-all ${
+                    activeTab === tab 
+                      ? 'bg-[#f44336] text-white hover:bg-[#d32f2f]' 
+                      : 'bg-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'
+                  }`}
+                  variant={activeTab === tab ? 'default' : 'ghost'}
+                >
+                  {tab}
+                </Button>
+              ))}
             </div>
 
             <div className="mb-2">
               <h4 className="text-3xl font-bold dark:text-white">$55,580</h4>
-              <p className="text-gray-400 text-xs mt-1">This month day sale volume is 4.6% large than last month</p>
+              <p className="text-gray-400 text-xs mt-1 leading-relaxed">This month day sale volume is 4.6% large than last month</p>
             </div>
 
             <div className="h-[200px] w-full mt-4">
@@ -284,7 +298,7 @@ export default function PaymentsPage() {
                   </Pie>
                 </PieChart>
               </ResponsiveContainer>
-              <div className="absolute top-[55%] left-1/2 -translate-x-1/2 text-center">
+              <div className="absolute top-[55%] left-1/2 -translate-x-1/2 text-center w-full">
                 <p className="text-3xl font-bold dark:text-white tracking-tight">$55,580</p>
                 <p className="text-emerald-500 text-sm font-medium">Up 4.6% Growth</p>
               </div>
