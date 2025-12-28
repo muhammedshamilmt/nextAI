@@ -48,11 +48,6 @@ const EnterpriseHero = () => {
             <span className="text-6xl md:text-8xl font-light tracking-tight text-white leading-none">App</span>
           </div>
           
-          <h1 className="text-base md:text-lg text-white/90 max-w-xl mx-auto leading-relaxed mb-10 font-medium">
-            Orchids is the preferred prototyping, design, and development tool <br className="hidden md:block" />
-            for teams at the best companies in the world.
-          </h1>
-
           <div className="flex justify-center">
             <Button className="bg-white text-black hover:bg-white/90 px-8 py-3 rounded-lg text-sm font-semibold h-auto">
               Talk to our team
