@@ -48,7 +48,7 @@ const EnterpriseHero = () => {
             <span className="text-6xl md:text-8xl font-light tracking-tight text-white leading-none">App</span>
           </div>
           
-          <div className="flex justify-center">
+          <div className="flex justify-center mb-32">
             <Button className="bg-white text-black hover:bg-white/90 px-8 py-3 rounded-lg text-sm font-semibold h-auto">
               Talk to our team
             </Button>
@@ -60,7 +60,7 @@ const EnterpriseHero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 1 }}
-          className="absolute bottom-16 left-0 right-0 px-6"
+          className="absolute bottom-10 left-0 right-0 px-6"
         >
           <div className="container mx-auto flex flex-col md:flex-row justify-center items-center gap-16 md:gap-40">
             <div className="text-center">
