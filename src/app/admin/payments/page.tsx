@@ -55,7 +55,11 @@ const invoices = [
 const gaugeData = [
   { name: 'Transaction', value: 55, color: '#f44336' },
   { name: 'Sales', value: 30, color: '#fb8c00' },
-  { name: 'Payment', value: 15, color: '#1e293b' },
+  { name: 'Payment', value: 15, color: '#64748b' }, // Changed to a bluish-gray (Slate 500)
+]
+
+const gaugeBackground = [
+  { value: 100, color: '#f1f5f9' } // Light gray background track (Slate 100)
 ]
 
 export default function PaymentsPage() {
@@ -120,43 +124,53 @@ export default function PaymentsPage() {
             </div>
           </div>
 
-          {/* Invoice Table Card */}
-          <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] overflow-hidden shadow-sm">
-            <div className="p-6 flex flex-wrap items-center justify-between gap-4">
-              <h3 className="text-xl font-bold dark:text-white">All Invoice</h3>
-              <div className="flex items-center gap-4 flex-1 max-w-md justify-end">
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-2 text-gray-400">
-                    <Search className="h-4 w-4" />
-                    <span className="text-sm">Search</span>
+            {/* Invoice Table Card */}
+            <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] overflow-hidden shadow-sm flex flex-col max-h-[700px]">
+              <div className="p-6 flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 dark:border-gray-800">
+                <h3 className="text-xl font-bold dark:text-white">All Invoice</h3>
+                <div className="flex items-center gap-4 flex-1 max-w-md justify-end">
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2 text-gray-400">
+                      <Search className="h-4 w-4" />
+                      <span className="text-sm">Search</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-400 border-l border-gray-100 dark:border-gray-800 pl-4">
+                      <span className="text-sm font-medium">Filter</span>
+                      <Filter className="h-4 w-4" />
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-400 border-l border-gray-100 dark:border-gray-800 pl-4">
-                    <span className="text-sm font-medium">Filter</span>
-                    <Filter className="h-4 w-4" />
-                  </div>
+                  <Button className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl h-10 px-4 shadow-sm border-none">
+                    <Plus className="h-4 w-4 mr-1" /> Request Payment
+                  </Button>
                 </div>
-                <Button className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl h-10 px-4 shadow-sm border-none">
-                  <Plus className="h-4 w-4 mr-1" /> Request Payment
-                </Button>
               </div>
-            </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left">
-                <thead>
-                  <tr className="border-b border-gray-100 dark:border-gray-800 text-gray-400 text-xs font-medium">
-                    <th className="px-6 py-4 w-12"><input type="checkbox" className="rounded border-gray-200" /></th>
-                    <th className="px-6 py-4">Name</th>
-                    <th className="px-6 py-4">Mail</th>
-                    <th className="px-6 py-4">Status</th>
-                    <th className="px-6 py-4">Value</th>
-                    <th className="px-6 py-4 w-12"></th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-50 dark:divide-gray-800">
-                  {invoices.map((invoice) => (
-                    <tr key={invoice.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-800/50 transition-colors">
-                      <td className="px-6 py-4"><input type="checkbox" className="rounded border-gray-200" /></td>
+              <div className="overflow-y-auto flex-1 scrollbar-thin scrollbar-thumb-gray-200 dark:scrollbar-thumb-gray-800">
+                <table className="w-full text-left border-collapse">
+                  <thead className="sticky top-0 bg-white dark:bg-[#1e293b] z-10 shadow-[0_1px_0_0_rgba(0,0,0,0.05)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.05)]">
+                    <tr className="text-gray-400 text-xs font-medium">
+                      <th className="px-6 py-4 w-12">
+                        <input 
+                          type="checkbox" 
+                          className="w-4 h-4 rounded border-gray-300 text-[#f44336] focus:ring-[#f44336] accent-[#f44336] cursor-pointer" 
+                        />
+                      </th>
+                      <th className="px-6 py-4">Name</th>
+                      <th className="px-6 py-4">Mail</th>
+                      <th className="px-6 py-4">Status</th>
+                      <th className="px-6 py-4">Value</th>
+                      <th className="px-6 py-4 w-12"></th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-50 dark:divide-gray-800">
+                    {invoices.map((invoice) => (
+                      <tr key={invoice.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-800/50 transition-colors">
+                        <td className="px-6 py-4">
+                          <input 
+                            type="checkbox" 
+                            className="w-4 h-4 rounded border-gray-300 text-[#f44336] focus:ring-[#f44336] accent-[#f44336] cursor-pointer" 
+                          />
+                        </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
@@ -280,6 +294,22 @@ export default function PaymentsPage() {
             <div className="h-[240px] relative flex items-center justify-center">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
+                  {/* Background Track */}
+                  <Pie
+                    data={gaugeBackground}
+                    cx="50%"
+                    cy="80%"
+                    startAngle={180}
+                    endAngle={0}
+                    innerRadius={88}
+                    outerRadius={115}
+                    dataKey="value"
+                    stroke="none"
+                    isAnimationActive={false}
+                  >
+                    <Cell fill="#f1f5f9" className="dark:fill-gray-800" />
+                  </Pie>
+                  {/* Active Data */}
                   <Pie
                     data={gaugeData}
                     cx="50%"
