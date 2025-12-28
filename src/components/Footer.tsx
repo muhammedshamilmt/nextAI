@@ -134,13 +134,13 @@ export const Footer = () => {
            <div>
              <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Company</h3>
              <ul className="space-y-1">
-               {[
-                 { name: 'Enterprise', href: '#' },
-                 { name: 'Pricing', href: '#' },
-                 { name: 'Careers', href: '#' },
-                 { name: 'Privacy Policy', href: '#' },
-                 { name: 'Terms of Service', href: '#' }
-               ].map((link) => (
+                 {[
+                   { name: 'Enterprise', href: '#' },
+                   { name: 'Pricing', href: '/pricing' },
+                   { name: 'Careers', href: '#' },
+                   { name: 'Privacy Policy', href: '/privacy' },
+                   { name: 'Terms of Service', href: '/terms' }
+                 ].map((link) => (
                  <li key={link.name}>
                    <a href={link.href} className="text-white/50 hover:text-[#10b981] transition-colors text-sm font-medium">
                      {link.name}
@@ -193,13 +193,17 @@ export const Footer = () => {
           <p className="text-white/40 text-[12px] font-medium tracking-wide">
             Copyright © 2025 Autonity. All rights reserved.
           </p>
-          <div className="flex gap-8">
-            {['Terms Of Use', 'Privacy Policy', 'Licensing'].map((item) => (
-              <a key={item} href="#" className="text-white/40 hover:text-[#10b981] transition-colors text-[12px] font-medium tracking-wide">
-                {item}
-              </a>
-            ))}
-          </div>
+            <div className="flex gap-8">
+              {[
+                { name: 'Terms of Service', href: '/terms' },
+                { name: 'Privacy Policy', href: '/privacy' },
+                { name: 'Licensing', href: '#' }
+              ].map((link) => (
+                <a key={link.name} href={link.href} className="text-white/40 hover:text-[#10b981] transition-colors text-[12px] font-medium tracking-wide">
+                  {link.name}
+                </a>
+              ))}
+            </div>
         </div>
       </div>
     </footer>
