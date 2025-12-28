@@ -53,9 +53,9 @@ const invoices = [
 ]
 
 const gaugeData = [
-  { name: 'Transaction', value: 55, color: '#3b82f6' },
-  { name: 'Sales', value: 30, color: '#10b981' },
-  { name: 'Payment', value: 15, color: '#f59e0b' },
+  { name: 'Transaction', value: 55, color: '#f44336' },
+  { name: 'Sales', value: 30, color: '#fb8c00' },
+  { name: 'Payment', value: 15, color: '#1e293b' },
 ]
 
 export default function PaymentsPage() {
@@ -80,9 +80,9 @@ export default function PaymentsPage() {
         </DropdownMenu>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
-        {/* Left Column (Stats + Table) - Spans 4 columns */}
-        <div className="xl:col-span-4 space-y-8">
+      <div className="grid grid-cols-1 xl:grid-cols-10 gap-8">
+        {/* Left Column (Stats + Table) - Spans 7 columns (3.5/5 ratio) */}
+        <div className="xl:col-span-7 space-y-8">
           {/* Stats Row */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
@@ -191,8 +191,8 @@ export default function PaymentsPage() {
           </div>
         </div>
 
-        {/* Right Column (Charts) - Spans 1 column */}
-        <div className="xl:col-span-1 space-y-8">
+        {/* Right Column (Charts) - Spans 3 columns (1.5/5 ratio) */}
+        <div className="xl:col-span-3 space-y-8">
           {/* Monthly Transaction Card */}
           <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
             <div className="flex justify-between items-start mb-6">
