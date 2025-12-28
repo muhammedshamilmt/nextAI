@@ -26,11 +26,11 @@ export const Navbar = () => {
           </Link>
 
             <div className="hidden lg:flex items-center gap-6">
-              {[
-                { name: 'Features', href: '/features' },
-                { name: 'Docs', href: '#' },
-                { name: 'Pricing', href: '#' }
-              ].map((item) => (
+                {[
+                  { name: 'Features', href: '/features' },
+                  { name: 'Docs', href: '#' },
+                  { name: 'Pricing', href: '/pricing' }
+                ].map((item) => (
               <Link 
                 key={item.name} 
                 href={item.href} 
