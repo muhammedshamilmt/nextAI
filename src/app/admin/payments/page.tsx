@@ -2,271 +2,297 @@
 
 import React, { useState } from 'react'
 import { 
-  Check, 
-  Zap, 
-  Shield, 
-  Layers, 
-  CreditCard, 
-  Clock, 
-  ChevronRight,
-  Download,
+  Search, 
+  Filter, 
+  Plus, 
+  MoreHorizontal, 
+  ChevronDown, 
+  TrendingUp, 
+  TrendingDown,
   ArrowUpRight,
-  Star,
-  Activity,
-  Calendar,
-  Wallet
+  Download,
+  Mail,
+  MoreVertical
 } from 'lucide-react'
-import { UsageGauge } from '@/components/UsageGauge'
-import { cn } from '@/lib/utils'
+import { 
+  AreaChart, 
+  Area, 
+  XAxis, 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip, 
+  ResponsiveContainer,
+  Cell,
+  PieChart,
+  Pie
+} from 'recharts'
+import Link from 'next/link'
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Badge } from "@/components/ui/badge"
 
-const INVOICES = [
-  { id: 'INV-2025-012', date: 'Dec 15, 2025', amount: '$499.00', status: 'Paid', method: '•••• 4242' },
-  { id: 'INV-2025-011', date: 'Nov 15, 2025', amount: '$499.00', status: 'Paid', method: '•••• 4242' },
-  { id: 'INV-2025-010', date: 'Oct 15, 2025', amount: '$499.00', status: 'Paid', method: '•••• 4242' },
+const chartData = [
+  { name: '01 May', value: 42000 },
+  { name: '05 May', value: 45000 },
+  { name: '10 May', value: 40000 },
+  { name: '15 May', value: 48000 },
+  { name: '20 May', value: 46000 },
+  { name: '25 May', value: 52000 },
+  { name: '30 May', value: 55580 },
+]
+
+const invoices = [
+  { id: 'INV-001', name: 'Amazon', email: 'finance@amazon.com', status: 'Unpaid', value: '$15,254', logo: 'https://www.google.com/s2/favicons?domain=amazon.com&sz=128' },
+  { id: 'INV-002', name: 'HP', email: 'support@hp.com', status: 'Paid', value: '$8,254', logo: 'https://www.google.com/s2/favicons?domain=hp.com&sz=128' },
+  { id: 'INV-003', name: 'Apple', email: 'support@apple.com', status: 'Paid', value: '$18,254', logo: 'https://www.google.com/s2/favicons?domain=apple.com&sz=128' },
+  { id: 'INV-004', name: 'Mailchimp', email: 'finance@mailchimp.com', status: 'Paid', value: '$3,254', logo: 'https://www.google.com/s2/favicons?domain=mailchimp.com&sz=128' },
+  { id: 'INV-005', name: 'Microsoft', email: 'finance@microsoft.com', status: 'Paid', value: '$10,254', logo: 'https://www.google.com/s2/favicons?domain=microsoft.com&sz=128' },
+  { id: 'INV-006', name: 'Evernote', email: 'support@evernote.com', status: 'Unpaid', value: '$15,254', logo: 'https://www.google.com/s2/favicons?domain=evernote.com&sz=128' },
+  { id: 'INV-007', name: 'Notion', email: 'support@notion.so', status: 'Paid', value: '$18,254', logo: 'https://www.google.com/s2/favicons?domain=notion.so&sz=128' },
+  { id: 'INV-008', name: 'Spotify', email: 'finance@spotify.com', status: 'Paid', value: '$22,325', logo: 'https://www.google.com/s2/favicons?domain=spotify.com&sz=128' },
+]
+
+const gaugeData = [
+  { name: 'Transaction', value: 55580, color: '#3b82f6' },
+  { name: 'Sales', value: 40580, color: '#10b981' },
+  { name: 'Payment', value: 15580, color: '#f59e0b' },
 ]
 
 export default function PaymentsPage() {
-  const [isYearly, setIsYearly] = useState(true)
-
-  const plans = [
-    {
-      name: 'Starter',
-      price: isYearly ? 0 : 0,
-      description: 'Ideal for individuals and small side projects.',
-      icon: Zap,
-      features: ['100 AI completions / mo', 'Standard support', 'Public repos only'],
-      current: false,
-    },
-    {
-      name: 'Professional',
-      price: isYearly ? 29 : 35,
-      description: 'The best for growing teams and serious devs.',
-      icon: Layers,
-      features: ['Unlimited AI completions', 'Priority support', 'Private repos support', 'Team dashboards'],
-      current: true,
-      popular: true
-    },
-    {
-      name: 'Enterprise',
-      price: isYearly ? 99 : 129,
-      description: 'Custom solutions for large organizations.',
-      icon: Shield,
-      features: ['Custom AI training', 'SLA Guarantee', 'Dedicated manager', 'SSO & SAML Auth'],
-      current: false,
-    }
-  ]
-
   return (
-    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-1000 pb-20">
+    <div className="p-6 space-y-8 animate-in fade-in duration-700 max-w-[1600px] mx-auto">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <h1 className="text-4xl font-normal tracking-tight dark:text-white mb-2">Subscription & Billing</h1>
-          <p className="text-gray-500 dark:text-gray-400 text-sm flex items-center gap-2">
-            Manage your plan, usage, and billing preferences.
-          </p>
+      <div className="flex justify-between items-center">
+        <h1 className="text-3xl font-semibold dark:text-white">Payment</h1>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="default" className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl px-6">
+              More Action <ChevronDown className="ml-2 h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuItem>Export CSV</DropdownMenuItem>
+            <DropdownMenuItem>Generate Report</DropdownMenuItem>
+            <DropdownMenuItem>Settings</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
+          <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Total Transaction</p>
+          <h2 className="text-3xl font-bold dark:text-white mb-2">$55,580</h2>
+          <div className="flex items-center text-emerald-500 text-sm font-medium">
+            <TrendingUp className="h-4 w-4 mr-1" />
+            <span>3.9%</span>
+            <span className="text-gray-400 ml-2 font-normal text-xs">Last month</span>
+          </div>
         </div>
-        <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 font-semibold text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
-            <Wallet className="w-4 h-4" />
-            Payment Methods
-          </button>
+        <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
+          <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Total Sales</p>
+          <h2 className="text-3xl font-bold dark:text-white mb-2">$40,580</h2>
+          <div className="flex items-center text-emerald-500 text-sm font-medium">
+            <TrendingUp className="h-4 w-4 mr-1" />
+            <span>2.1%</span>
+            <span className="text-gray-400 ml-2 font-normal text-xs">Last month</span>
+          </div>
+        </div>
+        <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
+          <p className="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1">Total Payment</p>
+          <h2 className="text-3xl font-bold dark:text-white mb-2">$15,580</h2>
+          <div className="flex items-center text-red-500 text-sm font-medium">
+            <TrendingDown className="h-4 w-4 mr-1" />
+            <span>1.9%</span>
+            <span className="text-gray-400 ml-2 font-normal text-xs">Last month</span>
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-12 gap-8">
-        {/* Usage Overview (Matched to Image Style) */}
-        <div className="col-span-12 lg:col-span-5">
-          <UsageGauge 
-            value={68}
-            total={30000}
-            used={19040}
-            label="summaries"
-            planName="Professional"
-          />
-        </div>
-
-        {/* Current Plan Summary Card */}
-        <div className="col-span-12 lg:col-span-7 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[2.5rem] p-8 shadow-sm relative overflow-hidden flex flex-col justify-between">
-          <div className="absolute top-0 right-0 p-8">
-            <div className="w-20 h-20 bg-emerald-500/5 rounded-full blur-3xl" />
-          </div>
-          
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
-                <Star className="w-6 h-6 fill-emerald-600/20" />
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        {/* Invoice Table */}
+        <div className="xl:col-span-2 bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] overflow-hidden shadow-sm">
+          <div className="p-6 flex flex-wrap items-center justify-between gap-4">
+            <h3 className="text-xl font-bold dark:text-white">All Invoice</h3>
+            <div className="flex items-center gap-4 flex-1 max-w-md">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Input placeholder="Search" className="pl-10 bg-gray-50 dark:bg-[#0f172a] border-none rounded-xl" />
               </div>
-              <div>
-                <h3 className="text-xl font-semibold dark:text-white">Professional Plan</h3>
-                <p className="text-gray-400 text-xs uppercase tracking-widest font-bold">Active Subscription</p>
-              </div>
+              <Button variant="ghost" className="text-gray-500">
+                Filter <Filter className="ml-2 h-4 w-4" />
+              </Button>
+              <Button className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl">
+                <Plus className="h-4 w-4 mr-1" /> Request Payment
+              </Button>
             </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mb-8">
-              <div>
-                <p className="text-gray-400 text-xs mb-1">Monthly Cost</p>
-                <p className="text-2xl font-bold dark:text-white">$29.00</p>
-              </div>
-              <div>
-                <p className="text-gray-400 text-xs mb-1">Renewal Date</p>
-                <p className="text-lg font-semibold dark:text-white">Jan 15, 2026</p>
-              </div>
-              <div>
-                <p className="text-gray-400 text-xs mb-1">Status</p>
-                <div className="flex items-center gap-1.5 text-emerald-500 font-bold text-sm">
-                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  Active
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-gray-50 dark:border-gray-800/50">
-            <button className="flex-1 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-6 py-3.5 rounded-2xl font-bold text-sm hover:opacity-90 transition-all shadow-xl">
-              Manage Billing
-            </button>
-            <button className="flex-1 bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-all border border-transparent dark:border-gray-700">
-              Change Plan
-            </button>
-          </div>
-        </div>
-
-        {/* Upgrade Plans Grid */}
-        <div className="col-span-12 space-y-8">
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-normal dark:text-white">Upgrade your potential</h2>
-            <div className="flex items-center gap-4 p-1.5 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-800">
-              <button 
-                onClick={() => setIsYearly(false)}
-                className={cn(
-                  "px-4 py-2 rounded-xl text-xs font-bold transition-all",
-                  !isYearly ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm" : "text-gray-400"
-                )}
-              >
-                Monthly
-              </button>
-              <button 
-                onClick={() => setIsYearly(true)}
-                className={cn(
-                  "px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5",
-                  isYearly ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm" : "text-gray-400"
-                )}
-              >
-                Yearly
-                <span className="text-[9px] bg-emerald-500/10 text-emerald-500 px-1.5 py-0.5 rounded-md">Save 20%</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {plans.map((plan) => (
-              <div 
-                key={plan.name}
-                className={cn(
-                  "bg-white dark:bg-[#0f172a] border rounded-[2.5rem] p-8 shadow-sm flex flex-col relative transition-all duration-300",
-                  plan.current ? "border-emerald-500/30 ring-4 ring-emerald-500/5" : "border-gray-100 dark:border-gray-800",
-                  plan.popular && "scale-[1.02] z-10"
-                )}
-              >
-                {plan.popular && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-[10px] font-bold px-4 py-1.5 rounded-full shadow-lg shadow-emerald-500/20">
-                    MOST POPULAR
-                  </div>
-                )}
-                {plan.current && (
-                  <div className="absolute top-6 right-6 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold uppercase tracking-wider border border-emerald-100 dark:border-emerald-500/20">
-                    Current
-                  </div>
-                )}
-
-                <div className="mb-8">
-                  <div className="w-12 h-12 rounded-2xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 mb-6 border border-gray-100 dark:border-gray-700/50">
-                    <plan.icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-2xl font-bold dark:text-white mb-2">{plan.name}</h3>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm">{plan.description}</p>
-                </div>
-
-                <div className="mb-8">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-bold dark:text-white">${plan.price}</span>
-                    <span className="text-gray-400 text-sm font-medium">/mo</span>
-                  </div>
-                </div>
-
-                <div className="space-y-4 flex-1 mb-10">
-                  {plan.features.map((feature, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <div className="w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center border border-emerald-100 dark:border-emerald-500/20">
-                        <Check className="w-3 h-3 text-emerald-500" />
-                      </div>
-                      <span className="text-sm text-gray-600 dark:text-gray-300">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <button 
-                  className={cn(
-                    "w-full py-4 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2",
-                    plan.current 
-                      ? "bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed" 
-                      : plan.popular
-                        ? "bg-emerald-500 text-white hover:bg-emerald-600 shadow-lg shadow-emerald-500/20"
-                        : "border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
-                  )}
-                  disabled={plan.current}
-                >
-                  {plan.current ? 'Current Plan' : `Get ${plan.name}`}
-                  {!plan.current && <ArrowUpRight className="w-4 h-4" />}
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Billing History Table */}
-        <div className="col-span-12 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[2.5rem] p-8 shadow-sm">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-normal dark:text-white">Billing History</h2>
-            <button className="text-sm font-bold text-emerald-500 hover:text-emerald-600 transition-colors">
-              View All
-            </button>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-gray-50 dark:border-gray-800/50">
-                  <th className="text-left py-4 text-xs font-bold text-gray-400 uppercase tracking-widest">Invoice</th>
-                  <th className="text-left py-4 text-xs font-bold text-gray-400 uppercase tracking-widest">Date</th>
-                  <th className="text-left py-4 text-xs font-bold text-gray-400 uppercase tracking-widest">Amount</th>
-                  <th className="text-left py-4 text-xs font-bold text-gray-400 uppercase tracking-widest">Status</th>
-                  <th className="text-left py-4 text-xs font-bold text-gray-400 uppercase tracking-widest">Method</th>
-                  <th className="text-right py-4 text-xs font-bold text-gray-400 uppercase tracking-widest">Action</th>
+                <tr className="border-b border-gray-100 dark:border-gray-800 text-gray-400 text-xs uppercase tracking-wider">
+                  <th className="px-6 py-4 font-medium"><input type="checkbox" className="rounded" /></th>
+                  <th className="px-6 py-4 font-medium">Name</th>
+                  <th className="px-6 py-4 font-medium">Mail</th>
+                  <th className="px-6 py-4 font-medium">Status</th>
+                  <th className="px-6 py-4 font-medium text-right">Value</th>
+                  <th className="px-6 py-4 font-medium text-right">Action</th>
                 </tr>
               </thead>
-              <tbody>
-                {INVOICES.map((invoice) => (
-                  <tr key={invoice.id} className="group hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors border-b border-gray-50 dark:border-gray-800/50 last:border-0">
-                    <td className="py-5 font-medium dark:text-white">{invoice.id}</td>
-                    <td className="py-5 text-gray-500 dark:text-gray-400">{invoice.date}</td>
-                    <td className="py-5 font-semibold dark:text-white">{invoice.amount}</td>
-                    <td className="py-5">
-                      <span className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+              <tbody className="divide-y divide-gray-50 dark:divide-gray-800">
+                {invoices.map((invoice) => (
+                  <tr key={invoice.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+                    <td className="px-6 py-4"><input type="checkbox" className="rounded" /></td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
+                          <img src={invoice.logo} alt={invoice.name} className="w-5 h-5 object-contain" />
+                        </div>
+                        <span className="font-medium dark:text-gray-200">{invoice.name}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-gray-500 dark:text-gray-400 text-sm">{invoice.email}</td>
+                    <td className="px-6 py-4">
+                      <span className={`px-3 py-1 rounded-lg text-xs font-medium ${
+                        invoice.status === 'Paid' 
+                          ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400' 
+                          : 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400'
+                      }`}>
                         {invoice.status}
                       </span>
                     </td>
-                    <td className="py-5 text-gray-500 dark:text-gray-400">{invoice.method}</td>
-                    <td className="py-5 text-right">
-                      <button className="p-2 rounded-lg text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">
-                        <Download className="w-4 h-4" />
-                      </button>
+                    <td className="px-6 py-4 text-right font-semibold dark:text-white">{invoice.value}</td>
+                    <td className="px-6 py-4 text-right">
+                      <Link href={`/admin/payments/${invoice.id}`}>
+                        <Button variant="ghost" size="icon" className="text-gray-400 hover:text-gray-600">
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Button>
+                      </Link>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+
+        {/* Charts Column */}
+        <div className="space-y-8">
+          {/* Monthly Transaction Chart */}
+          <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
+            <div className="flex justify-between items-start mb-6">
+              <div>
+                <h3 className="text-xl font-bold dark:text-white">Monthly Transaction</h3>
+                <p className="text-gray-400 text-xs mt-1">This month day sale volume is 4.6% large than last month</p>
+              </div>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm" className="rounded-xl border-gray-200 dark:border-gray-700">
+                    Monthly <ChevronDown className="ml-2 h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuItem>Weekly</DropdownMenuItem>
+                  <DropdownMenuItem>Monthly</DropdownMenuItem>
+                  <DropdownMenuItem>Yearly</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+
+            <div className="flex gap-2 mb-8 bg-gray-50 dark:bg-[#0f172a] p-1 rounded-xl">
+              <Button size="sm" className="flex-1 bg-black text-white dark:bg-white dark:text-black rounded-lg shadow-sm">Total Transaction</Button>
+              <Button size="sm" variant="ghost" className="flex-1 text-gray-500 hover:text-gray-700 dark:text-gray-400">Total Sales</Button>
+              <Button size="sm" variant="ghost" className="flex-1 text-gray-500 hover:text-gray-700 dark:text-gray-400">Total Payment</Button>
+            </div>
+
+            <div className="mb-4">
+              <h4 className="text-3xl font-bold dark:text-white">$55,580</h4>
+            </div>
+
+            <div className="h-[200px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={chartData}>
+                  <defs>
+                    <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#f44336" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#f44336" stopOpacity={0}/>
+                    </linearGradient>
+                  </defs>
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: '#1e293b', 
+                      borderColor: '#334155',
+                      color: '#fff',
+                      borderRadius: '12px'
+                    }}
+                    itemStyle={{ color: '#fff' }}
+                  />
+                  <Area 
+                    type="monotone" 
+                    dataKey="value" 
+                    stroke="#f44336" 
+                    strokeWidth={2}
+                    fillOpacity={1} 
+                    fill="url(#colorValue)" 
+                  />
+                  <XAxis dataKey="name" hide />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="flex justify-between mt-2 text-xs text-gray-400 font-medium px-2">
+              <span>01 May</span>
+              <span>30 May</span>
+            </div>
+          </div>
+
+          {/* Transaction View Gauge */}
+          <div className="bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm">
+            <div className="flex justify-between items-center mb-8">
+              <h3 className="text-xl font-bold dark:text-white">Transaction View</h3>
+              <span className="text-3xl font-bold dark:text-white">$55,580</span>
+            </div>
+
+            <div className="h-[240px] relative flex items-center justify-center">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={gaugeData}
+                    cx="50%"
+                    cy="80%"
+                    startAngle={180}
+                    endAngle={0}
+                    innerRadius={80}
+                    outerRadius={110}
+                    paddingAngle={0}
+                    dataKey="value"
+                  >
+                    {gaugeData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                </PieChart>
+              </ResponsiveContainer>
+              <div className="absolute top-[60%] left-1/2 -translate-x-1/2 text-center">
+                <p className="text-2xl font-bold dark:text-white">$55,580</p>
+                <p className="text-emerald-500 text-sm font-medium">Up 4.6% Growth</p>
+              </div>
+            </div>
+
+            <div className="flex justify-center gap-6 mt-4">
+              {gaugeData.map((item) => (
+                <div key={item.name} className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
+                  <span className="text-sm text-gray-500 dark:text-gray-400">{item.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
