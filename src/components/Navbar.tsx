@@ -22,15 +22,16 @@ export const Navbar = () => {
               <div className="absolute inset-0 bg-[#10b981]/20 blur-md rounded-full" />
               <Zap className="w-5 h-5 text-[#10b981] fill-[#10b981] relative z-10" />
             </div>
-            <span className="text-xl font-bold tracking-tight text-white">Autonity</span>
+            <span className="text-xl font-bold tracking-tight text-white">Orchids</span>
           </Link>
 
-              <div className="hidden lg:flex items-center gap-6">
-                  {[
-                    { name: 'Features', href: '/features' },
-                    { name: 'Enterprise', href: '/enterprise' },
-                    { name: 'Pricing', href: '/pricing' }
-                  ].map((item) => (
+                <div className="hidden lg:flex items-center gap-6">
+                    {[
+                      { name: 'Docs', href: '/docs' },
+                      { name: 'Features', href: '/features' },
+                      { name: 'Enterprise', href: '/enterprise' },
+                      { name: 'Pricing', href: '/pricing' }
+                    ].map((item) => (
               <Link 
                 key={item.name} 
                 href={item.href} 
