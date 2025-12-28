@@ -44,8 +44,8 @@ export default function AdminLayout({
   const pathname = usePathname()
 
   return (
-    <div className="min-h-screen bg-[#f3f4f6] p-4 lg:p-8 font-sans">
-      <div className="max-w-[1600px] mx-auto bg-white rounded-[2.5rem] shadow-xl shadow-black/5 flex overflow-hidden min-h-[calc(100vh-4rem)]">
+    <div className="h-screen bg-white font-sans overflow-hidden">
+      <div className="flex h-full">
         {/* Sidebar */}
         <aside className="w-64 border-r border-gray-100 flex flex-col p-8 shrink-0">
           <div className="flex items-center gap-2 mb-10 px-2">
