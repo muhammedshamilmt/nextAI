@@ -25,12 +25,12 @@ export const Navbar = () => {
             <span className="text-xl font-bold tracking-tight text-white">Autonity</span>
           </Link>
 
-            <div className="hidden lg:flex items-center gap-6">
-                {[
-                  { name: 'Features', href: '/features' },
-                  { name: 'Docs', href: '#' },
-                  { name: 'Pricing', href: '/pricing' }
-                ].map((item) => (
+              <div className="hidden lg:flex items-center gap-6">
+                  {[
+                    { name: 'Features', href: '/features' },
+                    { name: 'Enterprise', href: '/enterprise' },
+                    { name: 'Pricing', href: '/pricing' }
+                  ].map((item) => (
               <Link 
                 key={item.name} 
                 href={item.href} 

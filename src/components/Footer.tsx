@@ -133,10 +133,10 @@ export const Footer = () => {
 
            <div>
              <h3 className="text-white font-bold mb-8 text-sm uppercase tracking-widest">Company</h3>
-             <ul className="space-y-1">
-                 {[
-                   { name: 'Enterprise', href: '#' },
-                   { name: 'Pricing', href: '/pricing' },
+               <ul className="space-y-1">
+                   {[
+                     { name: 'Enterprise', href: '/enterprise' },
+                     { name: 'Pricing', href: '/pricing' },
                    { name: 'Careers', href: '#' },
                    { name: 'Privacy Policy', href: '/privacy' },
                    { name: 'Terms of Service', href: '/terms' }
