@@ -248,6 +248,7 @@ export default function DashboardPage() {
                     innerRadius={50}
                     outerRadius={75}
                     paddingAngle={0}
+                    cornerRadius={10}
                     dataKey="value"
                     stroke="none"
                   >
