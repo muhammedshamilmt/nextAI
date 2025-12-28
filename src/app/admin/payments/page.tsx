@@ -50,12 +50,16 @@ const invoices = [
   { id: 'INV-006', name: 'Evernote', email: 'support@evernote.com', status: 'Unpaid', value: '$15,254', logo: 'https://www.google.com/s2/favicons?domain=evernote.com&sz=128' },
   { id: 'INV-007', name: 'Notion', email: 'support@notion.so', status: 'Paid', value: '$18,254', logo: 'https://www.google.com/s2/favicons?domain=notion.so&sz=128' },
   { id: 'INV-008', name: 'Spotify', email: 'finance@spotify.com', status: 'Paid', value: '$22,325', logo: 'https://www.google.com/s2/favicons?domain=spotify.com&sz=128' },
+  { id: 'INV-009', name: 'Microsoft', email: 'finance@microsoft.com', status: 'Paid', value: '$10,254', logo: 'https://www.google.com/s2/favicons?domain=microsoft.com&sz=128' },
+  { id: 'INV-010', name: 'Evernote', email: 'support@evernote.com', status: 'Unpaid', value: '$15,254', logo: 'https://www.google.com/s2/favicons?domain=evernote.com&sz=128' },
+  { id: 'INV-011', name: 'Notion', email: 'support@notion.so', status: 'Paid', value: '$18,254', logo: 'https://www.google.com/s2/favicons?domain=notion.so&sz=128' },
+  { id: 'INV-012', name: 'Spotify', email: 'finance@spotify.com', status: 'Paid', value: '$22,325', logo: 'https://www.google.com/s2/favicons?domain=spotify.com&sz=128' },
 ]
 
 const gaugeData = [
-  { name: 'Transaction', value: 55, color: '#f44336' },
-  { name: 'Sales', value: 30, color: '#fb8c00' },
-  { name: 'Payment', value: 15, color: '#64748b' }, // Changed to a bluish-gray (Slate 500)
+  { name: 'Transaction', value: 55, color: '#10b981' }, // Green (Emerald 500)
+  { name: 'Sales', value: 30, color: '#14b8a6' },      // Teal (Teal 500)
+  { name: 'Payment', value: 15, color: '#64748b' },    // Bluish-gray (Slate 500)
 ]
 
 const gaugeBackground = [
@@ -72,7 +76,7 @@ export default function PaymentsPage() {
         <h1 className="text-3xl font-semibold dark:text-white">Payment</h1>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="default" className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl px-6 border-none shadow-sm">
+            <Button variant="default" className="bg-[#10b981] hover:bg-[#059669] text-white rounded-xl px-6 border-none shadow-sm">
               More Action <ChevronDown className="ml-2 h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -139,20 +143,20 @@ export default function PaymentsPage() {
                       <Filter className="h-4 w-4" />
                     </div>
                   </div>
-                  <Button className="bg-[#f44336] hover:bg-[#d32f2f] text-white rounded-xl h-10 px-4 shadow-sm border-none">
+                  <Button className="bg-[#10b981] hover:bg-[#059669] text-white rounded-xl h-10 px-4 shadow-sm border-none">
                     <Plus className="h-4 w-4 mr-1" /> Request Payment
                   </Button>
                 </div>
               </div>
 
-              <div className="overflow-y-auto flex-1 scrollbar-thin scrollbar-thumb-gray-200 dark:scrollbar-thumb-gray-800">
+              <div className="overflow-y-auto flex-1 no-scrollbar">
                 <table className="w-full text-left border-collapse">
                   <thead className="sticky top-0 bg-white dark:bg-[#1e293b] z-10 shadow-[0_1px_0_0_rgba(0,0,0,0.05)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.05)]">
                     <tr className="text-gray-400 text-xs font-medium">
                       <th className="px-6 py-4 w-12">
                         <input 
                           type="checkbox" 
-                          className="w-4 h-4 rounded border-gray-300 text-[#f44336] focus:ring-[#f44336] accent-[#f44336] cursor-pointer" 
+                          className="w-4 h-4 rounded-md border-gray-200 dark:border-gray-700 text-[#10b981] focus:ring-[#10b981] accent-[#10b981] cursor-pointer transition-all hover:border-[#10b981]" 
                         />
                       </th>
                       <th className="px-6 py-4">Name</th>
@@ -168,7 +172,7 @@ export default function PaymentsPage() {
                         <td className="px-6 py-4">
                           <input 
                             type="checkbox" 
-                            className="w-4 h-4 rounded border-gray-300 text-[#f44336] focus:ring-[#f44336] accent-[#f44336] cursor-pointer" 
+                            className="w-4 h-4 rounded-md border-gray-200 dark:border-gray-700 text-[#10b981] focus:ring-[#10b981] accent-[#10b981] cursor-pointer transition-all hover:border-[#10b981]" 
                           />
                         </td>
                       <td className="px-6 py-4">
@@ -233,7 +237,7 @@ export default function PaymentsPage() {
                   onClick={() => setActiveTab(tab)}
                   className={`flex-1 rounded-lg shadow-sm font-medium transition-all ${
                     activeTab === tab 
-                      ? 'bg-[#f44336] text-white hover:bg-[#d32f2f]' 
+                      ? 'bg-[#10b981] text-white hover:bg-[#059669]' 
                       : 'bg-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'
                   }`}
                   variant={activeTab === tab ? 'default' : 'ghost'}
@@ -253,8 +257,8 @@ export default function PaymentsPage() {
                 <AreaChart data={chartData}>
                   <defs>
                     <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#f44336" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="#f44336" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
                   <Tooltip 
@@ -269,7 +273,7 @@ export default function PaymentsPage() {
                   <Area 
                     type="monotone" 
                     dataKey="value" 
-                    stroke="#f44336" 
+                    stroke="#10b981" 
                     strokeWidth={2}
                     fillOpacity={1} 
                     fill="url(#colorValue)" 
