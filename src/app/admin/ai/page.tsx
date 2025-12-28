@@ -18,7 +18,12 @@ import {
   History,
   Bot,
   Settings,
-  MoreHorizontal
+  MoreHorizontal,
+  X,
+  Clock,
+  ExternalLink,
+  BarChart3,
+  CreditCard
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -29,10 +34,19 @@ const suggestedTasks = [
   { title: 'How does AI work in a technical capacity', icon: Code, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-500/10' },
 ]
 
+const historyItems = [
+  { id: 1, title: 'Admin Panel Analysis', date: '2 hours ago', type: 'Analysis' },
+  { id: 2, title: 'Q4 Revenue Growth Strategy', date: 'Yesterday', type: 'Strategic' },
+  { id: 3, title: 'Customer Onboarding Flow', date: 'Dec 24', type: 'Draft' },
+  { id: 4, title: 'Marketing Copy for V2', date: 'Dec 22', type: 'Creative' },
+  { id: 5, title: 'API Integration Debugging', date: 'Dec 20', type: 'Technical' },
+]
+
 export default function AIAssistantPage() {
   const [message, setMessage] = useState('')
   const [isRecording, setIsRecording] = useState(false)
   const [showResult, setShowResult] = useState(false)
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false)
 
   const handleSend = () => {
     if (message.trim()) {
@@ -69,19 +83,96 @@ export default function AIAssistantPage() {
           <button className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors">
             <Search className="w-5 h-5" />
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl transition-all">
-            <UserPlus className="w-4 h-4" />
-            Invite
+          <button 
+            onClick={() => setIsHistoryOpen(true)}
+            className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors"
+          >
+            <History className="w-5 h-5" />
           </button>
           <button 
             onClick={() => {setShowResult(false); setMessage('')}}
-            className="flex items-center gap-2 px-4 py-2 bg-black dark:bg-white text-white dark:text-black rounded-xl text-sm font-bold hover:opacity-90 transition-all shadow-lg"
+            className="flex items-center gap-2 px-4 py-2 bg-black dark:bg-white text-white dark:text-black rounded-xl text-sm font-bold hover:opacity-90 transition-all shadow-lg ml-2"
           >
             <Plus className="w-4 h-4" />
             New Thread
           </button>
         </div>
       </div>
+
+      {/* History Sidebar Overlay */}
+      {isHistoryOpen && (
+        <div className="fixed inset-0 z-50 overflow-hidden">
+          <div 
+            className="absolute inset-0 bg-black/20 backdrop-blur-sm transition-opacity" 
+            onClick={() => setIsHistoryOpen(false)}
+          />
+          <div className="absolute inset-y-0 right-0 w-full max-w-sm flex">
+            <div className="relative w-full bg-white dark:bg-gray-950 shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
+              <div className="p-6 flex items-center justify-between border-b border-gray-100 dark:border-gray-800">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-purple-50 dark:bg-purple-500/10 rounded-lg">
+                    <History className="w-5 h-5 text-purple-600" />
+                  </div>
+                  <h3 className="font-bold text-lg dark:text-white">Thread History</h3>
+                </div>
+                <button 
+                  onClick={() => setIsHistoryOpen(false)}
+                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-colors"
+                >
+                  <X className="w-5 h-5 text-gray-400" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-4 space-y-2 custom-scrollbar">
+                <div className="px-2 py-4">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <input 
+                      type="text" 
+                      placeholder="Search history..." 
+                      className="w-full bg-gray-50 dark:bg-gray-900 border-none rounded-xl py-2.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-purple-500/20 dark:text-white"
+                    />
+                  </div>
+                </div>
+
+                <p className="px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-4 mb-2">Recent Threads</p>
+                
+                {historyItems.map((item) => (
+                  <button 
+                    key={item.id}
+                    className="w-full group flex items-start gap-4 p-4 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-900 transition-all text-left border border-transparent hover:border-gray-100 dark:hover:border-gray-800"
+                  >
+                    <div className="mt-1 p-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-50 dark:border-gray-700">
+                      <MessageSquare className="w-4 h-4 text-gray-400 group-hover:text-purple-500 transition-colors" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-xs font-bold text-purple-600 uppercase tracking-tight">{item.type}</span>
+                        <span className="text-[10px] text-gray-400 font-medium">{item.date}</span>
+                      </div>
+                      <h4 className="text-sm font-semibold text-gray-900 dark:text-white truncate group-hover:text-purple-600 transition-colors">
+                        {item.title}
+                      </h4>
+                    </div>
+                  </button>
+                ))}
+
+                <button className="w-full mt-4 flex items-center justify-center gap-2 p-3 text-xs font-bold text-gray-400 hover:text-purple-600 transition-colors">
+                  View full history
+                  <ExternalLink className="w-3 h-3" />
+                </button>
+              </div>
+
+              <div className="p-6 border-t border-gray-100 dark:border-gray-800">
+                <button className="w-full flex items-center justify-center gap-2 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl text-sm font-bold hover:opacity-90 transition-all shadow-lg">
+                  <Plus className="w-4 h-4" />
+                  Start New Thread
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {!showResult ? (
         /* Initial State - Inspired by Image 1 */
