@@ -286,9 +286,10 @@ export default function PaymentsPage() {
                     cy="80%"
                     startAngle={180}
                     endAngle={0}
-                    innerRadius={80}
-                    outerRadius={110}
-                    paddingAngle={2}
+                    innerRadius={88}
+                    outerRadius={115}
+                    paddingAngle={6}
+                    cornerRadius={10}
                     dataKey="value"
                     stroke="none"
                   >
