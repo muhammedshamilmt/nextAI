@@ -2,7 +2,7 @@
 
 import React from 'react'
 
-export function ModelsPage() {
+export default function ModelsPage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
       <div>
