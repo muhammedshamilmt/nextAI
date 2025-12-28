@@ -82,18 +82,26 @@ const topCountries = [
   { name: 'Australia', flag: '🇦🇺', users: '6,430', percentage: 40, color: '#f43f5e' },
 ]
 
-const MiniSparkline = ({ data, color }: { data: any[], color: string }) => (
-  <div className="h-12 w-24">
+const MiniSparkline = ({ data, color, id }: { data: any[], color: string, id: string }) => (
+  <div className="h-14 w-28">
     <ResponsiveContainer width="100%" height="100%">
-      <LineChart data={data}>
-        <Line 
+      <AreaChart data={data}>
+        <defs>
+          <linearGradient id={`gradient-${id}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity={0.4} />
+            <stop offset="100%" stopColor={color} stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <Area 
           type="monotone" 
           dataKey="value" 
           stroke={color} 
-          strokeWidth={2} 
-          dot={false} 
+          strokeWidth={2.5} 
+          fill={`url(#gradient-${id})`}
+          dot={false}
+          animationDuration={1500}
         />
-      </LineChart>
+      </AreaChart>
     </ResponsiveContainer>
   </div>
 )
@@ -104,66 +112,48 @@ export default function AnalyticsPage() {
       {/* Header Row */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-normal tracking-tight text-[#0f172a] dark:text-white">Reports</h1>
-          <p className="text-gray-500 mt-1 text-sm font-normal">Gain actionable insights from your campaigns. Monitor performance metrics & track engagement.</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-[#0f172a] dark:text-white">Analytics</h1>
+          <p className="text-gray-500 mt-1 text-sm font-normal">Monitor your business performance and customer engagement.</p>
         </div>
         <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#0f172a] border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm mr-2">
+            <Calendar className="w-4 h-4 text-gray-400" />
+            <span className="text-xs font-semibold text-gray-600 dark:text-gray-300">Apr 28, 2023 - Apr 30, 2023</span>
+          </div>
           <button className="flex items-center gap-2 bg-[#065f46] text-white px-5 py-2.5 rounded-xl font-semibold text-xs hover:bg-[#064e3b] transition-all shadow-sm">
             <Plus className="w-4 h-4" />
             Create Campaign
           </button>
-          <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-[#0f172a] border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 font-semibold text-xs hover:bg-gray-50 dark:hover:bg-gray-800 transition-all shadow-sm">
-            <Download className="w-4 h-4" />
-            Export
-          </button>
-        </div>
-      </div>
-
-      {/* Filter Row */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-2xl shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-4 py-2 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-800 cursor-pointer">
-            <Calendar className="w-4 h-4 text-gray-400" />
-            <span className="text-xs font-semibold text-gray-600 dark:text-gray-300">Apr 28, 2023 - Apr 30, 2023</span>
-          </div>
-          <button className="p-2.5 rounded-xl border border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
-            <RefreshCw className="w-4 h-4 text-gray-400" />
-          </button>
-        </div>
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-          <input 
-            type="text" 
-            placeholder="Search report..." 
-            className="pl-10 pr-4 py-2 text-xs font-normal bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800 rounded-xl w-64 focus:outline-none focus:ring-1 focus:ring-[#065f46]"
-          />
         </div>
       </div>
 
       {/* Top Cards Sparklines */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {[
-          { label: 'Online sessions', value: '2,996', change: '+20.8%', trend: 'up', data: sessionData, color: '#10b981' },
-          { label: 'Orders from Marketing', value: '3,026', change: '+22.4%', trend: 'up', data: orderData, color: '#6366f1' },
-          { label: 'Marketing Cost', value: '3,142', change: '+24.2%', trend: 'up', data: sessionData, color: '#fbbf24' },
+          { label: 'Online sessions', value: '2,996', change: '+20.8%', trend: 'up', data: sessionData, color: '#10b981', id: 'sessions' },
+          { label: 'Orders from Marketing', value: '3,026', change: '+22.4%', trend: 'up', data: orderData, color: '#6366f1', id: 'orders' },
+          { label: 'Marketing Cost', value: '3,142', change: '+24.2%', trend: 'up', data: sessionData, color: '#fbbf24', id: 'cost' },
         ].map((card, i) => (
-          <div key={i} className="bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex items-start justify-between mb-4">
+          <div key={i} className="bg-white dark:bg-[#0f172a] border border-gray-100 dark:border-gray-800 rounded-[1.5rem] p-6 shadow-sm hover:shadow-md transition-all group overflow-hidden relative">
+            <div className="flex items-start justify-between relative z-10">
               <div>
-                <p className="text-sm font-normal text-gray-500 dark:text-gray-400 mb-1">{card.label}</p>
-                <div className="text-3xl font-semibold dark:text-white tracking-tight">{card.value}</div>
+                <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{card.label}</p>
+                <div className="text-3xl font-bold dark:text-white tracking-tight">{card.value}</div>
+                <div className="flex items-center gap-2 mt-4">
+                  <div className={cn(
+                    "flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full",
+                    card.trend === 'up' ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10" : "bg-rose-50 text-rose-600 dark:bg-rose-500/10"
+                  )}>
+                    {card.trend === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
+                    {card.change}
+                  </div>
+                  <span className="text-[11px] text-gray-400 font-medium">(+8)</span>
+                </div>
               </div>
-              <MiniSparkline data={card.data} color={card.color} />
+              <MiniSparkline data={card.data} color={card.color} id={card.id} />
             </div>
-            <div className="flex items-center gap-2">
-              <div className={cn(
-                "flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full",
-                card.trend === 'up' ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10" : "bg-rose-50 text-rose-600 dark:bg-rose-500/10"
-              )}>
-                {card.trend === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
-                {card.change}
-              </div>
-              <span className="text-[11px] text-gray-400 font-normal">(+8)</span>
+            <div className="absolute top-0 right-0 p-1 opacity-[0.03] group-hover:opacity-[0.05] transition-opacity">
+              <TrendingUp className="w-24 h-24" />
             </div>
           </div>
         ))}
