@@ -1,9 +1,10 @@
 "use client"
 
-import React from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
+import { motion, AnimatePresence } from 'framer-motion'
 import { 
   LayoutDashboard, 
   Cpu, 
@@ -19,7 +20,14 @@ import {
   Bell,
   Plus,
   Download,
-  Sparkles
+  Sparkles,
+  User,
+  MessageSquare,
+  UserPlus,
+  Heart,
+  ChevronRight,
+  Shield,
+  Star
 } from 'lucide-react'
 
 const sidebarItems = [
@@ -38,6 +46,36 @@ const generalItems = [
   { name: 'Logout', icon: LogOut, href: '/' },
 ]
 
+const notifications = [
+  { 
+    id: 1, 
+    title: 'System Update', 
+    description: 'Kernel v2.4 successfully deployed to production.', 
+    time: '2 mins ago', 
+    icon: Cpu, 
+    color: 'text-blue-500', 
+    bg: 'bg-blue-50 dark:bg-blue-500/10' 
+  },
+  { 
+    id: 2, 
+    title: 'New Subscription', 
+    description: 'Enterprise plan activated for Acme Corp.', 
+    time: '1 hour ago', 
+    icon: Star, 
+    color: 'text-amber-500', 
+    bg: 'bg-amber-50 dark:bg-amber-500/10' 
+  },
+  { 
+    id: 3, 
+    title: 'Security Alert', 
+    description: 'New login detected from IP 192.168.1.1', 
+    time: '5 hours ago', 
+    icon: Shield, 
+    color: 'text-red-500', 
+    bg: 'bg-red-50 dark:bg-red-500/10' 
+  },
+]
+
 import { ThemeToggle } from '@/components/theme-toggle'
 
 export default function AdminLayout({
@@ -46,6 +84,24 @@ export default function AdminLayout({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
+  const [isProfileOpen, setIsProfileOpen] = useState(false)
+  
+  const notificationsRef = useRef<HTMLDivElement>(null)
+  const profileRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (notificationsRef.current && !notificationsRef.current.contains(event.target as Node)) {
+        setIsNotificationsOpen(false)
+      }
+      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
+        setIsProfileOpen(false)
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [])
 
   return (
     <div className="h-screen bg-white dark:bg-[#030712] font-sans overflow-hidden transition-colors duration-300">
@@ -137,25 +193,143 @@ export default function AdminLayout({
               </div>
             </div>
 
-              <div className="flex items-center gap-6">
-                <div className="flex items-center gap-3">
-                  <ThemeToggle />
-                  <button className="p-2.5 rounded-xl border border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors relative">
-                    <Bell className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+            <div className="flex items-center gap-6">
+              <div className="flex items-center gap-3">
+                <ThemeToggle />
+                
+                {/* Notifications Dropdown */}
+                <div className="relative" ref={notificationsRef}>
+                  <button 
+                    onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
+                    className={cn(
+                      "p-2.5 rounded-xl border transition-all relative",
+                      isNotificationsOpen 
+                        ? "bg-gray-50 dark:bg-gray-900 border-[#10b981] text-[#10b981]" 
+                        : "border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900 text-gray-500"
+                    )}
+                  >
+                    <Bell className="w-5 h-5" />
                     <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-[#10b981] rounded-full border-2 border-white dark:border-gray-900" />
                   </button>
+
+                  <AnimatePresence>
+                    {isNotificationsOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                        className="absolute right-0 mt-4 w-96 bg-white dark:bg-[#0b0f1a] border border-gray-100 dark:border-gray-800 rounded-3xl shadow-2xl z-[100] overflow-hidden"
+                      >
+                        <div className="p-6 border-b border-gray-50 dark:border-gray-800 flex items-center justify-between">
+                          <h3 className="font-bold dark:text-white">Notifications</h3>
+                          <span className="text-[10px] font-bold text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-md">3 NEW</span>
+                        </div>
+                        <div className="max-h-[400px] overflow-y-auto p-2">
+                          {notifications.map((notif) => (
+                            <div key={notif.id} className="p-4 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group cursor-pointer">
+                              <div className="flex gap-4">
+                                <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center shrink-0", notif.bg)}>
+                                  <notif.icon className={cn("w-5 h-5", notif.color)} />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <h4 className="text-sm font-bold dark:text-white truncate">{notif.title}</h4>
+                                    <span className="text-[10px] text-gray-400 font-medium">{notif.time}</span>
+                                  </div>
+                                  <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">{notif.description}</p>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="p-4 bg-gray-50/50 dark:bg-gray-900/50 border-t border-gray-50 dark:border-gray-800">
+                          <button className="w-full py-2.5 text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-[#10b981] transition-colors">
+                            Mark all as read
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              
+              </div>
+            
               <div className="h-10 w-[1px] bg-gray-100 dark:bg-gray-800" />
 
-              <div className="flex items-center gap-3">
-                <div className="text-right">
-                  <p className="text-sm font-bold dark:text-white">Totok Michael</p>
-                  <p className="text-[10px] text-gray-400">tmichael20@gmail.com</p>
-                </div>
-                <div className="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-900/30 overflow-hidden border border-gray-100 dark:border-gray-800">
-                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Michael" alt="Avatar" className="w-full h-full object-cover" />
-                </div>
+              {/* Profile Dropdown */}
+              <div className="relative" ref={profileRef}>
+                <button 
+                  onClick={() => setIsProfileOpen(!isProfileOpen)}
+                  className={cn(
+                    "flex items-center gap-3 p-1.5 pr-3 rounded-2xl transition-all",
+                    isProfileOpen ? "bg-gray-50 dark:bg-gray-900 ring-1 ring-[#10b981]/20" : "hover:bg-gray-50 dark:hover:bg-gray-900"
+                  )}
+                >
+                  <div className="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-900/30 overflow-hidden border border-gray-100 dark:border-gray-800 shrink-0">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Michael" alt="Avatar" className="w-full h-full object-cover" />
+                  </div>
+                  <div className="text-left hidden sm:block">
+                    <p className="text-sm font-bold dark:text-white">Totok Michael</p>
+                    <p className="text-[10px] text-gray-400">Administrator</p>
+                  </div>
+                </button>
+
+                <AnimatePresence>
+                  {isProfileOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                      className="absolute right-0 mt-4 w-72 bg-white dark:bg-[#0b0f1a] border border-gray-100 dark:border-gray-800 rounded-3xl shadow-2xl z-[100] overflow-hidden"
+                    >
+                      <div className="p-6 bg-gray-50/50 dark:bg-gray-900/50 border-b border-gray-100 dark:border-gray-800">
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 rounded-2xl bg-orange-100 dark:bg-orange-900/30 overflow-hidden border border-gray-100 dark:border-gray-800">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Michael" alt="Avatar" className="w-full h-full object-cover" />
+                          </div>
+                          <div>
+                            <h4 className="text-sm font-bold dark:text-white">Totok Michael</h4>
+                            <p className="text-xs text-gray-400 truncate w-32">tmichael20@gmail.com</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="p-2">
+                        {[
+                          { label: 'View Profile', icon: User, href: '/admin/profile' },
+                          { label: 'System Settings', icon: Settings, href: '/admin/settings' },
+                          { label: 'Pricing Plans', icon: CreditCard, href: '/admin/payments' },
+                        ].map((item, i) => (
+                          <Link 
+                            key={i} 
+                            href={item.href}
+                            onClick={() => setIsProfileOpen(false)}
+                            className="flex items-center justify-between p-3.5 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-all group"
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center group-hover:bg-white dark:group-hover:bg-gray-700 transition-colors">
+                                <item.icon className="w-4 h-4 text-gray-500 dark:text-gray-400" />
+                              </div>
+                              <span className="text-sm font-bold text-gray-600 dark:text-gray-300 group-hover:text-[#10b981]">{item.label}</span>
+                            </div>
+                            <ChevronRight className="w-4 h-4 text-gray-300 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                          </Link>
+                        ))}
+                      </div>
+
+                      <div className="p-2 border-t border-gray-50 dark:border-gray-800">
+                        <Link 
+                          href="/" 
+                          className="flex items-center gap-3 p-3.5 rounded-2xl hover:bg-red-50 dark:hover:bg-red-500/10 text-gray-500 hover:text-red-500 transition-all group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-gray-50 dark:bg-gray-800 flex items-center justify-center group-hover:bg-white dark:group-hover:bg-gray-700 transition-colors">
+                            <LogOut className="w-4 h-4" />
+                          </div>
+                          <span className="text-sm font-bold">Sign Out</span>
+                        </Link>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </header>
