@@ -27,7 +27,9 @@ import {
   Heart,
   ChevronRight,
   Shield,
-  Star
+  Star,
+  Menu,
+  X
 } from 'lucide-react'
 
 const sidebarItems = [
@@ -86,6 +88,7 @@ export default function AdminLayout({
   const pathname = usePathname()
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
   const [isProfileOpen, setIsProfileOpen] = useState(false)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   
   const notificationsRef = useRef<HTMLDivElement>(null)
   const profileRef = useRef<HTMLDivElement>(null)
@@ -103,21 +106,50 @@ export default function AdminLayout({
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
+  // Close sidebar on path change (for mobile)
+  useEffect(() => {
+    setIsSidebarOpen(false)
+  }, [pathname])
+
   return (
     <div className="h-screen bg-white dark:bg-[#030712] font-sans overflow-hidden transition-colors duration-300">
-      <div className="flex h-full">
+      <div className="flex h-full relative">
+        {/* Mobile Sidebar Overlay */}
+        <AnimatePresence>
+          {isSidebarOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsSidebarOpen(false)}
+              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 lg:hidden"
+            />
+          )}
+        </AnimatePresence>
+
         {/* Sidebar */}
-        <aside className="w-64 border-r border-gray-100 dark:border-gray-800 flex flex-col p-8 shrink-0 bg-white dark:bg-[#030712]">
-          <div className="flex items-center gap-2 mb-10 px-2">
-            <div className="w-8 h-8 bg-[#10b981] rounded-lg flex items-center justify-center">
-              <div className="w-4 h-4 border-2 border-white rounded-full flex items-center justify-center">
-                <div className="w-1 h-1 bg-white rounded-full" />
+        <aside className={cn(
+          "fixed inset-y-0 left-0 w-64 border-r border-gray-100 dark:border-gray-800 flex flex-col p-8 z-50 bg-white dark:bg-[#030712] transition-transform duration-300 lg:relative lg:translate-x-0",
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        )}>
+          <div className="flex items-center justify-between mb-10 px-2">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-[#10b981] rounded-lg flex items-center justify-center">
+                <div className="w-4 h-4 border-2 border-white rounded-full flex items-center justify-center">
+                  <div className="w-1 h-1 bg-white rounded-full" />
+                </div>
               </div>
+              <span className="text-xl font-bold tracking-tight dark:text-white">Orchids</span>
             </div>
-            <span className="text-xl font-bold tracking-tight dark:text-white">Orchids</span>
+            <button 
+              onClick={() => setIsSidebarOpen(false)}
+              className="p-2 lg:hidden text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-900 rounded-xl transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
-          <div className="space-y-8 flex-1">
+          <div className="space-y-8 flex-1 overflow-y-auto no-scrollbar">
             <div>
               <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4 px-4">Menu</p>
               <nav className="space-y-1">
@@ -179,22 +211,31 @@ export default function AdminLayout({
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col min-w-0 bg-white dark:bg-[#030712]">
           {/* Top Bar */}
-          <header className="h-24 flex items-center justify-between px-10 shrink-0 border-b border-gray-100 dark:border-gray-800">
-            <div className="relative max-w-md w-full">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-              <input 
-                type="text" 
-                placeholder="Search task..." 
-                className="w-full bg-gray-50 dark:bg-gray-900 border-none rounded-xl py-3 pl-12 pr-4 text-sm focus:ring-2 focus:ring-[#10b981]/20 transition-all outline-none dark:text-white"
-              />
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 border border-gray-200 dark:border-gray-800 rounded px-1.5 py-0.5">
-                <span className="text-[10px] text-gray-400 font-medium">⌘</span>
-                <span className="text-[10px] text-gray-400 font-medium">F</span>
+          <header className="h-20 lg:h-24 flex items-center justify-between px-4 lg:px-10 shrink-0 border-b border-gray-100 dark:border-gray-800">
+            <div className="flex items-center gap-4 flex-1">
+              <button 
+                onClick={() => setIsSidebarOpen(true)}
+                className="p-2.5 lg:hidden text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl transition-colors"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+
+              <div className="relative max-w-md w-full hidden sm:block">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <input 
+                  type="text" 
+                  placeholder="Search task..." 
+                  className="w-full bg-gray-50 dark:bg-gray-900 border-none rounded-xl py-2.5 lg:py-3 pl-12 pr-4 text-sm focus:ring-2 focus:ring-[#10b981]/20 transition-all outline-none dark:text-white"
+                />
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 border border-gray-200 dark:border-gray-800 rounded px-1.5 py-0.5">
+                  <span className="text-[10px] text-gray-400 font-medium">⌘</span>
+                  <span className="text-[10px] text-gray-400 font-medium">F</span>
+                </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 lg:gap-6">
+              <div className="flex items-center gap-2 lg:gap-3">
                 <ThemeToggle />
                 
                 {/* Notifications Dropdown */}
@@ -202,14 +243,14 @@ export default function AdminLayout({
                   <button 
                     onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
                     className={cn(
-                      "p-2.5 rounded-xl border transition-all relative",
+                      "p-2 lg:p-2.5 rounded-xl border transition-all relative",
                       isNotificationsOpen 
                         ? "bg-gray-50 dark:bg-gray-900 border-[#10b981] text-[#10b981]" 
                         : "border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900 text-gray-500"
                     )}
                   >
                     <Bell className="w-5 h-5" />
-                    <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-[#10b981] rounded-full border-2 border-white dark:border-gray-900" />
+                    <span className="absolute top-2 lg:top-2.5 right-2 lg:right-2.5 w-2 h-2 bg-[#10b981] rounded-full border-2 border-white dark:border-gray-900" />
                   </button>
 
                   <AnimatePresence>
@@ -218,13 +259,13 @@ export default function AdminLayout({
                         initial={{ opacity: 0, y: 10, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                        className="absolute right-0 mt-4 w-96 bg-white dark:bg-[#0b0f1a] border border-gray-100 dark:border-gray-800 rounded-3xl shadow-2xl z-[100] overflow-hidden"
+                        className="absolute right-0 mt-4 w-[calc(100vw-2rem)] sm:w-96 bg-white dark:bg-[#0b0f1a] border border-gray-100 dark:border-gray-800 rounded-3xl shadow-2xl z-[100] overflow-hidden"
                       >
                         <div className="p-6 border-b border-gray-50 dark:border-gray-800 flex items-center justify-between">
                           <h3 className="font-bold dark:text-white">Notifications</h3>
                           <span className="text-[10px] font-bold text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-md">3 NEW</span>
                         </div>
-                        <div className="max-h-[400px] overflow-y-auto p-2">
+                        <div className="max-h-[400px] overflow-y-auto p-2 no-scrollbar">
                           {notifications.map((notif) => (
                             <div key={notif.id} className="p-4 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group cursor-pointer">
                               <div className="flex gap-4">
@@ -253,14 +294,14 @@ export default function AdminLayout({
                 </div>
               </div>
             
-              <div className="h-10 w-[1px] bg-gray-100 dark:bg-gray-800" />
+              <div className="h-10 w-[1px] bg-gray-100 dark:bg-gray-800 hidden sm:block" />
 
               {/* Profile Dropdown */}
               <div className="relative" ref={profileRef}>
                 <button 
                   onClick={() => setIsProfileOpen(!isProfileOpen)}
                   className={cn(
-                    "flex items-center gap-3 p-1.5 pr-3 rounded-2xl transition-all",
+                    "flex items-center gap-3 p-1 lg:p-1.5 lg:pr-3 rounded-2xl transition-all",
                     isProfileOpen ? "bg-gray-50 dark:bg-gray-900 ring-1 ring-[#10b981]/20" : "hover:bg-gray-50 dark:hover:bg-gray-900"
                   )}
                 >
@@ -335,7 +376,7 @@ export default function AdminLayout({
           </header>
 
           {/* Page Content */}
-          <main className="flex-1 overflow-y-auto px-6 pb-6 pt-6 custom-scrollbar bg-gray-50/30 dark:bg-[#030712]">
+          <main className="flex-1 overflow-y-auto px-4 lg:px-6 pb-6 pt-6 no-scrollbar bg-gray-50/30 dark:bg-[#030712]">
             {children}
           </main>
         </div>
