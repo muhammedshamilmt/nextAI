@@ -15,6 +15,8 @@ import {
 } from 'lucide-react'
 import { Navbar } from '@/components/Navbar'
 
+import Link from 'next/link'
+
 const PROJECTS = [
   {
     id: 1,
@@ -158,47 +160,52 @@ export default function ChatPage() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PROJECTS.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
-                className="group cursor-pointer"
-              >
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-4 border border-white/5 bg-[#171717] group-hover:border-white/20 transition-all shadow-lg group-hover:shadow-[#10b981]/5">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                
-                <div className="flex items-start justify-between gap-3 px-1">
-                  <div className="flex items-center gap-3">
-                    <img 
-                      src={project.avatar} 
-                      alt={project.user}
-                      className="w-8 h-8 rounded-full border border-white/10"
-                    />
-                    <div>
-                      <h3 className="text-white font-medium text-sm line-clamp-1 group-hover:text-[#10b981] transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="text-white/40 text-xs mt-0.5">
-                        {project.user} · Viewed {project.lastViewed}
-                      </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {PROJECTS.map((project, index) => (
+                <Link 
+                  href={`/projects/${project.id}`}
+                  key={project.id}
+                  className="block"
+                >
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
+                    className="group cursor-pointer"
+                  >
+                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-4 border border-white/5 bg-[#171717] group-hover:border-white/20 transition-all shadow-lg group-hover:shadow-[#10b981]/5">
+                      <img 
+                        src={project.image} 
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
-                  </div>
-                  <button className="p-1.5 rounded-lg hover:bg-white/5 text-white/40 opacity-0 group-hover:opacity-100 transition-all">
-                    <MoreHorizontal className="w-4 h-4" />
-                  </button>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                    
+                    <div className="flex items-start justify-between gap-3 px-1">
+                      <div className="flex items-center gap-3">
+                        <img 
+                          src={project.avatar} 
+                          alt={project.user}
+                          className="w-8 h-8 rounded-full border border-white/10"
+                        />
+                        <div>
+                          <h3 className="text-white font-medium text-sm line-clamp-1 group-hover:text-[#10b981] transition-colors">
+                            {project.title}
+                          </h3>
+                          <p className="text-white/40 text-xs mt-0.5">
+                            {project.user} · Viewed {project.lastViewed}
+                          </p>
+                        </div>
+                      </div>
+                      <button className="p-1.5 rounded-lg hover:bg-white/5 text-white/40 opacity-0 group-hover:opacity-100 transition-all">
+                        <MoreHorizontal className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </motion.div>
+                </Link>
+              ))}
+            </div>
         </motion.div>
       </div>
 
