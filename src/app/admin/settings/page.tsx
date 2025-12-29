@@ -215,40 +215,54 @@ export default function SettingsPage() {
           <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-[3rem] p-8 shadow-sm animate-in fade-in slide-in-from-right-4 duration-500">
              <div className="flex items-center justify-between mb-8">
                <div>
-                 <h3 className="text-2xl font-bold dark:text-white">Roles & Permissions</h3>
-                 <p className="text-gray-400 text-sm">Define user access levels and feature availability.</p>
+                 <h3 className="text-2xl font-bold dark:text-white">System Permissions</h3>
+                 <p className="text-gray-400 text-sm">Configure global application behaviors and system-wide access.</p>
                </div>
-               <button className="flex items-center gap-2 px-6 py-3 bg-black dark:bg-white text-white dark:text-black rounded-2xl font-bold text-sm shadow-xl">
-                 <Plus className="w-4 h-4" />
-                 Create New Role
-               </button>
+               <div className="flex items-center gap-2 px-6 py-2 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 rounded-2xl font-bold text-xs">
+                 <ShieldCheck className="w-4 h-4" />
+                 All Systems Operational
+               </div>
              </div>
 
              <div className="space-y-4">
                {[
-                 { role: 'Administrator', users: 2, permissions: 'All Access', color: 'bg-purple-500' },
-                 { role: 'Editor', users: 5, permissions: 'Content, Media, Analytics', color: 'bg-blue-500' },
-                 { role: 'Viewer', users: 12, permissions: 'Read Only', color: 'bg-emerald-500' },
-                 { role: 'Developer', users: 3, permissions: 'API, Webhooks, Logs', color: 'bg-orange-500' },
-               ].map((role, i) => (
+                 { name: 'Push Notifications', desc: 'Allow the system to send real-time browser alerts.', status: true, icon: Mail, type: 'Communication' },
+                 { name: 'API Key Generation', desc: 'Enable administrators to create new secret integration keys.', status: true, icon: Key, type: 'Security' },
+                 { name: 'Auto-Backups', desc: 'Automatically snapshot the database every 24 hours.', status: false, icon: Database, type: 'Storage' },
+                 { name: 'Audit Logging', desc: 'Record every administrative action for security compliance.', status: true, icon: History, type: 'Compliance' },
+                 { name: 'External Data Sync', desc: 'Allow synchronization with third-party CRM systems.', status: false, icon: RefreshCw, type: 'Integration' },
+               ].map((perm, i) => (
                  <div key={i} className="flex items-center gap-6 p-6 bg-gray-50 dark:bg-gray-800/50 rounded-3xl group hover:shadow-md transition-all border border-transparent hover:border-gray-100 dark:hover:border-gray-700">
-                   <div className={cn("w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-lg", role.color)}>
-                     {role.role[0]}
+                   <div className="w-12 h-12 rounded-2xl bg-white dark:bg-gray-900 flex items-center justify-center shadow-sm">
+                     <perm.icon className="w-5 h-5 text-purple-600" />
                    </div>
                    <div className="flex-1">
-                     <h4 className="font-bold dark:text-white text-lg">{role.role}</h4>
-                     <p className="text-sm text-gray-400 font-medium">{role.users} active members</p>
+                     <div className="flex items-center gap-2">
+                       <h4 className="font-bold dark:text-white text-lg">{perm.name}</h4>
+                       <span className="text-[10px] font-bold px-2 py-0.5 bg-gray-200 dark:bg-gray-700 text-gray-500 rounded-md uppercase tracking-tighter">{perm.type}</span>
+                     </div>
+                     <p className="text-sm text-gray-400 font-medium">{perm.desc}</p>
                    </div>
-                   <div className="hidden md:block px-6 py-2 bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-700">
-                     <span className="text-xs font-bold text-gray-400 uppercase tracking-widest mr-3">Access:</span>
-                     <span className="text-sm font-bold dark:text-white">{role.permissions}</span>
-                   </div>
-                   <div className="flex items-center gap-2">
+                   <div className="flex items-center gap-6">
+                     <div className={cn(
+                       "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer",
+                       perm.status 
+                         ? "bg-purple-100 dark:bg-purple-500/20 text-purple-600" 
+                         : "bg-gray-100 dark:bg-gray-700 text-gray-400"
+                     )}>
+                       {perm.status ? 'Enabled' : 'Disabled'}
+                       <div className={cn(
+                         "w-8 h-4 rounded-full relative transition-colors",
+                         perm.status ? "bg-purple-600" : "bg-gray-300 dark:bg-gray-600"
+                       )}>
+                         <div className={cn(
+                           "absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all",
+                           perm.status ? "right-0.5" : "left-0.5"
+                         )} />
+                       </div>
+                     </div>
                      <button className="p-3 hover:bg-white dark:hover:bg-gray-900 rounded-xl transition-colors">
                        <Settings className="w-4 h-4 text-gray-400" />
-                     </button>
-                     <button className="p-3 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-colors group/del">
-                       <Trash2 className="w-4 h-4 text-gray-400 group-hover/del:text-red-500" />
                      </button>
                    </div>
                  </div>
@@ -331,6 +345,47 @@ export default function SettingsPage() {
                         Run Full Audit
                       </button>
                    </div>
+                </div>
+             </div>
+
+             <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-[3rem] p-10 shadow-sm">
+                <div className="flex items-center justify-between mb-8">
+                  <div>
+                    <h3 className="text-2xl font-bold dark:text-white">AI Model Connectivity</h3>
+                    <p className="text-gray-400 text-sm">Real-time status of your integrated large language models.</p>
+                  </div>
+                  <button className="p-3 bg-gray-50 dark:bg-gray-800 rounded-2xl hover:rotate-180 transition-all duration-700">
+                    <RefreshCw className="w-5 h-5 text-gray-400" />
+                  </button>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {[
+                    { name: 'OpenAI', model: 'GPT-4o', status: 'Connected', icon: Sparkles, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-500/10' },
+                    { name: 'Anthropic', model: 'Claude 3.5', status: 'Connected', icon: Zap, color: 'text-purple-500', bg: 'bg-purple-50 dark:bg-purple-500/10' },
+                    { name: 'Google', model: 'Gemini Pro', status: 'Disconnected', icon: Cpu, color: 'text-gray-400', bg: 'bg-gray-100 dark:bg-gray-800' },
+                    { name: 'Meta', model: 'Llama 3.1', status: 'Standby', icon: Settings, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-500/10' },
+                  ].map((llm, i) => (
+                    <div key={i} className="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-[2.5rem] border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all group">
+                       <div className={cn("w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110", llm.bg)}>
+                         <llm.icon className={cn("w-6 h-6", llm.color)} />
+                       </div>
+                       <h4 className="font-bold dark:text-white mb-1">{llm.name}</h4>
+                       <p className="text-xs text-gray-400 mb-4">{llm.model}</p>
+                       <div className="flex items-center justify-between">
+                          <span className={cn(
+                            "text-[10px] font-bold px-2.5 py-1 rounded-full",
+                            llm.status === 'Connected' ? "bg-emerald-500/10 text-emerald-500" : 
+                            llm.status === 'Standby' ? "bg-blue-500/10 text-blue-500" : "bg-gray-500/10 text-gray-500"
+                          )}>
+                            {llm.status}
+                          </span>
+                          <button className="text-gray-400 hover:text-purple-600 transition-colors">
+                            <ExternalLink className="w-4 h-4" />
+                          </button>
+                       </div>
+                    </div>
+                  ))}
                 </div>
              </div>
           </div>
